@@ -1,0 +1,248 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import Image from "next/image";
+
+const steps = [
+  {
+    id: 1,
+    url: "/remittance_page/step-1.png",
+    title: "Create Your Account",
+    description: "Sign up in minutes with just your email. Quick verification process gets you started instantly.",
+    number: "01",
+    isCTA: false
+  },
+  {
+    id: 2,
+    url: "/remittance_page/step-2.png",
+    title: "Enter Transfer Details",
+    description: "Add recipient information and amount. See real-time exchange rates and exact delivery amount.",
+    number: "02",
+    isCTA: false
+  },
+  {
+    id: 3,
+    url: "/remittance_page/step-3.png",
+    title: "Choose Payment Method",
+    description: "Pay securely with bank transfer, debit card, credit card, or digital wallet.",
+    number: "03",
+    isCTA: false
+  },
+  {
+    id: 4,
+    url: "/remittance_page/step-4.png",
+    title: "Send & Track",
+    description: "Confirm and send your money. Track every step of your transfer in real-time until delivery.",
+    number: "04",
+    isCTA: false
+  },
+  {
+    id: 5,
+    url: "",
+    title: "Start Sending Money Today",
+    description: "Join thousands of users who trust us with their international transfers",
+    number: "→",
+    isCTA: true
+  }
+];
+
+function Gallery({ items, setIndex, setOpen, index }: {
+  items: typeof steps;
+  setIndex: (index: number) => void;
+  setOpen: (open: boolean) => void;
+  index: number;
+}) {
+  return (
+    <div className="w-full overflow-hidden pb-10 pt-8">
+      <div className="flex md:gap-4 gap-3 justify-center items-center px-6">
+        {items.map((item, i) => (
+        <motion.div
+          key={item.id}
+          whileTap={{ scale: 0.98 }}
+          className={`rounded-3xl ${
+            index === i
+              ? "xl:w-[500px] lg:w-[420px] md:w-[360px] w-[280px]"
+              : "xl:w-[120px] lg:w-[100px] md:w-[80px] w-[60px]"
+          } xl:h-[400px] lg:h-[360px] md:h-[320px] h-[280px] shrink-0 transition-[width] ease-in-out duration-300 cursor-pointer relative overflow-hidden ${
+            item.isCTA ? "bg-gradient-to-br from-[#AE0059] to-[#FB9D0C]" : "bg-gray-100"
+          } shadow-lg hover:shadow-2xl`}
+          onMouseEnter={() => setIndex(i)}
+          onClick={() => {
+            if (!item.isCTA) {
+              setIndex(i);
+              setOpen(true);
+            }
+          }}
+        >
+          {/* Background Image for non-CTA cards */}
+          {!item.isCTA && (
+            <>
+              <Image
+                src={item.url}
+                alt={item.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 200px, (max-width: 1024px) 240px, 320px"
+              />
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#AE0059]/20 to-[#FB9D0C]/20 z-[1]" />
+            </>
+          )}
+
+          {/* CTA Content - Always visible */}
+          {item.isCTA ? (
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-8 z-[2]">
+              {index === i ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                  className="text-center"
+                >
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{item.title}</h3>
+                  <p className="text-base md:text-lg text-white/95 mb-6 leading-relaxed">{item.description}</p>
+                  <button className="px-8 py-4 bg-white text-[#AE0059] rounded-xl font-bold text-lg hover:shadow-2xl hover:scale-105 transition-all">
+                    Get Started Now
+                  </button>
+                </motion.div>
+              ) : (
+                <div className="text-white text-4xl font-bold">→</div>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Step Number Badge - Glassmorphism */}
+              <div className={`absolute ${
+                index === i ? "top-6 left-6" : "top-6 left-1/2 -translate-x-1/2"
+              } rounded-full flex items-center justify-center z-10 ${
+                index === i ? "w-16 h-16" : "w-14 h-14"
+              } transition-all duration-300 backdrop-blur-xl bg-white/20 border-2 border-white/40 shadow-2xl`}>
+                <span className={`font-bold text-white ${
+                  index === i ? "text-2xl" : "text-xl"
+                } transition-all duration-300`}>{item.number}</span>
+              </div>
+
+              {/* Content - Only show on active */}
+              {index === i && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/85 to-transparent z-[2]"
+                >
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">{item.title}</h3>
+                  <p className="text-base md:text-lg text-white/95 leading-relaxed">{item.description}</p>
+                </motion.div>
+              )}
+            </>
+          )}
+        </motion.div>
+      ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ProcessFlow() {
+  const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <section className="py-32 bg-white">
+      <div className="container mx-auto px-6">
+        {/* Section Header */}
+        <div className="text-center max-w-4xl mx-auto mb-16">
+          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Send Money in Just 4 Steps
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-600">
+            Fast, secure, and transparent international transfers
+          </p>
+        </div>
+
+        {/* Interactive Gallery */}
+        <Gallery items={steps} index={index} setIndex={setIndex} setOpen={setOpen} />
+
+        {/* Modal */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              key="overlay"
+              className="dark:bg-black/40 bg-white/40 backdrop-blur-lg fixed inset-0 z-50 top-0 left-0 bottom-0 right-0 w-full h-full grid place-content-center"
+              onClick={() => setOpen(false)}
+            >
+              <div onClick={(e) => e.stopPropagation()}>
+                <motion.div
+                  layoutId={steps[index].id.toString()}
+                  className="lg:w-[500px] md:w-[450px] w-[380px] lg:h-[500px] md:h-[450px] h-[380px] rounded-2xl relative cursor-default overflow-hidden bg-gray-100"
+                >
+                  {/* Background Image */}
+                  <Image
+                    src={steps[index].url}
+                    alt={steps[index].title}
+                    fill
+                    className="object-cover"
+                    sizes="500px"
+                  />
+
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#AE0059]/20 to-[#FB9D0C]/20 z-[1]" />
+
+                  {/* Step Number - Glassmorphism */}
+                  <div className="absolute top-8 left-8 w-20 h-20 rounded-full backdrop-blur-xl bg-white/20 border-2 border-white/40 flex items-center justify-center shadow-2xl z-10">
+                    <span className="text-4xl font-bold text-white">{steps[index].number}</span>
+                  </div>
+
+                  {/* Content */}
+                  <article className="dark:bg-black/70 bg-white/90 backdrop-blur-md absolute bottom-0 left-0 w-full rounded-t-2xl p-8 z-[2]">
+                    <motion.h1
+                      initial={{ scaleY: 0.2 }}
+                      animate={{ scaleY: 1 }}
+                      exit={{ scaleY: 0.2 }}
+                      transition={{ duration: 0.2, delay: 0.2 }}
+                      className="text-2xl font-bold text-gray-900 mb-3"
+                    >
+                      {steps[index].title}
+                    </motion.h1>
+                    <motion.p
+                      initial={{ y: -10, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -10, opacity: 0 }}
+                      transition={{ duration: 0.2, delay: 0.2 }}
+                      className="text-base leading-relaxed text-gray-700"
+                    >
+                      {steps[index].description}
+                    </motion.p>
+                  </article>
+                </motion.div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}

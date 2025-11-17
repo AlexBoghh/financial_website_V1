@@ -48,7 +48,10 @@
       "Skill(frontend-design)",
       "WebFetch(domain:wise.com)",
       "WebFetch(domain:codepen.io)",
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(if not exist \"E:\\Work\\financial-website-nextjs\\public\\images\" mkdir \"E:\\Work\\financial-website-nextjs\\public\\images\")",
+      "Bash(if not exist \"public\\images\" mkdir \"public\\images\")",
+      "Bash(if exist nul del /Q nul)"
     ],
     "deny": [],
     "ask": []

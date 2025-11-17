@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Logo from '@/components/ui/logo'
-import { Menu, X, ChevronDown, Wallet, CreditCard, Send, Calculator, Truck, Globe, Users, Code, BookOpen, FileText, DollarSign, Mail } from 'lucide-react'
+import { Menu, X, ChevronDown, Wallet, CreditCard, Send, Calculator, Truck, Globe, Users, Code, BookOpen, FileText, DollarSign, Mail, Building2, Smartphone, HelpCircle, Award, TrendingUp, Lightbulb, Package, Newspaper, Star, Image, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import React from 'react'
 import { cn } from '@/lib/utils'
@@ -10,41 +10,65 @@ import { useScroll } from 'motion/react'
 
 const menuItems = [
     {
-        name: 'Products',
-        href: '#',
+        name: 'Individuals',
+        href: '/individuals',
         megamenu: true,
         submenu: [
             {
-                category: 'For Individuals',
-                categoryHref: '/individuals',
-                description: 'Personal finance solutions',
-                isLandingPage: true,
+                category: 'Personal Products',
+                description: 'Money transfer & management',
                 items: [
-                    { name: 'Wallets', href: '#', description: 'Multi-currency digital wallets', icon: Wallet },
-                    { name: 'Cards', href: '#', description: 'Virtual & physical cards', icon: CreditCard },
-                    { name: 'Remittance', href: '#', description: 'Send money globally', icon: Send },
-                    { name: 'Rate Calculator', href: '#', description: 'Check exchange rates', icon: Calculator },
+                    { name: 'Remittance', href: '/individuals/remittance', description: 'Send money globally', icon: Send },
+                    { name: 'Delivery Methods', href: '/individuals/delivery-methods', description: 'Multiple payout options', icon: Truck },
+                    { name: 'Network Coverage', href: '/individuals/network-coverage', description: '200+ countries', icon: Globe },
                 ]
             },
             {
-                category: 'For Businesses',
-                categoryHref: '/business',
-                description: 'Enterprise payment solutions',
-                isLandingPage: true,
+                category: 'Why Choose Us',
+                description: 'Benefits & features',
                 items: [
-                    { name: 'Business Wallets', href: '#', description: 'Multi-currency accounts', icon: Wallet },
-                    { name: 'Corporate Cards', href: '#', description: 'Team expense management', icon: CreditCard },
-                    { name: 'Bulk Payments', href: '#', description: 'Mass payouts & transfers', icon: Send },
-                    { name: 'Payment Accounts', href: '#', description: 'Dedicated IBAN accounts', icon: DollarSign },
+                    { name: 'Why USI Money?', href: '/individuals/why-usi-money', description: 'Pros and cons explained', icon: Award },
+                    { name: 'Become an Affiliate', href: '/individuals/affiliate', description: 'Earn commissions', icon: Users },
                 ]
             },
             {
-                category: 'Features',
-                description: 'Additional capabilities',
+                category: 'Get Started',
+                description: 'Downloads & support',
                 items: [
-                    { name: 'Delivery Methods', href: '#', description: 'Multiple payout options', icon: Truck },
-                    { name: 'Network Coverage', href: '#', description: '200+ countries', icon: Globe },
-                    { name: 'Become an Affiliate', href: '#', description: 'Partner with us', icon: Users },
+                    { name: 'Download App', href: '/individuals/download-app', description: 'iOS & Android apps', icon: Smartphone },
+                    { name: 'Help Center', href: '/individuals/help-center', description: 'Support articles', icon: HelpCircle },
+                ]
+            }
+        ]
+    },
+    {
+        name: 'Businesses',
+        href: '/business',
+        megamenu: true,
+        submenu: [
+            {
+                category: 'Business Solutions',
+                description: 'Enterprise payment tools',
+                items: [
+                    { name: 'Corporate FX', href: '/business/corporate-fx', description: 'Foreign exchange solutions', icon: TrendingUp },
+                    { name: 'Network Coverage', href: '/business/network-coverage', description: 'Global business network', icon: Globe },
+                ]
+            },
+            {
+                category: 'Why Choose Us',
+                description: 'Business benefits',
+                items: [
+                    { name: 'Why USI FX?', href: '/business/why-usi-fx', description: 'Business pros and cons', icon: Lightbulb },
+                    { name: 'Become an Affiliate', href: '/business/affiliate', description: 'Partner program', icon: Users },
+                ]
+            },
+            {
+                category: 'Get Started',
+                description: 'Resources & apps',
+                items: [
+                    { name: 'Download App', href: '/business/download-app', description: 'Business mobile app', icon: Smartphone },
+                    { name: 'Contact Sales', href: '/business/contact-sales', description: 'Talk to our team', icon: Mail },
+                    { name: 'Help Center', href: '/business/help-center', description: 'Business support', icon: HelpCircle },
                 ]
             }
         ]
@@ -80,30 +104,20 @@ const menuItems = [
         megamenu: true,
         submenu: [
             {
-                category: 'For Platforms',
-                description: 'Embedded solutions',
+                category: 'Platform Solutions',
+                description: 'Embedded payment services',
                 items: [
-                    { name: 'Payouts', href: '#', description: 'Global payment disbursements', icon: Send },
-                    { name: 'For Platforms', href: '#', description: 'Embedded payment solutions', icon: Code },
-                    { name: 'Whitelabels', href: '#', description: 'Launch your branded platform', icon: Users },
+                    { name: 'Pay Outs', href: '/solutions/payouts', description: 'Pay anyone, anywhere, in their preferred currency', icon: Send },
+                    { name: 'For Platforms', href: '/solutions/platforms', description: 'Whitelabel solutions', icon: Package },
+                    { name: 'Whitelabels', href: '/solutions/whitelabel', description: 'Launch your branded platform', icon: Building2 },
                 ]
             },
             {
                 category: 'API Services',
                 description: 'Build with our APIs',
                 items: [
-                    { name: 'BaaS', href: '#', description: 'Banking as a Service', icon: DollarSign },
-                    { name: 'RaaS', href: '#', description: 'Remittance as a Service', icon: Globe },
-                    { name: 'Payment Accounts', href: '#', description: 'Multi-currency accounts', icon: Wallet },
-                ]
-            },
-            {
-                category: 'Industries',
-                description: 'Tailored solutions',
-                items: [
-                    { name: 'E-commerce', href: '#', description: 'Online retail payments', icon: Send },
-                    { name: 'Marketplaces', href: '#', description: 'Multi-vendor platforms', icon: Users },
-                    { name: 'Gig Economy', href: '#', description: 'Freelancer payments', icon: DollarSign },
+                    { name: 'Remittance as a Service', href: '/solutions/raas', description: 'RaaS for partners', icon: Globe },
+                    { name: 'Payment Accounts', href: '/solutions/payment-accounts', description: 'Multi-currency accounts', icon: Wallet },
                 ]
             }
         ]
@@ -117,27 +131,23 @@ const menuItems = [
                 category: 'Get Started',
                 description: 'Begin your integration',
                 items: [
-                    { name: 'Quick Start', href: '#', description: '5-minute setup guide', icon: Code },
-                    { name: 'API Keys', href: '#', description: 'Generate API credentials', icon: Code },
-                    { name: 'Sample Projects', href: '#', description: 'Ready-to-use examples', icon: FileText },
+                    { name: 'Get Started', href: '/developers/get-started', description: '5-minute setup guide', icon: Code },
+                    { name: 'Guides', href: '/developers/guides', description: 'Integration tutorials', icon: BookOpen },
                 ]
             },
             {
                 category: 'Documentation',
                 description: 'Technical resources',
                 items: [
-                    { name: 'API Reference', href: '#', description: 'Complete API documentation', icon: BookOpen },
-                    { name: 'SDKs & Libraries', href: '#', description: 'Official client libraries', icon: Code },
-                    { name: 'Webhooks', href: '#', description: 'Event notifications', icon: Send },
+                    { name: 'Developer Resources', href: '/developers/resources', description: 'SDKs, libraries & tools', icon: Code },
+                    { name: 'API Reference', href: '/developers/api-reference', description: 'Complete API documentation', icon: FileText },
                 ]
             },
             {
                 category: 'Support',
-                description: 'We are here to help',
+                description: 'System monitoring',
                 items: [
-                    { name: 'API Status', href: '#', description: 'Real-time system status', icon: Globe },
-                    { name: 'Changelog', href: '#', description: 'Latest API updates', icon: FileText },
-                    { name: 'Developer Forum', href: '#', description: 'Community discussions', icon: Users },
+                    { name: 'API Status', href: '/developers/api-status', description: 'Real-time system status', icon: Globe },
                 ]
             }
         ]
@@ -149,35 +159,76 @@ const menuItems = [
         submenu: [
             {
                 category: 'Learn',
-                description: 'Knowledge base',
+                description: 'Knowledge & insights',
                 items: [
-                    { name: 'Blog', href: '#', description: 'Latest news & insights', icon: FileText },
-                    { name: 'Help Center', href: '#', description: 'Support articles', icon: BookOpen },
-                    { name: 'Video Tutorials', href: '#', description: 'Step-by-step guides', icon: FileText },
+                    { name: 'Guides', href: '/resources/guides', description: 'How-to guides', icon: BookOpen },
+                    { name: 'Testimonials', href: '/resources/testimonials', description: 'Customer success stories', icon: Star },
+                    { name: 'Blog', href: '/resources/blog', description: 'Latest news & insights', icon: Newspaper },
                 ]
             },
             {
-                category: 'Company',
-                description: 'About us',
+                category: 'Media',
+                description: 'Press & visuals',
                 items: [
-                    { name: 'About USI Money', href: '#', description: 'Our story & mission', icon: Users },
-                    { name: 'Careers', href: '#', description: 'Join our team', icon: Users },
-                    { name: 'Press Kit', href: '#', description: 'Media resources', icon: FileText },
+                    { name: 'Press Release', href: '/resources/press-release', description: 'Latest announcements', icon: FileText },
+                    { name: 'Gallery', href: '/resources/gallery', description: 'Photo & video gallery', icon: Image },
                 ]
             },
             {
                 category: 'Partner With Us',
                 description: 'Collaboration opportunities',
                 items: [
-                    { name: 'Become a Partner', href: '#', description: 'Partnership programs', icon: Users },
-                    { name: 'Affiliate Program', href: '#', description: 'Earn commissions', icon: DollarSign },
-                    { name: 'Contact Sales', href: '#', description: 'Enterprise solutions', icon: Mail },
+                    { name: 'Become a Partner', href: '/resources/become-partner', description: 'Partnership programs', icon: Users },
+                    { name: 'FAQs', href: '/resources/faqs', description: 'Frequently asked questions', icon: HelpCircle },
                 ]
             }
         ]
     },
-    { name: 'Pricing', href: '#' },
-    { name: 'Contact', href: '#' },
+    {
+        name: 'Pricing',
+        href: '#',
+        megamenu: true,
+        submenu: [
+            {
+                category: 'Personal',
+                description: 'Individual pricing',
+                items: [
+                    { name: 'Individuals', href: '/pricing/individuals', description: 'Personal account pricing', icon: Users },
+                ]
+            },
+            {
+                category: 'Business',
+                description: 'Enterprise pricing',
+                items: [
+                    { name: 'Businesses', href: '/pricing/businesses', description: 'Business account pricing', icon: Building2 },
+                    { name: 'Whitelabels', href: '/pricing/whitelabels', description: 'Partner pricing', icon: Package },
+                    { name: 'Payment Accounts', href: '/pricing/payment-accounts', description: 'Account pricing', icon: Wallet },
+                ]
+            }
+        ]
+    },
+    {
+        name: 'Company',
+        href: '#',
+        megamenu: true,
+        submenu: [
+            {
+                category: 'About Us',
+                description: 'Our story & mission',
+                items: [
+                    { name: 'About Us', href: '/company/about', description: 'Who we are', icon: Building2 },
+                    { name: 'Careers', href: '/company/careers', description: 'Join our team', icon: Users },
+                ]
+            },
+            {
+                category: 'Get in Touch',
+                description: 'Contact & support',
+                items: [
+                    { name: 'Contact Us', href: '/company/contact', description: 'Get in touch with us', icon: MessageCircle },
+                ]
+            }
+        ]
+    },
 ]
 
 
@@ -200,9 +251,9 @@ export const HeaderLight = () => {
     const isPageActive = (item: any) => {
         if (!item.submenu) return pathname === item.href
 
-        // Check if any submenu category links match current path
+        // Check if any submenu item links match current path
         return item.submenu.some((section: any) =>
-            section.categoryHref && pathname === section.categoryHref
+            section.items.some((subitem: any) => pathname === subitem.href)
         )
     }
 
@@ -275,22 +326,28 @@ export const HeaderLight = () => {
                                                                 <div className="bg-gradient-to-br from-[#AE0059] to-[#FB9D0C] p-8 rounded-2xl flex flex-col justify-between">
                                                                     <div>
                                                                         <h3 className="text-2xl font-bold text-white mb-3 leading-tight">
-                                                                            {item.name === 'Products' && 'Send Money Globally'}
+                                                                            {item.name === 'Individuals' && 'Send Money Globally'}
+                                                                            {item.name === 'Businesses' && 'Corporate FX Solutions'}
                                                                             {item.name === 'Coverage' && 'Worldwide Reach'}
                                                                             {item.name === 'Solutions' && 'Build With Us'}
                                                                             {item.name === 'Developers' && 'Developer First'}
                                                                             {item.name === 'Resources' && 'Learn & Grow'}
+                                                                            {item.name === 'Pricing' && 'Transparent Pricing'}
+                                                                            {item.name === 'Company' && 'About USI Money'}
                                                                         </h3>
                                                                         <p className="text-white/90 text-sm leading-relaxed mb-6">
-                                                                            {item.name === 'Products' && 'Fast, secure, and affordable international transfers to over 200 countries.'}
+                                                                            {item.name === 'Individuals' && 'Fast, secure, and affordable international transfers to over 200 countries.'}
+                                                                            {item.name === 'Businesses' && 'Enterprise-grade foreign exchange and payment solutions for businesses worldwide.'}
                                                                             {item.name === 'Coverage' && 'Operating in 200+ countries with support for 120+ currencies worldwide.'}
                                                                             {item.name === 'Solutions' && 'Enterprise-grade APIs and embedded solutions for your platform.'}
                                                                             {item.name === 'Developers' && 'Simple APIs, extensive docs, and dedicated support for developers.'}
                                                                             {item.name === 'Resources' && 'Everything you need to succeed with USI Money.'}
+                                                                            {item.name === 'Pricing' && 'Clear, competitive rates with no hidden fees.'}
+                                                                            {item.name === 'Company' && 'Learn more about our mission, team, and career opportunities.'}
                                                                         </p>
                                                                     </div>
                                                                     <div className="space-y-3">
-                                                                        {item.name === 'Products' && (
+                                                                        {item.name === 'Individuals' && (
                                                                             <>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
@@ -303,6 +360,22 @@ export const HeaderLight = () => {
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
                                                                                     <span>Instant transfers</span>
+                                                                                </div>
+                                                                            </>
+                                                                        )}
+                                                                        {item.name === 'Businesses' && (
+                                                                            <>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>200+ countries</span>
+                                                                                </div>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>120+ currencies</span>
+                                                                                </div>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>Dedicated support</span>
                                                                                 </div>
                                                                             </>
                                                                         )}
@@ -362,11 +435,43 @@ export const HeaderLight = () => {
                                                                                 </div>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>Community support</span>
+                                                                                    <span>Customer stories</span>
                                                                                 </div>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
                                                                                     <span>Partner programs</span>
+                                                                                </div>
+                                                                            </>
+                                                                        )}
+                                                                        {item.name === 'Pricing' && (
+                                                                            <>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>No hidden fees</span>
+                                                                                </div>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>Real exchange rates</span>
+                                                                                </div>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>Flexible plans</span>
+                                                                                </div>
+                                                                            </>
+                                                                        )}
+                                                                        {item.name === 'Company' && (
+                                                                            <>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>Our mission</span>
+                                                                                </div>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>Join our team</span>
+                                                                                </div>
+                                                                                <div className="flex items-center gap-2 text-white/90 text-sm">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                                                                                    <span>Get in touch</span>
                                                                                 </div>
                                                                             </>
                                                                         )}
@@ -406,18 +511,34 @@ export const HeaderLight = () => {
                                                                         <ul className="space-y-2">
                                                                             {section.items.map((subitem: any, subIdx: number) => {
                                                                                 const Icon = subitem.icon
+                                                                                const isSubmenuItemActive = pathname === subitem.href
                                                                                 return (
                                                                                     <li key={subIdx}>
                                                                                         <Link
                                                                                             href={subitem.href}
-                                                                                            className="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
+                                                                                            className={cn(
+                                                                                                "flex items-start gap-3 p-3 rounded-xl transition-colors group",
+                                                                                                isSubmenuItemActive
+                                                                                                    ? "bg-gradient-to-r from-[#AE0059]/10 to-[#FB9D0C]/10 border-2 border-[#AE0059]/30"
+                                                                                                    : "hover:bg-gray-50 border-2 border-transparent"
+                                                                                            )}>
                                                                                             {Icon && (
                                                                                                 <div className="mt-1">
-                                                                                                    <Icon className="w-5 h-5 text-gray-400 group-hover:text-gray-600" />
+                                                                                                    <Icon className={cn(
+                                                                                                        "w-5 h-5",
+                                                                                                        isSubmenuItemActive
+                                                                                                            ? "text-[#AE0059]"
+                                                                                                            : "text-gray-400 group-hover:text-gray-600"
+                                                                                                    )} />
                                                                                                 </div>
                                                                                             )}
                                                                                             <div className="flex-1">
-                                                                                                <div className="text-sm font-semibold text-gray-900 mb-0.5">
+                                                                                                <div className={cn(
+                                                                                                    "text-sm font-semibold mb-0.5",
+                                                                                                    isSubmenuItemActive
+                                                                                                        ? "text-[#AE0059]"
+                                                                                                        : "text-gray-900"
+                                                                                                )}>
                                                                                                     {subitem.name}
                                                                                                 </div>
                                                                                                 {subitem.description && (

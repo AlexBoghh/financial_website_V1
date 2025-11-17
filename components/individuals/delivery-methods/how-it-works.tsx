@@ -1,0 +1,119 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "motion/react";
+import Image from "next/image";
+
+const steps = [
+  {
+    id: 1,
+    url: "/delivery_methods/step-1.png",
+    title: "Select Recipient",
+    description: "Choose your recipient and their preferred delivery method",
+    number: "01"
+  },
+  {
+    id: 2,
+    url: "/delivery_methods/step-2.png",
+    title: "Enter Amount",
+    description: "Enter the amount and see the exact fees and exchange rate",
+    number: "02"
+  },
+  {
+    id: 3,
+    url: "/delivery_methods/step-3.png",
+    title: "Confirm & Send",
+    description: "Review details and confirm your transfer",
+    number: "03"
+  },
+  {
+    id: 4,
+    url: "/delivery_methods/step-4.png",
+    title: "Track Delivery",
+    description: "Monitor your transfer until it's delivered",
+    number: "04"
+  }
+];
+
+function Gallery({ items, index, setIndex }: {
+  items: typeof steps;
+  index: number;
+  setIndex: (index: number) => void;
+}) {
+  return (
+    <div className="w-full overflow-hidden pb-10 pt-8">
+      <div className="flex md:gap-4 gap-3 justify-center items-center px-6">
+        {items.map((item, i) => (
+          <motion.div
+            key={item.id}
+            whileTap={{ scale: 0.98 }}
+            className={`rounded-3xl ${
+              index === i
+                ? "xl:w-[500px] lg:w-[420px] md:w-[360px] w-[280px]"
+                : "xl:w-[120px] lg:w-[100px] md:w-[80px] w-[60px]"
+            } xl:h-[400px] lg:h-[360px] md:h-[320px] h-[280px] shrink-0 transition-[width] ease-in-out duration-300 cursor-pointer relative overflow-hidden bg-gray-100 shadow-lg hover:shadow-2xl`}
+            onMouseEnter={() => setIndex(i)}
+          >
+            {/* Background Image */}
+            <Image
+              src={item.url}
+              alt={item.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 200px, (max-width: 1024px) 240px, 320px"
+            />
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#AE0059]/20 to-[#FB9D0C]/20 z-[1]" />
+
+            {/* Step Number Badge - Glassmorphism */}
+            <div className={`absolute ${
+              index === i ? "top-6 left-6" : "top-6 left-1/2 -translate-x-1/2"
+            } rounded-full flex items-center justify-center z-10 ${
+              index === i ? "w-16 h-16" : "w-14 h-14"
+            } transition-all duration-300 backdrop-blur-xl bg-white/20 border-2 border-white/40 shadow-2xl`}>
+              <span className={`font-bold text-white ${
+                index === i ? "text-2xl" : "text-xl"
+              } transition-all duration-300`}>{item.number}</span>
+            </div>
+
+            {/* Content - Only show on active */}
+            {index === i && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/85 to-transparent z-[2]"
+              >
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">{item.title}</h3>
+                <p className="text-base md:text-lg text-white/95 leading-relaxed">{item.description}</p>
+              </motion.div>
+            )}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function HowItWorks() {
+  const [index, setIndex] = useState(0);
+
+  return (
+    <section className="py-32 bg-white">
+      <div className="container mx-auto px-6">
+        {/* Section Header */}
+        <div className="text-center max-w-4xl mx-auto mb-16">
+          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            How It Works
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-600">
+            Send money in just 4 simple steps, regardless of the delivery method you choose.
+          </p>
+        </div>
+
+        {/* Interactive Gallery */}
+        <Gallery items={steps} index={index} setIndex={setIndex} />
+      </div>
+    </section>
+  );
+}
