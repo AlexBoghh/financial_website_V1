@@ -237,6 +237,7 @@ export const HeaderLight = () => {
     const [menuState, setMenuState] = React.useState(false)
     const [scrolled, setScrolled] = React.useState(false)
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null)
+    const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
 
     const { scrollYProgress } = useScroll()
 
@@ -246,6 +247,20 @@ export const HeaderLight = () => {
         })
         return () => unsubscribe()
     }, [scrollYProgress])
+
+    const handleMouseEnter = (itemName: string) => {
+        if (closeTimeoutRef.current) {
+            clearTimeout(closeTimeoutRef.current)
+            closeTimeoutRef.current = null
+        }
+        setActiveDropdown(itemName)
+    }
+
+    const handleMouseLeave = () => {
+        closeTimeoutRef.current = setTimeout(() => {
+            setActiveDropdown(null)
+        }, 150)
+    }
 
     // Check if current page is active based on pathname
     const isPageActive = (item: any) => {
@@ -288,7 +303,7 @@ export const HeaderLight = () => {
                                             <li
                                                 key={index}
                                                 className="relative group"
-                                                onMouseEnter={() => item.submenu && setActiveDropdown(item.name)}>
+                                                onMouseEnter={() => item.submenu && handleMouseEnter(item.name)}>
                                                 <Link
                                                     href={item.href}
                                                     className={cn(
@@ -314,9 +329,10 @@ export const HeaderLight = () => {
                                                 {/* Mega Menu */}
                                                 {item.submenu && activeDropdown === item.name && item.megamenu && (
                                                 <div
-                                                    className="fixed left-0 right-0 top-0 pt-[72px] z-50 pointer-events-none"
-                                                    onMouseLeave={() => setActiveDropdown(null)}>
-                                                    <div className="bg-white border-t border-gray-100 shadow-2xl pointer-events-auto">
+                                                    className="fixed left-0 right-0 top-0 pt-[64px] z-50"
+                                                    onMouseEnter={() => handleMouseEnter(item.name)}
+                                                    onMouseLeave={handleMouseLeave}>
+                                                    <div className="bg-white border-t border-gray-100 shadow-2xl">
                                                         <div className="max-w-7xl mx-auto px-6 py-8">
                                                             <div className={cn(
                                                                 "grid gap-8",

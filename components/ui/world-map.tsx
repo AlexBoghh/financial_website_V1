@@ -76,6 +76,8 @@ export default function WorldMap({
                   duration: 1,
                   delay: 0.5 * i,
                   ease: "easeOut",
+                  repeat: Infinity,
+                  repeatDelay: 2,
                 }}
                 key={`start-upper-${i}`}
               ></motion.path>
