@@ -19,6 +19,7 @@ const menuItems = [
                 description: 'Money transfer & management',
                 items: [
                     { name: 'Remittance', href: '/individuals/remittance', description: 'Send money globally', icon: Send },
+                    { name: 'Rate Calculator', href: '/individuals/rate-calculator', description: 'Calculate transfer costs', icon: Calculator },
                     { name: 'Delivery Methods', href: '/individuals/delivery-methods', description: 'Multiple payout options', icon: Truck },
                     { name: 'Network Coverage', href: '/individuals/network-coverage', description: '200+ countries', icon: Globe },
                 ]
@@ -36,6 +37,7 @@ const menuItems = [
                 description: 'Downloads & support',
                 items: [
                     { name: 'Download App', href: '/individuals/download-app', description: 'iOS & Android apps', icon: Smartphone },
+                    { name: 'Contact Sales', href: '/individuals/contact-sales', description: 'Get in touch', icon: Mail },
                     { name: 'Help Center', href: '/individuals/help-center', description: 'Support articles', icon: HelpCircle },
                 ]
             }
@@ -51,6 +53,9 @@ const menuItems = [
                 description: 'Enterprise payment tools',
                 items: [
                     { name: 'Corporate FX', href: '/business/corporate-fx', description: 'Foreign exchange solutions', icon: TrendingUp },
+                    { name: 'Remittance', href: '/business/remittance', description: 'Business money transfers', icon: Send },
+                    { name: 'Rate Calculator', href: '/business/rate-calculator', description: 'Calculate FX rates', icon: Calculator },
+                    { name: 'Process Flow', href: '/business/process-flow', description: 'Payment workflows', icon: Code },
                     { name: 'Network Coverage', href: '/business/network-coverage', description: 'Global business network', icon: Globe },
                 ]
             },
@@ -82,18 +87,18 @@ const menuItems = [
                 category: 'Global Reach',
                 description: 'Our worldwide presence',
                 items: [
-                    { name: 'Countries', href: '#', description: 'Send to 200+ countries worldwide', icon: Globe },
-                    { name: 'Currencies', href: '#', description: 'Support for 120+ currencies', icon: DollarSign },
-                    { name: 'Network Partners', href: '#', description: 'Trusted global partners', icon: Users },
+                    { name: 'Countries', href: '/coverage/countries', description: 'Send to 200+ countries worldwide', icon: Globe },
+                    { name: 'Currencies', href: '/coverage/currencies', description: 'Support for 120+ currencies', icon: DollarSign },
+                    { name: 'Network Partners', href: '/coverage/network-partners', description: 'Trusted global partners', icon: Users },
                 ]
             },
             {
                 category: 'Popular Regions',
                 description: 'Top destinations',
                 items: [
-                    { name: 'Europe', href: '#', description: 'EU & European countries', icon: Globe },
-                    { name: 'Asia Pacific', href: '#', description: 'APAC region coverage', icon: Globe },
-                    { name: 'Americas', href: '#', description: 'North & South America', icon: Globe },
+                    { name: 'Europe', href: '/coverage/europe', description: 'EU & European countries', icon: Globe },
+                    { name: 'Asia Pacific', href: '/coverage/asia-pacific', description: 'APAC region coverage', icon: Globe },
+                    { name: 'Americas', href: '/coverage/americas', description: 'North & South America', icon: Globe },
                 ]
             }
         ]
@@ -117,6 +122,7 @@ const menuItems = [
                 description: 'Build with our APIs',
                 items: [
                     { name: 'Remittance as a Service', href: '/solutions/raas', description: 'RaaS for partners', icon: Globe },
+                    { name: 'Banking as a Service', href: '/solutions/baas', description: 'BaaS integration', icon: Building2 },
                     { name: 'Payment Accounts', href: '/solutions/payment-accounts', description: 'Multi-currency accounts', icon: Wallet },
                 ]
             }
@@ -208,23 +214,16 @@ const menuItems = [
         ]
     },
     {
-        name: 'Company',
+        name: 'Contact',
         href: '#',
         megamenu: true,
         submenu: [
             {
-                category: 'About Us',
-                description: 'Our story & mission',
-                items: [
-                    { name: 'About Us', href: '/company/about', description: 'Who we are', icon: Building2 },
-                    { name: 'Careers', href: '/company/careers', description: 'Join our team', icon: Users },
-                ]
-            },
-            {
                 category: 'Get in Touch',
                 description: 'Contact & support',
                 items: [
-                    { name: 'Contact Us', href: '/company/contact', description: 'Get in touch with us', icon: MessageCircle },
+                    { name: 'Contact Us', href: '/contact/contact-us', description: 'Get in touch with us', icon: MessageCircle },
+                    { name: 'About Us', href: '/contact/about-us', description: 'Who we are', icon: Building2 },
                 ]
             }
         ]
@@ -276,7 +275,12 @@ export const HeaderLight = () => {
         <header>
             <nav
                 data-state={menuState && 'active'}
-                className={cn('fixed z-[999] w-full border-b border-white/10 bg-white/40 backdrop-blur-2xl shadow-sm transition-all duration-300', scrolled && 'border-white/20 bg-white/50')}>
+                style={{
+                    backdropFilter: 'blur(20px) saturate(180%)',
+                    WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                    backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.8)' : 'rgba(255, 255, 255, 0.75)'
+                }}
+                className={cn('fixed top-0 z-[999] w-full border-b shadow-sm transition-all duration-300', scrolled && 'border-white/20 bg-white/50')}>
                 <div className="mx-auto max-w-7xl px-6 transition-all duration-300">
                     <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
                         <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
@@ -349,7 +353,7 @@ export const HeaderLight = () => {
                                                                             {item.name === 'Developers' && 'Developer First'}
                                                                             {item.name === 'Resources' && 'Learn & Grow'}
                                                                             {item.name === 'Pricing' && 'Transparent Pricing'}
-                                                                            {item.name === 'Company' && 'About USI Money'}
+                                                                            {item.name === 'Contact' && 'Get in Touch'}
                                                                         </h3>
                                                                         <p className="text-white/90 text-sm leading-relaxed mb-6">
                                                                             {item.name === 'Individuals' && 'Fast, secure, and affordable international transfers to over 200 countries.'}
@@ -359,7 +363,7 @@ export const HeaderLight = () => {
                                                                             {item.name === 'Developers' && 'Simple APIs, extensive docs, and dedicated support for developers.'}
                                                                             {item.name === 'Resources' && 'Everything you need to succeed with USI Money.'}
                                                                             {item.name === 'Pricing' && 'Clear, competitive rates with no hidden fees.'}
-                                                                            {item.name === 'Company' && 'Learn more about our mission, team, and career opportunities.'}
+                                                                            {item.name === 'Contact' && 'Connect with our team and learn more about USI Money.'}
                                                                         </p>
                                                                     </div>
                                                                     <div className="space-y-3">
@@ -475,19 +479,19 @@ export const HeaderLight = () => {
                                                                                 </div>
                                                                             </>
                                                                         )}
-                                                                        {item.name === 'Company' && (
+                                                                        {item.name === 'Contact' && (
                                                                             <>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>Our mission</span>
+                                                                                    <span>Email us</span>
                                                                                 </div>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>Join our team</span>
+                                                                                    <span>Live chat</span>
                                                                                 </div>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>Get in touch</span>
+                                                                                    <span>About us</span>
                                                                                 </div>
                                                                             </>
                                                                         )}

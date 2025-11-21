@@ -8,7 +8,7 @@ import BusinessAppContent from "./business-app-content";
 
 export default function DownloadAppHero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e]">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e]">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-white/5 rounded-full blur-3xl" />

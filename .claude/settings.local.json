@@ -55,7 +55,11 @@
       "mcp__shadcn__search_items_in_registries",
       "WebFetch(domain:magicui.design)",
       "Bash(if not exist \"E:\\Work\\financial-website-nextjs\\app\\business\\network-coverage\" mkdir \"E:\\Work\\financial-website-nextjs\\app\\business\\network-coverage\")",
-      "Bash(if not exist \"E:\\Work\\financial-website-nextjs\\components\\business\\network-coverage\" mkdir \"E:\\Work\\financial-website-nextjs\\components\\business\\network-coverage\")"
+      "Bash(if not exist \"E:\\Work\\financial-website-nextjs\\components\\business\\network-coverage\" mkdir \"E:\\Work\\financial-website-nextjs\\components\\business\\network-coverage\")",
+      "Bash(pip install:*)",
+      "WebFetch(domain:www.revolut.com)",
+      "Bash(set:*)",
+      "Bash(powershell -Command:*)"
     ],
     "deny": [],
     "ask": []
