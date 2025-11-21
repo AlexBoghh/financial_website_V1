@@ -2,11 +2,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Logo from '@/components/ui/logo'
-import { Menu, X, ChevronDown, Wallet, CreditCard, Send, Calculator, Truck, Globe, Users, Code, BookOpen, FileText, DollarSign, Mail, Building2, Smartphone, HelpCircle, Award, TrendingUp, Lightbulb, Package, Newspaper, Star, Image, MessageCircle } from 'lucide-react'
+import { Menu, X, ChevronDown, Wallet, CreditCard, Send, Calculator, Truck, Globe, Users, Code, BookOpen, FileText, DollarSign, Mail, Building2, Smartphone, HelpCircle, Award, TrendingUp, Lightbulb, Package, Newspaper, Star, Image, MessageCircle, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import React from 'react'
 import { cn } from '@/lib/utils'
-import { useScroll } from 'motion/react'
 
 const menuItems = [
     {
@@ -91,15 +90,6 @@ const menuItems = [
                     { name: 'Currencies', href: '/coverage/currencies', description: 'Support for 120+ currencies', icon: DollarSign },
                     { name: 'Network Partners', href: '/coverage/network-partners', description: 'Trusted global partners', icon: Users },
                 ]
-            },
-            {
-                category: 'Popular Regions',
-                description: 'Top destinations',
-                items: [
-                    { name: 'Europe', href: '/coverage/europe', description: 'EU & European countries', icon: Globe },
-                    { name: 'Asia Pacific', href: '/coverage/asia-pacific', description: 'APAC region coverage', icon: Globe },
-                    { name: 'Americas', href: '/coverage/americas', description: 'North & South America', icon: Globe },
-                ]
             }
         ]
     },
@@ -109,20 +99,19 @@ const menuItems = [
         megamenu: true,
         submenu: [
             {
-                category: 'Platform Solutions',
-                description: 'Embedded payment services',
-                items: [
-                    { name: 'Pay Outs', href: '/solutions/payouts', description: 'Pay anyone, anywhere, in their preferred currency', icon: Send },
-                    { name: 'For Platforms', href: '/solutions/platforms', description: 'Whitelabel solutions', icon: Package },
-                    { name: 'Whitelabels', href: '/solutions/whitelabel', description: 'Launch your branded platform', icon: Building2 },
-                ]
+                category: 'Pay Outs',
+                description: 'Pay anyone, anywhere, in the currency they prefer. With Payouts, managing payments becomes seamless and your recipients stay happy',
+                categoryHref: '/solutions/payouts',
+                isLandingPage: true,
+                items: []
             },
             {
-                category: 'API Services',
-                description: 'Build with our APIs',
+                category: 'For Platforms',
+                description: 'Platform solutions',
                 items: [
-                    { name: 'Remittance as a Service', href: '/solutions/raas', description: 'RaaS for partners', icon: Globe },
-                    { name: 'Banking as a Service', href: '/solutions/baas', description: 'BaaS integration', icon: Building2 },
+                    { name: 'Whitelabels', href: '/solutions/whitelabel', description: 'Launch your branded platform', icon: Building2 },
+                    { name: 'BaaS', href: '/solutions/baas', description: 'Banking as a Service integration', icon: Building2 },
+                    { name: 'RaaS', href: '/solutions/raas', description: 'Remittance as a Service for partners', icon: Globe },
                     { name: 'Payment Accounts', href: '/solutions/payment-accounts', description: 'Multi-currency accounts', icon: Wallet },
                 ]
             }
@@ -234,20 +223,21 @@ const menuItems = [
 export const HeaderLight = () => {
     const pathname = usePathname()
     const [menuState, setMenuState] = React.useState(false)
-    const [scrolled, setScrolled] = React.useState(false)
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null)
     const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
 
-    const { scrollYProgress } = useScroll()
-
+    // Clear timeout when component unmounts
     React.useEffect(() => {
-        const unsubscribe = scrollYProgress.on('change', (latest) => {
-            setScrolled(latest > 0.05)
-        })
-        return () => unsubscribe()
-    }, [scrollYProgress])
+        return () => {
+            if (closeTimeoutRef.current) {
+                clearTimeout(closeTimeoutRef.current)
+            }
+        }
+    }, [])
 
+    // Simplified hover handlers - more reliable
     const handleMouseEnter = (itemName: string) => {
+        // Clear any pending close timeout
         if (closeTimeoutRef.current) {
             clearTimeout(closeTimeoutRef.current)
             closeTimeoutRef.current = null
@@ -256,20 +246,29 @@ export const HeaderLight = () => {
     }
 
     const handleMouseLeave = () => {
+        // Short delay to allow moving to dropdown
         closeTimeoutRef.current = setTimeout(() => {
             setActiveDropdown(null)
         }, 150)
     }
 
-    // Check if current page is active based on pathname
-    const isPageActive = (item: any) => {
+    // Toggle dropdown on click (fallback for touch devices)
+    const handleClick = (e: React.MouseEvent, itemName: string, hasSubmenu: boolean) => {
+        if (hasSubmenu) {
+            e.preventDefault()
+            setActiveDropdown(activeDropdown === itemName ? null : itemName)
+        }
+    }
+
+    // Check if current page is active based on pathname (memoized for performance)
+    const isPageActive = React.useCallback((item: any) => {
         if (!item.submenu) return pathname === item.href
 
         // Check if any submenu item links match current path
         return item.submenu.some((section: any) =>
-            section.items.some((subitem: any) => pathname === subitem.href)
+            section.items?.some((subitem: any) => pathname === subitem.href)
         )
-    }
+    }, [pathname])
 
     return (
         <header>
@@ -278,9 +277,9 @@ export const HeaderLight = () => {
                 style={{
                     backdropFilter: 'blur(20px) saturate(180%)',
                     WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-                    backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.8)' : 'rgba(255, 255, 255, 0.75)'
+                    backgroundColor: 'rgba(255, 255, 255, 0.8)'
                 }}
-                className={cn('fixed top-0 z-[999] w-full border-b shadow-sm transition-all duration-300', scrolled && 'border-white/20 bg-white/50')}>
+                className="fixed top-0 z-[999] w-full border-b border-gray-200 shadow-sm transition-all duration-300">
                 <div className="mx-auto max-w-7xl px-6 transition-all duration-300">
                     <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
                         <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
@@ -299,48 +298,52 @@ export const HeaderLight = () => {
                                 <X className="in-data-[state=active]:rotate-0 in-data-[state=active]:scale-100 in-data-[state=active]:opacity-100 absolute inset-0 m-auto size-6 -rotate-180 scale-0 opacity-0 duration-200" />
                             </button>
 
-                            <div className="hidden lg:block">
-                                <ul className="flex gap-6 text-sm items-center">
+                            <div className="hidden lg:block" onMouseLeave={handleMouseLeave}>
+                                <ul className="flex gap-4 text-sm items-center">
                                     {menuItems.map((item, index) => {
-                                        const isActive = isPageActive(item)
-                                        return (
-                                            <li
-                                                key={index}
-                                                className="relative group"
-                                                onMouseEnter={() => item.submenu && handleMouseEnter(item.name)}>
-                                                <Link
-                                                    href={item.href}
-                                                    className={cn(
-                                                        "flex items-center gap-1 duration-150 relative",
-                                                        scrolled
-                                                            ? isActive
-                                                                ? "text-[#AE0059] font-semibold"
-                                                                : "text-gray-600 hover:text-gray-900"
-                                                            : isActive
-                                                                ? "text-white font-semibold"
-                                                                : "text-white hover:text-white/80"
-                                                    )}>
-                                                    <span>{item.name}</span>
-                                                    {item.submenu && <ChevronDown className="size-3" />}
-                                                    {isActive && (
-                                                        <span className={cn(
-                                                            "absolute -bottom-1 left-0 right-0 h-0.5 rounded-full",
-                                                            scrolled ? "bg-[#AE0059]" : "bg-white"
-                                                        )} />
-                                                    )}
-                                                </Link>
+                                                        const isActive = isPageActive(item)
+                                                        const isOpen = activeDropdown === item.name
+                                                        return (
+                                                            <li
+                                                                key={index}
+                                                                className="relative"
+                                                                onMouseEnter={() => handleMouseEnter(item.name)}>
+                                                                <Link
+                                                                    href={item.href}
+                                                                    onClick={(e) => handleClick(e, item.name, !!item.submenu)}
+                                                                    className={cn(
+                                                                        "flex items-center gap-1 py-1 transition-colors duration-150 relative",
+                                                                        isActive
+                                                                            ? "text-[#AE0059] font-semibold"
+                                                                            : "text-gray-700 hover:text-gray-900"
+                                                                    )}>
+                                                                    <span>{item.name}</span>
+                                                                    {item.submenu && (
+                                                                        <ChevronDown className={cn(
+                                                                            "size-3 transition-transform duration-200",
+                                                                            isOpen && "rotate-180"
+                                                                        )} />
+                                                                    )}
+                                                                    {isActive && (
+                                                                        <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#AE0059]" />
+                                                                    )}
+                                                                </Link>
 
                                                 {/* Mega Menu */}
                                                 {item.submenu && activeDropdown === item.name && item.megamenu && (
                                                 <div
-                                                    className="fixed left-0 right-0 top-0 pt-[64px] z-50"
+                                                    className="fixed left-0 right-0 top-[72px] z-[1000]"
                                                     onMouseEnter={() => handleMouseEnter(item.name)}
                                                     onMouseLeave={handleMouseLeave}>
-                                                    <div className="bg-white border-t border-gray-100 shadow-2xl">
+                                                    <div className="bg-white border-t border-gray-200 shadow-2xl"
+style={{
+                                                        minHeight: '200px'
+                                                    }}>
                                                         <div className="max-w-7xl mx-auto px-6 py-8">
                                                             <div className={cn(
                                                                 "grid gap-8",
-                                                                item.name === 'Coverage' ? "grid-cols-3" : "grid-cols-4"
+                                                                item.name === 'Coverage' ? "grid-cols-2" :
+                                                                item.name === 'Solutions' ? "grid-cols-3" : "grid-cols-4"
                                                             )}>
                                                                 {/* Left Promotional Column */}
                                                                 <div className="bg-gradient-to-br from-[#AE0059] to-[#FB9D0C] p-8 rounded-2xl flex flex-col justify-between">
@@ -349,7 +352,7 @@ export const HeaderLight = () => {
                                                                             {item.name === 'Individuals' && 'Send Money Globally'}
                                                                             {item.name === 'Businesses' && 'Corporate FX Solutions'}
                                                                             {item.name === 'Coverage' && 'Worldwide Reach'}
-                                                                            {item.name === 'Solutions' && 'Build With Us'}
+                                                                            {item.name === 'Solutions' && 'Payment Solutions'}
                                                                             {item.name === 'Developers' && 'Developer First'}
                                                                             {item.name === 'Resources' && 'Learn & Grow'}
                                                                             {item.name === 'Pricing' && 'Transparent Pricing'}
@@ -359,7 +362,7 @@ export const HeaderLight = () => {
                                                                             {item.name === 'Individuals' && 'Fast, secure, and affordable international transfers to over 200 countries.'}
                                                                             {item.name === 'Businesses' && 'Enterprise-grade foreign exchange and payment solutions for businesses worldwide.'}
                                                                             {item.name === 'Coverage' && 'Operating in 200+ countries with support for 120+ currencies worldwide.'}
-                                                                            {item.name === 'Solutions' && 'Enterprise-grade APIs and embedded solutions for your platform.'}
+                                                                            {item.name === 'Solutions' && 'Powerful payment infrastructure for platforms and businesses. From payouts to whitelabel solutions.'}
                                                                             {item.name === 'Developers' && 'Simple APIs, extensive docs, and dedicated support for developers.'}
                                                                             {item.name === 'Resources' && 'Everything you need to succeed with USI Money.'}
                                                                             {item.name === 'Pricing' && 'Clear, competitive rates with no hidden fees.'}
@@ -419,15 +422,15 @@ export const HeaderLight = () => {
                                                                             <>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>RESTful APIs</span>
+                                                                                    <span>Global payouts</span>
                                                                                 </div>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>White-label ready</span>
+                                                                                    <span>Whitelabel platforms</span>
                                                                                 </div>
                                                                                 <div className="flex items-center gap-2 text-white/90 text-sm">
                                                                                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                                                                                    <span>Enterprise support</span>
+                                                                                    <span>API integrations</span>
                                                                                 </div>
                                                                             </>
                                                                         )}
@@ -505,28 +508,31 @@ export const HeaderLight = () => {
                                                                         <div key={idx} className="space-y-4">
                                                                             <div>
                                                                                 {section.isLandingPage ? (
-                                                                                    <Link
-                                                                                        href={section.categoryHref}
-                                                                                        className="inline-block mb-1 group/header"
-                                                                                    >
-                                                                                        <div className={cn(
-                                                                                            "text-base font-bold transition-colors flex items-center gap-2",
-                                                                                            isSectionActive
-                                                                                                ? "text-[#AE0059]"
-                                                                                                : "text-gray-900 group-hover/header:text-[#AE0059]"
-                                                                                        )}>
+                                                                                    <>
+                                                                                        <div className="text-base font-bold text-gray-900 mb-2">
                                                                                             {section.category}
-                                                                                            <span className="text-xs opacity-70">→</span>
                                                                                         </div>
-                                                                                    </Link>
+                                                                                        <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                                                                                            {section.description}
+                                                                                        </p>
+                                                                                        <Link
+                                                                                            href={section.categoryHref}
+                                                                                            className="inline-flex items-center gap-1 text-sm font-semibold text-[#AE0059] hover:text-[#D84B7F] transition-colors group"
+                                                                                        >
+                                                                                            Get in Touch
+                                                                                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                                                                        </Link>
+                                                                                    </>
                                                                                 ) : (
-                                                                                    <div className="text-base font-bold text-gray-900 mb-1">
-                                                                                        {section.category}
-                                                                                    </div>
+                                                                                    <>
+                                                                                        <div className="text-base font-bold text-gray-900 mb-1">
+                                                                                            {section.category}
+                                                                                        </div>
+                                                                                        <div className="text-xs text-gray-500">
+                                                                                            {section.description}
+                                                                                        </div>
+                                                                                    </>
                                                                                 )}
-                                                                                <div className="text-xs text-gray-500">
-                                                                                    {section.description}
-                                                                                </div>
                                                                             </div>
                                                                         <ul className="space-y-2">
                                                                             {section.items.map((subitem: any, subIdx: number) => {
@@ -602,12 +608,7 @@ export const HeaderLight = () => {
                                 </ul>
                             </div>
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit md:items-center">
-                                <div className={cn(
-                                    "hidden lg:flex items-center gap-3 text-sm border-r pr-4",
-                                    scrolled
-                                        ? "text-gray-600 border-gray-300"
-                                        : "text-white border-white/30"
-                                )}>
+                                <div className="hidden lg:flex items-center gap-3 text-sm border-r pr-4 text-gray-600 border-gray-300">
                                     <span>EN</span>
                                     <span>|</span>
                                     <span>PK</span>
@@ -616,11 +617,7 @@ export const HeaderLight = () => {
                                     asChild
                                     variant="outline"
                                     size="sm"
-                                    className={cn(
-                                        scrolled
-                                            ? "border-gray-300 text-gray-700 hover:bg-gray-100"
-                                            : "bg-white border-white text-gray-900 hover:bg-white/90"
-                                    )}>
+                                    className="border-gray-300 text-gray-700 hover:bg-gray-100">
                                     <Link href="#">
                                         <span>Login</span>
                                     </Link>

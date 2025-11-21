@@ -59,9 +59,9 @@ export default function GlobeSection() {
             })
 
             // Animate globe
-            gsap.from('.globe-container', {
-                opacity: 0,
-                scale: 0.8,
+            gsap.to('.globe-container', {
+                opacity: 1,
+                scale: 1,
                 duration: 1.2,
                 ease: 'power3.out',
                 scrollTrigger: {
@@ -195,7 +195,14 @@ export default function GlobeSection() {
 
                     {/* Globe - Lazy loaded */}
                     <Suspense fallback={
-                        <div className="globe-container relative" style={{ zIndex: 10 }}>
+                        <div
+                            className="globe-container relative"
+                            style={{
+                                zIndex: 10,
+                                opacity: 0,
+                                transform: 'scale(0.8)',
+                            }}
+                        >
                             <div className="w-full max-w-[600px] mx-auto aspect-square flex items-center justify-center">
                                 <div className="w-16 h-16 border-4 border-[#AE0059] border-t-transparent rounded-full animate-spin" />
                             </div>

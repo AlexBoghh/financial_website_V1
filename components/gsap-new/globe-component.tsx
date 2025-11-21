@@ -64,7 +64,13 @@ export default function GlobeComponent() {
   }, [])
 
   return (
-    <div className="globe-container relative" style={{ zIndex: 10 }}>
+    <div
+      className="globe-container relative opacity-0"
+      style={{
+        zIndex: 10,
+      }}
+      suppressHydrationWarning
+    >
       <div className="w-full max-w-[600px] mx-auto" style={{ aspectRatio: '1' }}>
         <canvas
           ref={canvasRef}

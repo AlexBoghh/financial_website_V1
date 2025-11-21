@@ -1,5 +1,4 @@
 'use client';
-import { ReactLenis } from 'lenis/react';
 import { useTransform, motion, useScroll, MotionValue } from 'motion/react';
 import { useRef, forwardRef } from 'react';
 import { Marquee } from '@/components/ui/marquee';
@@ -197,43 +196,41 @@ export default function FeaturesStickyScroll() {
   });
 
   return (
-    <ReactLenis root>
-      <div className='bg-white'>
-        <main className='relative' ref={container}>
-          {/* Sticky Header - only sticky within the container */}
-          <div className='sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-gray-200/50'>
-            <section className='text-gray-900 w-full py-12 px-6'>
-              <div className='max-w-4xl mx-auto text-center space-y-3'>
-                <h2 className='text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight'>
-                  Why Choose GlobalPay
-                </h2>
-                <p className='text-lg md:text-xl text-gray-600 max-w-2xl mx-auto'>
-                  Experience the future of international money transfers with our secure, fast, and transparent platform.
-                </p>
-              </div>
-            </section>
-          </div>
-
-          <section className='text-white w-full bg-white pt-8'>
-            {features.map((feature, i) => {
-              const targetScale = 1 - (features.length - i) * 0.05;
-              return (
-                <Card
-                  key={`p_${i}`}
-                  i={i}
-                  title={feature?.title}
-                  color={feature?.color}
-                  description={feature?.description}
-                  progress={scrollYProgress}
-                  range={[i * 0.25, 1]}
-                  targetScale={targetScale}
-                />
-              );
-            })}
+    <div className='bg-white'>
+      <main className='relative' ref={container}>
+        {/* Header - no longer sticky */}
+        <div className='relative bg-white border-b border-gray-200/50'>
+          <section className='text-gray-900 w-full py-16 px-6'>
+            <div className='max-w-4xl mx-auto text-center space-y-4'>
+              <h2 className='text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight'>
+                Why Choose GlobalPay
+              </h2>
+              <p className='text-lg md:text-xl text-gray-600 max-w-2xl mx-auto'>
+                Experience the future of international money transfers with our secure, fast, and transparent platform.
+              </p>
+            </div>
           </section>
-        </main>
-      </div>
-    </ReactLenis>
+        </div>
+
+        <section className='text-white w-full bg-white pt-8 pb-20'>
+          {features.map((feature, i) => {
+            const targetScale = 1 - (features.length - i) * 0.05;
+            return (
+              <Card
+                key={`p_${i}`}
+                i={i}
+                title={feature?.title}
+                color={feature?.color}
+                description={feature?.description}
+                progress={scrollYProgress}
+                range={[i * 0.25, 1]}
+                targetScale={targetScale}
+              />
+            );
+          })}
+        </section>
+      </main>
+    </div>
   );
 }
 
@@ -330,9 +327,8 @@ export const Card: React.FC<CardProps> = ({
       <motion.div
         style={{
           scale,
-          top: `calc(-5vh + ${i * 25}px)`,
         }}
-        className={`relative -top-[25%] h-[500px] w-[85%] max-w-6xl rounded-3xl overflow-hidden origin-top
+        className={`relative h-[550px] md:h-[500px] lg:h-[550px] w-[90%] md:w-[85%] max-w-6xl rounded-3xl overflow-hidden origin-top
           bg-white border border-gray-200 shadow-[0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]
           hover:shadow-[0_0_0_1px_rgba(0,0,0,.03),0_4px_8px_rgba(0,0,0,.07),0_20px_40px_rgba(0,0,0,.07)]
           transition-shadow duration-300 group`}

@@ -8,6 +8,11 @@ import { prefersReducedMotion } from '@/lib/gsap-utils'
 import { Globe } from '@/components/ui/globe'
 import { AvatarCircles } from '@/components/ui/avatar-circles'
 import { US, GB } from 'country-flag-icons/react/3x2'
+import dynamic from 'next/dynamic'
+
+const LiquidEtherBackground = dynamic(() => import('@/components/liquid-ether-background'), {
+  ssr: false,
+})
 
 const avatarUrls = [
     {
@@ -146,7 +151,10 @@ export default function HeroSectionNew() {
                     style={{
                         clipPath: 'polygon(0 0, 100% 0, 100% 46.67%, 0 100%)',
                     }}>
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#AE0059] via-[#FB9D0C] to-[#FF6B9D] animate-gradient-xy" />
+                    {/* Liquid Ether Background */}
+                    <LiquidEtherBackground />
+                    {/* Gradient Overlay */}
+                    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#AE0059]/80 via-[#FB9D0C]/60 to-[#FF6B9D]/70 mix-blend-multiply" />
                     {/* Add subtle overlay pattern */}
                     <div className="absolute inset-0 opacity-30" style={{
                         backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
