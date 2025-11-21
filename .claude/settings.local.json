@@ -59,7 +59,8 @@
       "Bash(pip install:*)",
       "WebFetch(domain:www.revolut.com)",
       "Bash(set:*)",
-      "Bash(powershell -Command:*)"
+      "Bash(powershell -Command:*)",
+      "Bash(npm uninstall:*)"
     ],
     "deny": [],
     "ask": []
