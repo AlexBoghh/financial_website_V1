@@ -12,6 +12,12 @@ export default function ScrollTextSection() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
+    // Configure ScrollTrigger for better performance
+    ScrollTrigger.config({
+      limitCallbacks: true, // Limit callback frequency
+      syncInterval: 150, // Reduce update frequency (default: 16ms)
+    });
+
     const items = gsap.utils.toArray<HTMLLIElement>("ul li", listRef.current);
 
     if (items.length === 0 || !doItRef.current) return;
@@ -26,14 +32,16 @@ export default function ScrollTextSection() {
       .to(items.slice(1), {
         opacity: 1,
         stagger: 0.5,
-        ease: "none"
+        ease: "none",
+        force3D: true, // Force GPU acceleration
       })
       .to(
         items.slice(0, items.length - 1),
         {
           opacity: 0.2,
           stagger: 0.5,
-          ease: "none"
+          ease: "none",
+          force3D: true,
         },
         0
       );
@@ -44,7 +52,8 @@ export default function ScrollTextSection() {
       start: "center center",
       end: "center center",
       animation: dimmer,
-      scrub: 0.2,
+      scrub: 0.5, // Increased for smoother performance (was 0.2)
+      invalidateOnRefresh: true,
     });
 
     // Animate "do it" text
@@ -52,9 +61,10 @@ export default function ScrollTextSection() {
       trigger: doItRef.current,
       start: "center center",
       end: "center center",
-      onEnter: () => gsap.to(doItRef.current, { opacity: 1, duration: 0.3 }),
-      onLeaveBack: () => gsap.to(doItRef.current, { opacity: 0.2, duration: 0.3 }),
-      scrub: 0.2,
+      onEnter: () => gsap.to(doItRef.current, { opacity: 1, duration: 0.3, force3D: true }),
+      onLeaveBack: () => gsap.to(doItRef.current, { opacity: 0.2, duration: 0.3, force3D: true }),
+      scrub: 0.5,
+      invalidateOnRefresh: true,
     });
 
     return () => {
