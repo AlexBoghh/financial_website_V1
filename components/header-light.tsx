@@ -252,12 +252,10 @@ export const HeaderLight = () => {
         }, 150)
     }
 
-    // Toggle dropdown on click (fallback for touch devices)
-    const handleClick = (e: React.MouseEvent, itemName: string, hasSubmenu: boolean) => {
-        if (hasSubmenu) {
-            e.preventDefault()
-            setActiveDropdown(activeDropdown === itemName ? null : itemName)
-        }
+    // Allow navigation to main link, don't prevent default
+    const handleClick = (e: React.MouseEvent, itemName: string, hasSubmenu: boolean, href: string) => {
+        // Allow navigation - don't prevent default
+        // The dropdown opens on hover, so clicking should navigate
     }
 
     // Check if current page is active based on pathname (memoized for performance)
@@ -310,7 +308,7 @@ export const HeaderLight = () => {
                                                                 onMouseEnter={() => handleMouseEnter(item.name)}>
                                                                 <Link
                                                                     href={item.href}
-                                                                    onClick={(e) => handleClick(e, item.name, !!item.submenu)}
+                                                                    onClick={(e) => handleClick(e, item.name, !!item.submenu, item.href)}
                                                                     className={cn(
                                                                         "flex items-center gap-1 py-1 transition-colors duration-150 relative",
                                                                         isActive
