@@ -51,7 +51,7 @@ export default function Footer() {
     ]
 
     return (
-        <footer className="bg-gradient-to-b from-gray-900 to-black text-white">
+        <footer className="bg-gradient-to-b from-gray-900 to-black text-white overflow-x-hidden">
             {/* Newsletter Section */}
             <div className="border-b border-white/10">
                 <div className="mx-auto max-w-7xl px-6 py-20">
@@ -135,7 +135,7 @@ export default function Footer() {
                                 </div>
 
                                 {/* Certifications - Compact */}
-                                <div className="flex items-center gap-6 text-xs text-gray-400">
+                                <div className="hidden sm:flex items-center gap-6 text-xs text-gray-400">
                                     {certifications.map((cert, index) => {
                                         const Icon = cert.icon;
                                         return (
@@ -145,6 +145,18 @@ export default function Footer() {
                                                 {index < certifications.length - 1 && (
                                                     <span className="ml-4 text-gray-700">|</span>
                                                 )}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                                {/* Certifications - Mobile (stacked) */}
+                                <div className="flex sm:hidden flex-wrap gap-3 text-xs text-gray-400">
+                                    {certifications.map((cert) => {
+                                        const Icon = cert.icon;
+                                        return (
+                                            <div key={cert.label} className="flex items-center gap-2">
+                                                <Icon className="w-4 h-4 text-[#AE0059]" />
+                                                <span>{cert.label}</span>
                                             </div>
                                         );
                                     })}
