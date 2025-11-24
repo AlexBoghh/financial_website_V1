@@ -201,7 +201,7 @@ export default function HeroSectionNew() {
                             <Button
                                 size="lg"
                                 variant="outline"
-                                className="border-2 border-white/30 bg-white/10 text-white hover:bg-white/20 px-8 py-7 rounded-xl font-semibold text-base backdrop-blur-md transition-all">
+                                className="border-2 border-white/50 bg-black/20 text-white hover:bg-black/30 px-8 py-7 rounded-xl font-semibold text-base backdrop-blur-md transition-all shadow-lg">
                                 See How It Works
                             </Button>
                         </div>
