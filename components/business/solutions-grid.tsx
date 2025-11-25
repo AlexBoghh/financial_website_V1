@@ -13,17 +13,23 @@ export default function SolutionsGrid() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(cardsRef.current?.children || [], {
-        scrollTrigger: {
-          trigger: cardsRef.current,
-          start: "top 80%",
-        },
-        y: 60,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.15,
-        ease: "power3.out",
-      });
+      const cards = cardsRef.current?.children;
+      if (!cards || cards.length === 0) return;
+
+      gsap.fromTo(cards,
+        { y: 60, opacity: 0 },
+        {
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: "top 85%",
+          },
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: "power3.out",
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -36,7 +42,6 @@ export default function SolutionsGrid() {
       description:
         "Connect your platform to our global payments infrastructure.",
       cta: "Learn more",
-      gradient: "from-blue-50 to-indigo-50",
     },
     {
       category: "FOR ENTERPRISES",
@@ -44,7 +49,6 @@ export default function SolutionsGrid() {
       description:
         "Manage high-volume international payments and get special rates.",
       cta: "Talk to sales",
-      gradient: "from-purple-50 to-pink-50",
     },
     {
       category: "FOR PARTNERS",
@@ -52,7 +56,6 @@ export default function SolutionsGrid() {
       description:
         "Recommend our platform and earn commissions for each client.",
       cta: "Join the program",
-      gradient: "from-emerald-50 to-teal-50",
     },
   ];
 
@@ -76,10 +79,10 @@ export default function SolutionsGrid() {
           {solutions.map((solution, index) => (
             <div
               key={index}
-              className={`group bg-gradient-to-br ${solution.gradient} rounded-2xl p-8 border-2 border-slate-200 hover:border-[#FB3A7C] transition-all hover:shadow-xl`}
+              className="group bg-white rounded-2xl p-8 border border-slate-200 hover:border-[#1a4d2e] transition-all hover:shadow-lg flex flex-col h-full"
             >
               <div className="mb-4">
-                <span className="text-xs font-bold text-[#FB3A7C] tracking-wider">
+                <span className="text-xs font-semibold text-slate-500 tracking-wider uppercase">
                   {solution.category}
                 </span>
               </div>
@@ -88,11 +91,11 @@ export default function SolutionsGrid() {
                 {solution.title}
               </h3>
 
-              <p className="text-slate-600 mb-8 leading-relaxed">
+              <p className="text-slate-600 mb-8 leading-relaxed flex-grow">
                 {solution.description}
               </p>
 
-              <button className="group/btn inline-flex items-center gap-2 text-[#FB3A7C] font-semibold hover:gap-3 transition-all">
+              <button className="group/btn inline-flex items-center gap-2 text-[#1a4d2e] font-semibold hover:gap-3 transition-all mt-auto">
                 {solution.cta}
                 <ArrowRight className="w-5 h-5" />
               </button>

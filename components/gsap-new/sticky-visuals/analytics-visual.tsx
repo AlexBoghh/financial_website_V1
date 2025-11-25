@@ -108,27 +108,21 @@ export function AnalyticsVisual() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-lg bg-gradient-to-br from-[#AE0059]/5 to-[#AE0059]/10 border border-[#AE0059]/20">
-            <p className="text-xs text-gray-600 mb-1">Total Transactions</p>
+        <div className="grid grid-cols-2 gap-6">
+          <div>
+            <p className="text-xs text-gray-500 mb-1">Total Transactions</p>
             <p className="text-2xl font-bold text-gray-900">
               {animatedValues.transactions.toLocaleString()}
             </p>
-            <div className="flex items-center gap-1 mt-1">
-              <ArrowUp className="h-3 w-3 text-green-600" />
-              <span className="text-xs text-green-600">+12.5%</span>
-            </div>
+            <span className="text-xs text-gray-500">+12.5% from last week</span>
           </div>
 
-          <div className="p-4 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200">
-            <p className="text-xs text-gray-600 mb-1">Total Volume</p>
+          <div>
+            <p className="text-xs text-gray-500 mb-1">Total Volume</p>
             <p className="text-2xl font-bold text-gray-900">
               ${(animatedValues.volume / 1000).toFixed(0)}K
             </p>
-            <div className="flex items-center gap-1 mt-1">
-              <ArrowUp className="h-3 w-3 text-green-600" />
-              <span className="text-xs text-green-600">+8.3%</span>
-            </div>
+            <span className="text-xs text-gray-500">+8.3% from last week</span>
           </div>
         </div>
 

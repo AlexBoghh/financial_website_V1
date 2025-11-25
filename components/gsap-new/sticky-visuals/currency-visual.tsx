@@ -3,13 +3,14 @@ import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowUpDown } from 'lucide-react';
+import { US, GB, EU, JP, CA } from 'country-flag-icons/react/3x2';
 
 const currencies = [
-  { code: 'USD', name: 'US Dollar', flag: '🇺🇸', balance: 12450.5, change: 0 },
-  { code: 'EUR', name: 'Euro', flag: '🇪🇺', balance: 8230.25, change: 2.3 },
-  { code: 'GBP', name: 'British Pound', flag: '🇬🇧', balance: 5180.0, change: 1.2 },
-  { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', balance: 1847000, change: -0.8 },
-  { code: 'CAD', name: 'Canadian Dollar', flag: '🇨🇦', balance: 6720.75, change: 1.5 },
+  { code: 'USD', name: 'US Dollar', Flag: US, balance: 12450.5, change: 0 },
+  { code: 'EUR', name: 'Euro', Flag: EU, balance: 8230.25, change: 2.3 },
+  { code: 'GBP', name: 'British Pound', Flag: GB, balance: 5180.0, change: 1.2 },
+  { code: 'JPY', name: 'Japanese Yen', Flag: JP, balance: 1847000, change: -0.8 },
+  { code: 'CAD', name: 'Canadian Dollar', Flag: CA, balance: 6720.75, change: 1.5 },
 ];
 
 export function CurrencyVisual() {
@@ -42,6 +43,7 @@ export function CurrencyVisual() {
           {currencies.map((currency, index) => {
             const isSelected = index === selectedIndex;
             const currentRate = rates[index];
+            const FlagIcon = currency.Flag;
 
             return (
               <div
@@ -54,7 +56,9 @@ export function CurrencyVisual() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="text-3xl">{currency.flag}</div>
+                    <div className="w-10 h-7 rounded overflow-hidden shadow-sm">
+                      <FlagIcon className="w-full h-full object-cover" />
+                    </div>
                     <div>
                       <p
                         className={`font-semibold transition-colors ${

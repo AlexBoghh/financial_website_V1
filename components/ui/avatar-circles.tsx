@@ -12,6 +12,16 @@ interface AvatarCirclesProps {
   avatarUrls: Avatar[]
 }
 
+const formatNumber = (num: number): string => {
+  if (num >= 1000000) {
+    return `${(num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1)}M`
+  }
+  if (num >= 1000) {
+    return `${(num / 1000).toFixed(num % 1000 === 0 ? 0 : 1)}K`
+  }
+  return num.toString()
+}
+
 export const AvatarCircles = ({
   numPeople,
   className,
@@ -41,7 +51,7 @@ export const AvatarCircles = ({
           className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-black text-center text-xs font-medium text-white hover:bg-gray-600 dark:border-gray-800 dark:bg-white dark:text-black"
           href=""
         >
-          +{numPeople}
+          +{formatNumber(numPeople!)}
         </a>
       )}
     </div>

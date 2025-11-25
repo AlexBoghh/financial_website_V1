@@ -39,22 +39,43 @@ const notifications: Notification[] = [
     name: 'Payment Completed',
     description: '$12,500 sent to Acme Corp',
     time: '2m ago',
-    icon: '💸',
-    color: '#00C9A7',
+    icon: '✓',
+    color: '#10b981',
   },
   {
     name: 'Transfer Initiated',
     description: '$8,200 to Global Suppliers Ltd',
     time: '5m ago',
-    icon: '📤',
-    color: '#FFB800',
+    icon: '→',
+    color: '#f59e0b',
   },
   {
     name: 'Payment Received',
     description: '$15,000 from Tech Solutions Inc',
     time: '10m ago',
-    icon: '💰',
-    color: '#00C9A7',
+    icon: '↓',
+    color: '#10b981',
+  },
+  {
+    name: 'Fee Saved',
+    description: 'You saved $48 on this transfer',
+    time: '12m ago',
+    icon: '%',
+    color: '#8b5cf6',
+  },
+  {
+    name: 'Rate Locked',
+    description: '1 USD = 0.82 EUR for 24h',
+    time: '15m ago',
+    icon: '◎',
+    color: '#3b82f6',
+  },
+  {
+    name: 'Recipient Added',
+    description: 'John Doe added to recipients',
+    time: '20m ago',
+    icon: '+',
+    color: '#6366f1',
   },
 ];
 
@@ -62,25 +83,24 @@ const NotificationItem = ({ name, description, icon, color, time }: Notification
   return (
     <figure
       className={cn(
-        'relative mx-auto min-h-fit w-full max-w-[400px] cursor-pointer overflow-hidden rounded-2xl p-4',
-        'transition-all duration-200 ease-in-out hover:scale-[103%]',
-        'bg-white [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]'
+        'relative mx-auto min-h-fit w-full max-w-[380px] cursor-pointer overflow-hidden rounded-xl p-3',
+        'transition-all duration-200 ease-in-out hover:scale-[102%]',
+        'bg-white border border-gray-100 shadow-sm hover:shadow-md'
       )}
     >
       <div className="flex flex-row items-center gap-3">
         <div
-          className="flex size-10 items-center justify-center rounded-2xl"
+          className="flex size-9 items-center justify-center rounded-lg font-bold text-white text-sm"
           style={{ backgroundColor: color }}
         >
-          <span className="text-lg">{icon}</span>
+          {icon}
         </div>
-        <div className="flex flex-col overflow-hidden">
-          <figcaption className="flex flex-row items-center whitespace-pre text-lg font-medium text-gray-900">
-            <span className="text-sm sm:text-lg">{name}</span>
-            <span className="mx-1">·</span>
-            <span className="text-xs text-gray-500">{time}</span>
-          </figcaption>
-          <p className="text-sm font-normal text-gray-600">{description}</p>
+        <div className="flex flex-col overflow-hidden flex-1">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-semibold text-gray-900">{name}</span>
+            <span className="text-xs text-gray-400">{time}</span>
+          </div>
+          <p className="text-xs text-gray-500 mt-0.5">{description}</p>
         </div>
       </div>
     </figure>
@@ -275,17 +295,18 @@ export const Card: React.FC<CardProps> = ({
                 <figure
                   key={idx}
                   className={cn(
-                    'relative w-40 cursor-pointer overflow-hidden rounded-xl border p-4 mx-2',
-                    'border-gray-200 bg-white hover:bg-gray-50',
+                    'relative w-64 cursor-pointer overflow-hidden rounded-2xl border-2 p-6 mx-3 h-40 flex flex-col justify-center',
+                    'border-gray-200 bg-white',
+                    'hover:bg-gradient-to-r hover:from-[#AE0059]/10 hover:to-[#FB9D0C]/10 hover:border-[#AE0059]/30',
                     'transform-gpu blur-[1px] transition-all duration-300 ease-out hover:blur-none'
                   )}
                 >
                   <div className="flex flex-row items-center gap-2">
                     <div className="flex flex-col">
-                      <figcaption className="text-sm font-medium text-gray-900">{t.name}</figcaption>
+                      <figcaption className="text-base font-semibold text-gray-900">{t.name}</figcaption>
                     </div>
                   </div>
-                  <blockquote className="mt-2 text-xs text-gray-600">{t.body}</blockquote>
+                  <blockquote className="mt-3 text-sm text-gray-600 leading-relaxed">{t.body}</blockquote>
                 </figure>
               ))}
             </Marquee>
@@ -293,11 +314,17 @@ export const Card: React.FC<CardProps> = ({
         );
       case 1: // Real-Time Notifications
         return (
-          <AnimatedList className="absolute top-4 right-2 h-[300px] w-full border-none transition-all duration-300 ease-out [mask-image:linear-gradient(to_top,transparent_10%,#000_100%)]" delay={2000}>
-            {notifications.map((notification, idx) => (
-              <NotificationItem key={idx} {...notification} />
-            ))}
-          </AnimatedList>
+          <div className="relative h-full w-full overflow-hidden">
+            <AnimatedList className="absolute inset-0 px-4 py-4 border-none transition-all duration-300 ease-out" delay={1500}>
+              {notifications.map((notification, idx) => (
+                <NotificationItem key={idx} {...notification} />
+              ))}
+            </AnimatedList>
+            {/* Fade overlay at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-gray-50 via-gray-50/80 to-transparent pointer-events-none" />
+            {/* Fade overlay at top */}
+            <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-gray-50 via-gray-50/60 to-transparent pointer-events-none" />
+          </div>
         );
       case 2: // API Integrations
         return <AnimatedBeamIntegrations />;

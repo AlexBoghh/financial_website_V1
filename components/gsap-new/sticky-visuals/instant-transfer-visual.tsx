@@ -1,8 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Clock, Loader2 } from 'lucide-react';
 
 export function InstantTransferVisual() {
   const [step, setStep] = useState(0);
@@ -16,17 +15,16 @@ export function InstantTransferVisual() {
 
   return (
     <div className="w-full h-full flex items-center justify-center p-8">
-      <Card className="w-full max-w-md p-6 space-y-6 bg-white shadow-2xl border-0">
+      <Card className="w-full max-w-md p-6 space-y-6 bg-white shadow-2xl border border-gray-100">
         {/* From */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Avatar className="h-12 w-12">
-              <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" />
-              <AvatarFallback>JD</AvatarFallback>
-            </Avatar>
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#AE0059] to-[#D84B7F] flex items-center justify-center">
+              <span className="text-white font-semibold text-sm">MR</span>
+            </div>
             <div>
               <p className="text-sm text-gray-500">From</p>
-              <p className="font-semibold">John Doe</p>
+              <p className="font-semibold text-gray-900">Michael Roberts</p>
             </div>
           </div>
           <div className="text-right">
@@ -38,7 +36,7 @@ export function InstantTransferVisual() {
         {/* Arrow with animation */}
         <div className="relative py-4">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t-2 border-dashed border-gray-300"></div>
+            <div className="w-full border-t-2 border-dashed border-gray-200"></div>
           </div>
           <div className="relative flex justify-center">
             <div
@@ -54,13 +52,12 @@ export function InstantTransferVisual() {
         {/* To */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Avatar className="h-12 w-12">
-              <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" />
-              <AvatarFallback>SM</AvatarFallback>
-            </Avatar>
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#FB9D0C] to-[#FFC107] flex items-center justify-center">
+              <span className="text-white font-semibold text-sm">EW</span>
+            </div>
             <div>
               <p className="text-sm text-gray-500">To</p>
-              <p className="font-semibold">Sarah Miller</p>
+              <p className="font-semibold text-gray-900">Emma Wilson</p>
             </div>
           </div>
           <div className="text-right">
@@ -69,35 +66,35 @@ export function InstantTransferVisual() {
           </div>
         </div>
 
-        {/* Status */}
-        <div
-          className={`mt-4 p-4 rounded-lg transition-all duration-500 ${
-            step === 2
-              ? 'bg-green-50 border-2 border-green-500'
-              : 'bg-gray-50 border-2 border-gray-200'
-          }`}
-        >
-          <div className="flex items-center gap-2">
-            <div
-              className={`rounded-full p-1 transition-all duration-500 ${
-                step === 2 ? 'bg-green-500' : 'bg-gray-300'
-              }`}
-            >
-              <Check className="h-4 w-4 text-white" />
+        {/* Status - Minimal design */}
+        <div className="mt-4 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {step === 0 && (
+                <>
+                  <Clock className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm text-gray-600">Ready to send</span>
+                </>
+              )}
+              {step === 1 && (
+                <>
+                  <Loader2 className="h-4 w-4 text-[#AE0059] animate-spin" />
+                  <span className="text-sm text-gray-600">Processing transfer...</span>
+                </>
+              )}
+              {step === 2 && (
+                <>
+                  <div className="h-4 w-4 rounded-full bg-[#AE0059] flex items-center justify-center">
+                    <Check className="h-2.5 w-2.5 text-white" />
+                  </div>
+                  <span className="text-sm font-medium text-gray-900">Completed</span>
+                </>
+              )}
             </div>
-            <p
-              className={`font-semibold transition-colors duration-500 ${
-                step === 2 ? 'text-green-700' : 'text-gray-600'
-              }`}
-            >
-              {step === 0 && 'Ready to send'}
-              {step === 1 && 'Processing...'}
-              {step === 2 && 'Transfer completed!'}
-            </p>
+            {step === 2 && (
+              <span className="text-xs text-gray-500">2.3s</span>
+            )}
           </div>
-          <p className="text-xs text-gray-500 mt-1 ml-7">
-            {step === 2 ? 'Completed in 2.3 seconds' : 'Instant transfer'}
-          </p>
         </div>
       </Card>
     </div>

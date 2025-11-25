@@ -224,6 +224,7 @@ export const HeaderLight = () => {
     const pathname = usePathname()
     const [menuState, setMenuState] = React.useState(false)
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null)
+    const [mobileExpandedItem, setMobileExpandedItem] = React.useState<string | null>(null)
     const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
 
     // Clear timeout when component unmounts
@@ -234,6 +235,18 @@ export const HeaderLight = () => {
             }
         }
     }, [])
+
+    // Lock body scroll when mobile menu is open
+    React.useEffect(() => {
+        if (menuState) {
+            document.body.style.overflow = 'hidden'
+        } else {
+            document.body.style.overflow = ''
+        }
+        return () => {
+            document.body.style.overflow = ''
+        }
+    }, [menuState])
 
     // Simplified hover handlers - more reliable
     const handleMouseEnter = (itemName: string) => {
@@ -592,17 +605,76 @@ style={{
                         </div>
 
                         <div className="bg-white in-data-[state=active]:block lg:in-data-[state=active]:flex mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border border-gray-200 p-6 shadow-2xl md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-4 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none">
-                            <div className="lg:hidden">
-                                <ul className="space-y-6 text-base">
-                                    {menuItems.map((item, index) => (
-                                        <li key={index}>
-                                            <Link
-                                                href={item.href}
-                                                className="text-gray-600 hover:text-gray-900 block duration-150">
-                                                <span>{item.name}</span>
-                                            </Link>
-                                        </li>
-                                    ))}
+                            <div className="lg:hidden max-h-[60vh] overflow-y-auto scrollbar-hide">
+                                <ul className="space-y-2 text-base">
+                                    {menuItems.map((item, index) => {
+                                        const hasSubmenu = item.submenu && item.submenu.length > 0
+                                        const isExpanded = mobileExpandedItem === item.name
+                                        return (
+                                            <li key={index} className="border-b border-gray-100 last:border-0">
+                                                {hasSubmenu ? (
+                                                    <>
+                                                        <button
+                                                            onClick={() => setMobileExpandedItem(isExpanded ? null : item.name)}
+                                                            className="flex items-center justify-between w-full py-3 text-gray-700 hover:text-gray-900"
+                                                        >
+                                                            <span className="font-medium">{item.name}</span>
+                                                            <ChevronDown className={cn(
+                                                                "size-4 transition-transform duration-200",
+                                                                isExpanded && "rotate-180"
+                                                            )} />
+                                                        </button>
+                                                        {isExpanded && (
+                                                            <div className="pb-3 pl-4 space-y-4">
+                                                                {/* Main category link */}
+                                                                {item.href && item.href !== '#' && (
+                                                                    <Link
+                                                                        href={item.href}
+                                                                        onClick={() => setMenuState(false)}
+                                                                        className="flex items-center gap-2 py-2 px-3 text-sm font-semibold text-white bg-gradient-to-r from-[#AE0059] to-[#D84B7F] rounded-lg"
+                                                                    >
+                                                                        <span>View All {item.name}</span>
+                                                                        <ArrowRight className="size-4" />
+                                                                    </Link>
+                                                                )}
+                                                                {item.submenu.map((section: any, sectionIdx: number) => (
+                                                                    <div key={sectionIdx}>
+                                                                        {section.category && (
+                                                                            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                                                                                {section.category}
+                                                                            </p>
+                                                                        )}
+                                                                        <ul className="space-y-2">
+                                                                            {section.items?.map((subitem: any, subIdx: number) => (
+                                                                                <li key={subIdx}>
+                                                                                    <Link
+                                                                                        href={subitem.href}
+                                                                                        onClick={() => setMenuState(false)}
+                                                                                        className="flex items-center gap-2 py-1.5 text-sm text-gray-600 hover:text-[#AE0059]"
+                                                                                    >
+                                                                                        {subitem.icon && <subitem.icon className="size-4" />}
+                                                                                        <span>{subitem.name}</span>
+                                                                                    </Link>
+                                                                                </li>
+                                                                            ))}
+                                                                        </ul>
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </>
+                                                ) : (
+                                                    <Link
+                                                        href={item.href}
+                                                        onClick={() => setMenuState(false)}
+                                                        className="block py-3 text-gray-700 hover:text-gray-900 font-medium"
+                                                    >
+                                                        {item.name}
+                                                    </Link>
+                                                )}
+                                            </li>
+                                        )
+                                    })}
                                 </ul>
                             </div>
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit md:items-center">

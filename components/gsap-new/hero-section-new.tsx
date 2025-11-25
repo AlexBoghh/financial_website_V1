@@ -10,7 +10,7 @@ import { AvatarCircles } from '@/components/ui/avatar-circles'
 import { US, GB } from 'country-flag-icons/react/3x2'
 import dynamic from 'next/dynamic'
 
-const LiquidEtherBackground = dynamic(() => import('@/components/liquid-ether-background'), {
+const BlobBackground = dynamic(() => import('@/components/blob-background'), {
   ssr: false,
 })
 
@@ -65,14 +65,22 @@ export default function HeroSectionNew() {
 
             // Headline word-by-word reveal with bold effect
             if (headingRef.current) {
-                const text = headingRef.current.textContent || ''
-                const words = text.split(' ')
-                headingRef.current.innerHTML = words
-                    .map((word) => `<span class="inline-block mr-6">${word}</span>`)
-                    .join('')
+                const html = headingRef.current.innerHTML
+                // Split by words while preserving <br /> tags
+                const parts = html.split(/(<br\s*\/?>)/gi)
+                const processedParts = parts.map(part => {
+                    if (part.match(/<br\s*\/?>/i)) {
+                        return part
+                    }
+                    return part.split(' ').filter(w => w.trim()).map(word =>
+                        `<span class="inline-block mr-4">${word}</span>`
+                    ).join('')
+                }).join('')
+                headingRef.current.innerHTML = processedParts
 
+                const spans = headingRef.current.querySelectorAll('span')
                 tl.from(
-                    headingRef.current.children,
+                    spans,
                     {
                         opacity: 0,
                         y: 50,
@@ -143,24 +151,18 @@ export default function HeroSectionNew() {
             ref={containerRef}
             className="relative min-h-screen flex items-center overflow-hidden bg-white">
 
-            {/* Diagonal Shape Container with Animated Gradient Background */}
+            {/* Diagonal Shape Container with Blob Background */}
             <div className="absolute inset-0 w-full h-full overflow-hidden">
-                {/* Animated Gradient Background - Masked */}
+                {/* Blob Background - Masked */}
                 <div
                     className="absolute inset-0 w-full h-full"
                     style={{
                         clipPath: 'polygon(0 0, 100% 0, 100% 46.67%, 0 100%)',
                     }}>
-                    {/* Liquid Ether Background */}
-                    <LiquidEtherBackground />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#AE0059]/80 via-[#FB9D0C]/60 to-[#FF6B9D]/70 mix-blend-multiply" />
-                    {/* Add subtle overlay pattern */}
-                    <div className="absolute inset-0 opacity-30" style={{
-                        backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
-                                         radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
-                                         radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%)`
-                    }} />
+                    <BlobBackground
+                        color="#AE0059"
+                        backgroundColor="#FB9D0C"
+                    />
                 </div>
             </div>
 
@@ -171,10 +173,10 @@ export default function HeroSectionNew() {
                     <div className="space-y-8">
                         {/* Trust Badge with Avatar Circles */}
                         <div className="hero-trust-badge flex items-center gap-4">
-                            <AvatarCircles numPeople={50000} avatarUrls={avatarUrls} />
+                            <AvatarCircles numPeople={2000000} avatarUrls={avatarUrls} />
                             <div className="text-white/95">
-                                <p className="text-sm font-semibold">Trusted by 50,000+ customers</p>
-                                <p className="text-xs text-white/80">Sending money to 200+ countries</p>
+                                <p className="text-sm font-semibold">Join 2M+ happy customers</p>
+                                <p className="text-xs text-white/80">Who already sent money worldwide</p>
                             </div>
                         </div>
 
@@ -182,7 +184,7 @@ export default function HeroSectionNew() {
                         <h1
                             ref={headingRef}
                             className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight">
-                            Send Money Globally For Less
+                            Send Money<br />Globally For Less
                         </h1>
 
                         {/* Subtext with better spacing and readability */}
@@ -201,7 +203,7 @@ export default function HeroSectionNew() {
                             <Button
                                 size="lg"
                                 variant="outline"
-                                className="border-2 border-white/50 bg-black/20 text-white hover:bg-black/30 px-8 py-7 rounded-xl font-semibold text-base backdrop-blur-md transition-all shadow-lg">
+                                className="border-2 border-white bg-white sm:bg-[#1A1A1A]/80 text-[#1A1A1A] sm:text-white hover:bg-gray-100 sm:hover:bg-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base sm:backdrop-blur-md transition-all shadow-lg">
                                 See How It Works
                             </Button>
                         </div>

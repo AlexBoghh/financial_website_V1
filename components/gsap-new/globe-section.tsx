@@ -76,14 +76,18 @@ export default function GlobeSection() {
                 const flagsContainer = document.querySelector('.flag-scroll-wrapper') as HTMLElement
 
                 if (flagsContainer && sectionRef.current) {
-                    // Animate from left edge of viewport to right edge
+                    // Get the total width of the flags container
+                    const containerWidth = flagsContainer.scrollWidth
+
+                    // Start with flags already visible (offset by 50% of container width)
+                    // This ensures flags are visible from the start
                     gsap.fromTo(
                         flagsContainer,
                         {
-                            x: '-100%', // Start fully off-screen left
+                            x: -containerWidth * 0.3, // Start with 30% already scrolled (flags visible)
                         },
                         {
-                            x: window.innerWidth, // End fully off-screen right
+                            x: -containerWidth * 0.7, // End position (scrolled further left)
                             ease: 'none',
                             force3D: true,
                             scrollTrigger: {

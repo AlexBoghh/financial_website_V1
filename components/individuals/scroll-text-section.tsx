@@ -1,74 +1,74 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useMemo } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 
 export default function ScrollTextSection() {
   const listRef = useRef<HTMLUListElement>(null);
   const doItRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Configure ScrollTrigger for better performance
+    // Performance-optimized ScrollTrigger config
     ScrollTrigger.config({
-      limitCallbacks: true, // Limit callback frequency
-      syncInterval: 150, // Reduce update frequency (default: 16ms)
+      limitCallbacks: true,
+      syncInterval: 40, // Balance between smoothness and performance
     });
 
-    const items = gsap.utils.toArray<HTMLLIElement>("ul li", listRef.current);
+    // Use scoped context for better cleanup
+    const ctx = gsap.context(() => {
+      const items = listRef.current?.querySelectorAll('li');
+      if (!items || items.length === 0 || !doItRef.current) return;
 
-    if (items.length === 0 || !doItRef.current) return;
+      const itemsArray = Array.from(items);
 
-    // Set initial opacity - first item visible, rest dimmed
-    gsap.set(items, { opacity: (i) => (i !== 0 ? 0.2 : 1) });
-    gsap.set(doItRef.current, { opacity: 0.2 });
+      // Set initial opacity with GPU-accelerated properties
+      gsap.set(itemsArray, {
+        opacity: (i) => (i !== 0 ? 0.2 : 1),
+        willChange: 'opacity'
+      });
+      gsap.set(doItRef.current, { opacity: 0.2, willChange: 'opacity' });
 
-    // Create animation that brightens items as they come into view and dims previous ones
-    const dimmer = gsap
-      .timeline()
-      .to(items.slice(1), {
-        opacity: 1,
-        stagger: 0.5,
-        ease: "none",
-        force3D: true, // Force GPU acceleration
-      })
-      .to(
-        items.slice(0, items.length - 1),
-        {
+      // Single optimized timeline for all items
+      const dimmer = gsap.timeline({ defaults: { ease: "none", force3D: true } })
+        .to(itemsArray.slice(1), {
+          opacity: 1,
+          stagger: 0.5,
+        })
+        .to(itemsArray.slice(0, itemsArray.length - 1), {
           opacity: 0.2,
           stagger: 0.5,
-          ease: "none",
-          force3D: true,
-        },
-        0
-      );
+        }, 0);
 
-    ScrollTrigger.create({
-      trigger: items[0],
-      endTrigger: items[items.length - 1],
-      start: "center center",
-      end: "center center",
-      animation: dimmer,
-      scrub: 0.5, // Increased for smoother performance (was 0.2)
-      invalidateOnRefresh: true,
-    });
+      // Main scroll animation with optimized scrub
+      ScrollTrigger.create({
+        trigger: itemsArray[0],
+        endTrigger: itemsArray[itemsArray.length - 1],
+        start: "center center",
+        end: "center center",
+        animation: dimmer,
+        scrub: 1, // Higher scrub = smoother but slightly delayed
+        fastScrollEnd: true, // Optimize for fast scrolling
+      });
 
-    // Animate "do it" text
-    ScrollTrigger.create({
-      trigger: doItRef.current,
-      start: "center center",
-      end: "center center",
-      onEnter: () => gsap.to(doItRef.current, { opacity: 1, duration: 0.3, force3D: true }),
-      onLeaveBack: () => gsap.to(doItRef.current, { opacity: 0.2, duration: 0.3, force3D: true }),
-      scrub: 0.5,
-      invalidateOnRefresh: true,
-    });
+      // Simpler "do it" animation using toggle instead of callbacks
+      gsap.to(doItRef.current, {
+        opacity: 1,
+        scrollTrigger: {
+          trigger: doItRef.current,
+          start: "top 60%",
+          end: "center center",
+          scrub: 1,
+        }
+      });
+
+    }, sectionRef);
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      ctx.revert(); // Clean up all GSAP animations in this context
     };
   }, []);
 
@@ -95,13 +95,15 @@ export default function ScrollTextSection() {
   ];
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#AE0059] to-[#FB9D0C]">
+    <section ref={sectionRef} className="relative w-full bg-gradient-to-b from-gray-900 to-black">
       {/* Header Section */}
-      <header className="min-h-screen flex items-center justify-center w-full px-6 py-20">
-        <div className="container mx-auto max-w-7xl">
-          <div className="text-center space-y-6">
+      <header className="relative min-h-screen flex items-center justify-center w-full px-6 py-20"
+        style={{ contain: 'layout style' }}>
+        {/* Content */}
+        <div className="container mx-auto max-w-7xl relative z-10">
+          <div className="text-center space-y-8">
             <h1
-              className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extrabold leading-[1.1] m-0 mb-6 pb-2"
+              className="text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-extrabold leading-[0.95] m-0 mb-8 tracking-tight"
               style={{
                 background: 'linear-gradient(to bottom, white 60%, rgba(255, 255, 255, 0.5))',
                 WebkitBackgroundClip: 'text',
@@ -109,10 +111,11 @@ export default function ScrollTextSection() {
                 color: 'transparent'
               }}
             >
-              The Future of<br />Money Transfers
+              Send Money.<br />
+              <span className="block mt-2">Without Limits.</span>
             </h1>
-            <p className="text-xl md:text-2xl lg:text-3xl text-white/90 font-light max-w-3xl mx-auto leading-relaxed">
-              Fast, secure, and transparent international money transfers at your fingertips
+            <p className="text-xl md:text-2xl lg:text-3xl text-white/90 font-light max-w-2xl mx-auto leading-relaxed tracking-wide">
+              Fast transfers.<br className="md:hidden" /> Zero hassle.<br className="md:hidden" /> Global reach.
             </p>
           </div>
         </div>

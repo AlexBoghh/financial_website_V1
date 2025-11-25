@@ -1,5 +1,4 @@
-import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram, Youtube, ArrowRight, Shield, Award, Lock } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram, Youtube, Shield, Award, Lock } from 'lucide-react'
 import Logo from '@/components/ui/logo'
 import Link from 'next/link'
 
@@ -52,32 +51,6 @@ export default function Footer() {
 
     return (
         <footer className="bg-gradient-to-b from-gray-900 to-black text-white overflow-x-hidden">
-            {/* Newsletter Section */}
-            <div className="border-b border-white/10">
-                <div className="mx-auto max-w-7xl px-6 py-20">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <h3 className="text-3xl md:text-4xl font-bold mb-4">Stay Ahead of the Curve</h3>
-                        <p className="text-gray-400 text-lg mb-8">
-                            Join 100,000+ subscribers. Get exclusive insights on exchange rates, financial tips, and platform updates.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-                            <input
-                                type="email"
-                                placeholder="Enter your email address"
-                                className="flex-1 h-14 rounded-lg border border-white/20 bg-white/5 backdrop-blur-sm px-6 text-sm text-white placeholder:text-gray-500 outline-none focus:border-[#AE0059] focus:ring-2 focus:ring-[#AE0059]/30 transition-all"
-                            />
-                            <Button className="h-14 px-8 bg-gradient-to-r from-[#AE0059] to-[#D84B7F] hover:from-[#9A004D] hover:to-[#C43D6F] text-white font-semibold shadow-lg shadow-[#AE0059]/20">
-                                Subscribe
-                                <ArrowRight className="ml-2 w-4 h-4" />
-                            </Button>
-                        </div>
-                        <p className="text-xs text-gray-500 mt-4">
-                            By subscribing, you agree to our Privacy Policy and consent to receive updates.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
             {/* Main Footer Content */}
             <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
                 <div className="grid gap-12 lg:gap-8 md:grid-cols-2 lg:grid-cols-6">

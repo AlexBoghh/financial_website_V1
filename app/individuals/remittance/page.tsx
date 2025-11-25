@@ -16,8 +16,8 @@ export default function RemittancePage() {
     <main className="relative min-h-screen bg-white">
       <HeaderLight />
       <RemittanceHero />
-      <RemittanceFeatures />
       <ImageContentSection />
+      <RemittanceFeatures />
       <DeliveryMethods />
       <ProcessFlow />
       <TrustCompliance />
