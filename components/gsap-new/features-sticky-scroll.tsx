@@ -355,7 +355,7 @@ export const Card: React.FC<CardProps> = ({
         style={{
           scale,
         }}
-        className={`relative h-[550px] md:h-[500px] lg:h-[550px] w-[90%] md:w-[85%] max-w-6xl rounded-3xl overflow-hidden origin-top
+        className={`relative h-[85vh] md:h-[500px] lg:h-[550px] w-[92%] md:w-[85%] max-w-6xl rounded-3xl overflow-hidden origin-top
           bg-white border border-gray-200 shadow-[0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]
           hover:shadow-[0_0_0_1px_rgba(0,0,0,.03),0_4px_8px_rgba(0,0,0,.07),0_20px_40px_rgba(0,0,0,.07)]
           transition-shadow duration-300 group`}
@@ -363,28 +363,28 @@ export const Card: React.FC<CardProps> = ({
         {/* Decorative gradient top bar */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r" style={{ backgroundImage: `linear-gradient(to right, ${color}, ${color}dd)` }} />
 
-        {/* Two Column Layout */}
-        <div className='flex h-full'>
-          {/* Left Side - Content */}
-          <div className='w-1/2 p-10 lg:p-12 flex flex-col justify-center space-y-6'>
+        {/* Two Column Layout - Vertical on mobile, Horizontal on desktop */}
+        <div className='flex flex-col md:flex-row h-full'>
+          {/* Top/Left Side - Content (Text on top for mobile) */}
+          <div className='h-auto md:h-full w-full md:w-1/2 p-5 md:p-10 lg:p-12 flex flex-col justify-center space-y-3 md:space-y-6'>
             {/* Small color indicator */}
             <div
               className='w-12 h-1 rounded-full'
               style={{ backgroundColor: color }}
             />
 
-            <div className='space-y-4'>
-              <h2 className='text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight leading-tight'>
+            <div className='space-y-2 md:space-y-4'>
+              <h2 className='text-xl md:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight leading-tight'>
                 {title}
               </h2>
-              <p className='text-lg text-gray-600 leading-relaxed'>
+              <p className='text-sm md:text-lg text-gray-600 leading-relaxed'>
                 {description}
               </p>
             </div>
           </div>
 
-          {/* Right Side - Animated Content */}
-          <div className='w-1/2 relative border-l border-gray-200 bg-gradient-to-br from-gray-50 to-white'>
+          {/* Bottom/Right Side - Animated Content (Animation below text for mobile) */}
+          <div className='flex-1 w-full md:w-1/2 relative border-t md:border-t-0 md:border-l border-gray-200 bg-gradient-to-br from-gray-50 to-white min-h-[250px] md:min-h-0'>
             {getAnimatedContent()}
           </div>
         </div>

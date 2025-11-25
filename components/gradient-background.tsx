@@ -9,7 +9,7 @@ interface GradientBackgroundProps {
   softness?: number;
   intensity?: number;
   noise?: number;
-  shape?: "corners" | "radial" | "linear";
+  shape?: "sphere" | "dots" | "corners" | "wave" | "truchet" | "ripple" | "blob";
   offsetX?: number;
   offsetY?: number;
   scale?: number;
