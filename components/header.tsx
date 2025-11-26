@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Logo from '@/components/ui/logo'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ThemeToggle } from '@/components/theme-toggle'
 import React from 'react'
 import { cn } from '@/lib/utils'
 import { useScroll } from 'motion/react'
@@ -211,26 +210,12 @@ export const HeroHeader = () => {
                                 </ul>
                             </div>
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit md:items-center">
-                                <div className="hidden lg:flex items-center gap-3 text-sm text-muted-foreground border-r pr-4">
-                                    <span>EN</span>
-                                    <span>|</span>
-                                    <span>PK</span>
-                                </div>
-                                <ThemeToggle />
-                                <Button
-                                    asChild
-                                    variant="outline"
-                                    size="sm">
-                                    <Link href="/coming-soon">
-                                        <span>Login</span>
-                                    </Link>
-                                </Button>
                                 <Button
                                     asChild
                                     size="sm"
                                     style={{ backgroundColor: '#FB3A7C' }}>
-                                    <Link href="/coming-soon">
-                                        <span>Register</span>
+                                    <Link href="/contact/contact-us">
+                                        <span>Get in Touch</span>
                                     </Link>
                                 </Button>
                             </div>

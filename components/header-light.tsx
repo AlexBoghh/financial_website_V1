@@ -691,26 +691,12 @@ style={{
                                 </ul>
                             </div>
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit md:items-center">
-                                <div className="hidden lg:flex items-center gap-3 text-sm border-r pr-4 text-gray-600 border-gray-300">
-                                    <span>EN</span>
-                                    <span>|</span>
-                                    <span>PK</span>
-                                </div>
-                                <Button
-                                    asChild
-                                    variant="outline"
-                                    size="sm"
-                                    className="border-gray-300 text-gray-700 hover:bg-gray-100">
-                                    <Link href="/coming-soon">
-                                        <span>Login</span>
-                                    </Link>
-                                </Button>
                                 <Button
                                     asChild
                                     size="sm"
                                     className="bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] hover:from-[#9A004D] hover:to-[#E58D00] text-white">
-                                    <Link href="/coming-soon">
-                                        <span>Register</span>
+                                    <Link href="/contact/contact-us">
+                                        <span>Get in Touch</span>
                                     </Link>
                                 </Button>
                             </div>
