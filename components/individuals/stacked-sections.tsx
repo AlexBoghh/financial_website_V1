@@ -1,10 +1,28 @@
 'use client';
 
 import { ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 // Performance optimized: Removed ReactLenis root - conflicts with GSAP ScrollTrigger
 // Sticky sections work perfectly with native CSS
 export default function StackedSections() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Image paths based on device
+  const slides = {
+    slide1: isMobile ? '/slides individual/mobile/slide_1_mobile.png' : '/slides individual/slide 1.png',
+    slide2: isMobile ? '/slides individual/mobile/slide_2_mobile.png' : '/slides individual/slide 2.png',
+    slide3: isMobile ? '/slides individual/mobile/slide_3_mobile.png' : '/slides individual/slide 3.png',
+    slide4: isMobile ? '/slides individual/mobile/slide_4_mobile.png' : '/slides individual/slide 4.png',
+  };
+
   return (
     <article className="relative">
       {/* Section 1 - Send Money in Minutes */}
@@ -13,7 +31,7 @@ export default function StackedSections() {
           {/* Background Image */}
           <div
             className='absolute inset-0 bg-cover bg-center bg-no-repeat'
-            style={{ backgroundImage: "url('/slides individual/slide 1.png')" }}
+            style={{ backgroundImage: `url('${slides.slide1}')` }}
           />
           {/* Gradient Overlay */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/30 via-transparent to-black/30' />
@@ -34,7 +52,7 @@ export default function StackedSections() {
           {/* Background Image */}
           <div
             className='absolute inset-0 bg-cover bg-center bg-no-repeat'
-            style={{ backgroundImage: "url('/slides individual/slide 2.png')" }}
+            style={{ backgroundImage: `url('${slides.slide2}')` }}
           />
           {/* Gradient Overlay - Light for vibrant images */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20' />
@@ -55,7 +73,7 @@ export default function StackedSections() {
           {/* Background Image */}
           <div
             className='absolute inset-0 bg-cover bg-center bg-no-repeat'
-            style={{ backgroundImage: "url('/slides individual/slide 3.png')" }}
+            style={{ backgroundImage: `url('${slides.slide3}')` }}
           />
           {/* Gradient Overlay - Light for vibrant images */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20' />
@@ -76,7 +94,7 @@ export default function StackedSections() {
           {/* Background Image */}
           <div
             className='absolute inset-0 bg-cover bg-center bg-no-repeat'
-            style={{ backgroundImage: "url('/slides individual/slide 4.png')" }}
+            style={{ backgroundImage: `url('${slides.slide4}')` }}
           />
           {/* Gradient Overlay - Less dark, more vibrant */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20' />

@@ -10,7 +10,7 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +86,7 @@ interface CardProps {
     isExpanded: boolean;
 }
 
-const Card = ({ product, index, totalCards, isExpanded }: CardProps) => {
+const Card = ({ product, index, totalCards, isExpanded, isMobile }: CardProps & { isMobile: boolean }) => {
     // Calculate center offset based on total cards
     const centerOffset = (totalCards - 1) * 5;
 
@@ -97,8 +97,8 @@ const Card = ({ product, index, totalCards, isExpanded }: CardProps) => {
     const defaultScale = 1;
 
     // Calculate the total width of expanded cards and center offset
-    const cardWidth = 320; // Width of each card
-    const cardOverlap = 240; // Amount of overlap between cards
+    const cardWidth = isMobile ? 240 : 320; // Smaller cards on mobile
+    const cardOverlap = isMobile ? 180 : 240; // More overlap on mobile
     const totalExpandedWidth =
         cardWidth + (totalCards - 1) * (cardWidth - cardOverlap); // Total width including overlap
     const expandedCenterOffset = totalExpandedWidth / 2;
@@ -136,30 +136,35 @@ const Card = ({ product, index, totalCards, isExpanded }: CardProps) => {
                 restSpeed: 0.001,
             }}
             className={cn(
-                "absolute inset-0 rounded-2xl p-6 w-full",
-                "bg-gradient-to-br from-white/40 via-neutral-50/30 to-neutral-100/20",
-                "border border-white/20",
-                "before:absolute before:inset-0 before:rounded-2xl",
-                "before:bg-gradient-to-b before:from-white/20 before:via-neutral-100/10 before:to-transparent",
-                "before:opacity-100 before:transition-opacity before:duration-500",
-                "after:absolute after:inset-0 after:rounded-2xl after:bg-gradient-to-br",
-                "after:from-white/80 after:to-neutral-100/70",
-                "after:z-[-1] after:blur-xl",
-                "backdrop-blur-xl backdrop-saturate-150",
-                "shadow-[0_8px_20px_rgb(0,0,0,0.08)]",
-                "hover:border-white/30",
-                "hover:shadow-[0_12px_40px_rgb(0,0,0,0.12)]",
-                "hover:backdrop-blur-2xl",
-                "hover:bg-gradient-to-br hover:from-white/50 hover:via-neutral-50/40 hover:to-neutral-100/30",
-                "transition-all duration-500 ease-out",
-                "transform-gpu overflow-hidden"
+                "absolute inset-0 rounded-2xl p-4 md:p-6 w-full",
+                // Simplified background for mobile, full glassmorphism for desktop
+                isMobile
+                  ? "bg-white/95 border border-gray-200 shadow-lg"
+                  : [
+                    "bg-gradient-to-br from-white/40 via-neutral-50/30 to-neutral-100/20",
+                    "border border-white/20",
+                    "before:absolute before:inset-0 before:rounded-2xl",
+                    "before:bg-gradient-to-b before:from-white/20 before:via-neutral-100/10 before:to-transparent",
+                    "before:opacity-100 before:transition-opacity before:duration-500",
+                    "after:absolute after:inset-0 after:rounded-2xl after:bg-gradient-to-br",
+                    "after:from-white/80 after:to-neutral-100/70",
+                    "after:z-[-1] after:blur-xl",
+                    "backdrop-blur-xl backdrop-saturate-150",
+                    "shadow-[0_8px_20px_rgb(0,0,0,0.08)]",
+                    "hover:border-white/30",
+                    "hover:shadow-[0_12px_40px_rgb(0,0,0,0.12)]",
+                    "hover:backdrop-blur-2xl",
+                    "hover:bg-gradient-to-br hover:from-white/50 hover:via-neutral-50/40 hover:to-neutral-100/30",
+                    "transition-all duration-500 ease-out",
+                  ],
+                "transform-gpu overflow-hidden will-change-transform"
             )}
             style={{
-                maxWidth: "320px",
+                maxWidth: isMobile ? "240px" : "320px",
                 transformStyle: "preserve-3d",
                 perspective: "2000px",
                 left: "50%",
-                marginLeft: "-160px",
+                marginLeft: isMobile ? "-120px" : "-160px",
                 transform: isExpanded
                     ? ""
                     : `
@@ -171,8 +176,11 @@ const Card = ({ product, index, totalCards, isExpanded }: CardProps) => {
                 zIndex: products.length - index,
             }}
         >
-            {/* Inner Card */}
-            <div className="absolute inset-1 rounded-xl bg-neutral-50/50 backdrop-blur-sm border border-neutral-200/50" />
+            {/* Inner Card - simplified for mobile */}
+            <div className={cn(
+              "absolute inset-1 rounded-xl border border-neutral-200/50",
+              isMobile ? "bg-neutral-50/80" : "bg-neutral-50/50 backdrop-blur-sm"
+            )} />
 
             <div className="relative z-10">
                 {/* Specs Grid moved to top */}
@@ -180,7 +188,7 @@ const Card = ({ product, index, totalCards, isExpanded }: CardProps) => {
                     {product.specs.map((spec) => (
                         <div
                             key={spec.label}
-                            className="text-[10px] backdrop-blur-sm flex flex-col items-start text-left"
+                            className="text-[10px] flex flex-col items-start text-left"
                         >
                             <dd className="font-medium text-gray-500 w-full text-left">
                                 {spec.value}
@@ -210,16 +218,16 @@ const Card = ({ product, index, totalCards, isExpanded }: CardProps) => {
                     />
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-3 md:mt-4">
                     <div className="space-y-1">
-                        <h2 className="text-3xl font-bold tracking-tight text-gray-900 text-left">
+                        <h2 className="text-xl md:text-3xl font-bold tracking-tight text-gray-900 text-left">
                             {product.title}
                         </h2>
-                        <span className="block text-3xl font-semibold tracking-tight bg-gradient-to-r from-gray-400 via-gray-300 to-gray-500 bg-clip-text text-transparent text-left">
+                        <span className="block text-xl md:text-3xl font-semibold tracking-tight bg-gradient-to-r from-gray-400 via-gray-300 to-gray-500 bg-clip-text text-transparent text-left">
                             {product.subtitle}
                         </span>
                     </div>
-                    <p className="mt-2 text-sm text-gray-500 text-left">
+                    <p className="mt-1 md:mt-2 text-xs md:text-sm text-gray-500 text-left">
                         Experience the iconic design that revolutionized
                         technology
                     </p>
@@ -235,6 +243,14 @@ interface CardStackProps {
 
 export default function CardStackExample({ className }: CardStackProps) {
     const [isExpanded, setIsExpanded] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     const handleToggle = () => setIsExpanded(!isExpanded);
 
@@ -242,7 +258,7 @@ export default function CardStackExample({ className }: CardStackProps) {
         <button
             className={cn(
                 "relative mx-auto cursor-pointer",
-                "min-h-[440px] w-full max-w-[90vw]",
+                "min-h-[340px] md:min-h-[440px] w-full max-w-[90vw]",
                 "md:max-w-[1200px]",
                 "appearance-none bg-transparent border-0 p-0",
                 "flex items-center justify-center mb-8",
@@ -259,6 +275,7 @@ export default function CardStackExample({ className }: CardStackProps) {
                     index={index}
                     totalCards={products.length}
                     isExpanded={isExpanded}
+                    isMobile={isMobile}
                 />
             ))}
         </button>

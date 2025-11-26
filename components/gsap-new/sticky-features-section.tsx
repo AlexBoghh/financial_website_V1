@@ -108,8 +108,8 @@ export default function StickyFeaturesSection() {
                 }}
                 className="lg:absolute lg:inset-0 lg:z-[var(--stick-visibility)]"
               >
-                <div className="flex flex-col lg:h-full lg:flex-row space-y-4 space-y-reverse lg:space-y-0 lg:space-x-20">
-                  <div className="flex-1 flex items-center lg:opacity-[var(--stick-visibility)] transition-opacity duration-300 order-1 lg:order-none">
+                <div className="flex flex-col lg:h-full lg:flex-row lg:space-x-20">
+                  <div className="flex-1 flex items-center lg:opacity-[var(--stick-visibility)] transition-opacity duration-300 order-1 lg:order-1 mb-4 lg:mb-0">
                     <div className="space-y-3">
                       <div className="relative inline-flex text-[#AE0059] font-semibold">
                         {section.tag}
@@ -130,7 +130,7 @@ export default function StickyFeaturesSection() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex-1 flex items-center lg:scale-[var(--stick-scale)] lg:opacity-[var(--stick-visibility)] transition duration-300">
+                  <div className="flex-1 flex items-center lg:scale-[var(--stick-scale)] lg:opacity-[var(--stick-visibility)] transition duration-300 order-2 lg:order-2">
                     <section.visual />
                   </div>
                 </div>

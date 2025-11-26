@@ -63,7 +63,9 @@
       "Bash(npm uninstall:*)",
       "mcp__shadcn__view_items_in_registries",
       "mcp__shadcn__get_add_command_for_items",
-      "mcp__gsap-master__understand_and_create_animation"
+      "mcp__gsap-master__understand_and_create_animation",
+      "Bash(ipconfig:*)",
+      "Skill(prompt-enhancer)"
     ],
     "deny": [],
     "ask": []

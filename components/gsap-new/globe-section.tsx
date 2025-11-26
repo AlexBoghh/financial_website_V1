@@ -163,10 +163,10 @@ export default function GlobeSection() {
                 </div>
 
                 {/* Globe Centered with Animated Background */}
-                <div className="relative w-full max-w-7xl mx-auto" style={{ minHeight: '700px' }}>
+                <div className="relative w-full max-w-7xl mx-auto min-h-[450px] md:min-h-[700px]">
                     {/* Animated Flag Circles Row - Behind Globe - Full Viewport Width */}
                     <div
-                        className="flag-circles-container absolute top-1/2 pointer-events-none overflow-hidden"
+                        className="flag-circles-container absolute top-[45%] md:top-1/2 pointer-events-none overflow-hidden"
                         style={{
                             zIndex: 0,
                             transform: 'translateY(-50%)',

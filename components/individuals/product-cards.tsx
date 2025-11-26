@@ -59,7 +59,13 @@ export default function ProductCards() {
           flex-direction: column;
           justify-content: center;
           align-items: flex-start;
-          min-height: 200vh;
+          min-height: 100vh;
+        }
+
+        @media (min-width: 768px) {
+          .text-effect-container {
+            min-height: 200vh;
+          }
         }
 
         .text {
@@ -68,8 +74,17 @@ export default function ProductCards() {
           letter-spacing: -0.02em;
           line-height: 100%;
           margin: 0;
-          padding: 3rem 0;
+          padding: 1.5rem 0;
           width: 100%;
+        }
+
+        @media (min-width: 768px) {
+          .text {
+            padding: 3rem 0;
+          }
+        }
+
+        .text {
           color: rgba(182, 182, 182, 0.2);
           background: linear-gradient(to right, #AE0059, #E5007D, #FB9D0C) no-repeat;
           -webkit-background-clip: text;
@@ -103,7 +118,7 @@ export default function ProductCards() {
         }
       `}</style>
 
-      <section className="py-24 bg-white overflow-hidden">
+      <section className="py-12 md:py-24 bg-white overflow-hidden">
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="text-effect-container">
             {services.map((service, index) => (

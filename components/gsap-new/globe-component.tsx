@@ -65,7 +65,7 @@ export default function GlobeComponent() {
 
   return (
     <div
-      className="globe-container relative opacity-0"
+      className="globe-container relative opacity-0 -mt-16 md:mt-0"
       style={{
         zIndex: 10,
       }}
