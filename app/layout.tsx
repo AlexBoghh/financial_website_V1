@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title: "GlobalPay - Fast, Secure Global Payments",
   description: "Send money to 120+ countries with bank-beating rates. Instant settlements, military-grade security, and transparent pricing for businesses worldwide.",
   icons: {
-    icon: '/usi_logo.png',
+    icon: '/usi_logo_svg.svg',
   },
 };
 
