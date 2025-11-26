@@ -134,7 +134,7 @@ export default function TrustIndicatorsSection() {
                             Want to see how GlobalPay can work for your business?
                         </p>
                         <a
-                            href="#"
+                            href="/coming-soon"
                             className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
                         >
                             Read customer case studies

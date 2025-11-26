@@ -92,7 +92,6 @@ const tools = [
     name: "API Playground",
     description: "Interactive environment to test API endpoints without writing code",
     icon: Zap,
-    color: "from-blue-500 to-cyan-500",
     link: "/developers/playground",
     badge: "Beta"
   },
@@ -100,7 +99,6 @@ const tools = [
     name: "CLI Tool",
     description: "Command-line interface for managing transfers and accounts",
     icon: TerminalIcon,
-    color: "from-purple-500 to-pink-500",
     link: "/developers/cli",
     badge: "New"
   },
@@ -108,7 +106,6 @@ const tools = [
     name: "Postman Collection",
     description: "Ready-to-use Postman collection with all API endpoints",
     icon: Package,
-    color: "from-orange-500 to-red-500",
     link: "/developers/postman",
     badge: null
   },
@@ -116,7 +113,6 @@ const tools = [
     name: "Code Generator",
     description: "Generate boilerplate code for common integration patterns",
     icon: Code2,
-    color: "from-green-500 to-emerald-500",
     link: "/developers/generator",
     badge: null
   }
@@ -284,8 +280,8 @@ export default function ResourcesPage() {
                     className="group bg-white rounded-xl p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300"
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`w-14 h-14 bg-gradient-to-br ${tool.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                        <Icon className="w-7 h-7 text-white" />
+                      <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center group-hover:bg-[#AE0059]/10 transition-colors">
+                        <Icon className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                       </div>
                       {tool.badge && (
                         <span className="px-3 py-1 bg-gradient-to-r from-[#AE0059] to-[#D84B7F] text-white text-xs font-bold rounded-full">
@@ -401,8 +397,8 @@ export default function ResourcesPage() {
                 href="/developers/community"
                 className="group bg-white rounded-xl p-6 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300 text-center"
               >
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Users className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">Community Forum</h3>
                 <p className="text-sm text-gray-600 mb-3">Ask questions and share knowledge</p>
@@ -417,8 +413,8 @@ export default function ResourcesPage() {
                 rel="noopener noreferrer"
                 className="group bg-white rounded-xl p-6 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300 text-center"
               >
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Github className="w-6 h-6 text-gray-900" />
+                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Github className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">GitHub</h3>
                 <p className="text-sm text-gray-600 mb-3">Contribute to open source projects</p>
@@ -431,8 +427,8 @@ export default function ResourcesPage() {
                 href="/developers/blog"
                 className="group bg-white rounded-xl p-6 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300 text-center"
               >
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <BookOpen className="w-6 h-6 text-purple-600" />
+                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <BookOpen className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">Developer Blog</h3>
                 <p className="text-sm text-gray-600 mb-3">Technical articles and tutorials</p>

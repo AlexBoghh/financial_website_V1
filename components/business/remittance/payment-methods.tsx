@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Building2, CreditCard, Wallet, Globe } from "lucide-react";
+import { containerVariants, cardVariants } from "@/lib/animations";
 
 const methods = [
   {
@@ -36,52 +37,61 @@ const methods = [
 
 export default function PaymentMethods() {
   return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-6">
+    <section className="py-16 md:py-24 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        <div className="text-center mb-10 md:mb-16">
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
+          >
             Flexible Payment Options
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto"
+          >
             Choose the payment method that works best for your business. Fund your transfers instantly or schedule for later.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* Methods Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {methods.map((method, index) => (
+        <motion.div
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 max-w-7xl mx-auto"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {methods.map((method) => (
             <motion.div
               key={method.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-50 border border-gray-200 p-6 rounded-2xl hover:border-gray-300 transition-colors"
+              variants={cardVariants}
+              className="bg-gray-50 border border-gray-200 p-4 md:p-6 rounded-2xl hover:border-gray-300 transition-colors will-change-transform"
             >
-              <div className="w-12 h-12 bg-[#2d5f3f] rounded-xl flex items-center justify-center mb-4">
-                <method.icon className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-[#2d5f3f] rounded-xl flex items-center justify-center mb-3 md:mb-4">
+                <method.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{method.name}</h3>
-              <p className="text-sm text-gray-600 mb-4 leading-relaxed">{method.description}</p>
+              <h3 className="text-sm md:text-lg font-bold text-gray-900 mb-1 md:mb-2">{method.name}</h3>
+              <p className="text-xs md:text-sm text-gray-600 mb-3 md:mb-4 leading-relaxed">{method.description}</p>
 
-              <div className="space-y-2">
-                <div className="text-xs text-gray-500">
+              <div className="space-y-1.5 md:space-y-2">
+                <div className="text-[10px] md:text-xs text-gray-500">
                   <span className="font-medium">Processing:</span> {method.time}
                 </div>
-                <div className="text-xs text-gray-500">
+                <div className="text-[10px] md:text-xs text-gray-500">
                   <span className="font-medium">Best for:</span> {method.bestFor}
                 </div>
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

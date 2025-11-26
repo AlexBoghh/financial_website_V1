@@ -8,25 +8,25 @@ import { Terminal, TypingAnimation } from "@/components/ui/terminal";
 
 export default function Integration() {
   return (
-    <section className="py-24 bg-gray-50">
-      <div className="container mx-auto px-6">
+    <section className="py-16 md:py-24 bg-gray-50">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
             {/* Left: Content */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6">
                 Powerful API Integration
               </h2>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-base md:text-xl text-gray-600 mb-6 md:mb-8 leading-relaxed">
                 Integrate our payment infrastructure directly into your systems. Build custom workflows, automate payments, and create seamless experiences for your users.
               </p>
 
-              <div className="space-y-4 mb-8">
+              <div className="space-y-3 md:space-y-4 mb-6 md:mb-8">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 bg-[#2d5f3f] rounded-lg flex items-center justify-center flex-shrink-0">
                     <Code2 className="w-5 h-5 text-white" />
@@ -76,13 +76,13 @@ export default function Integration() {
                 </div>
               </div>
 
-              <div className="flex gap-4">
-                <Button asChild className="bg-[#2d5f3f] hover:bg-[#1a4d2e] text-white">
+              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+                <Button asChild className="bg-[#2d5f3f] hover:bg-[#1a4d2e] text-white text-sm md:text-base">
                   <Link href="/developers/api-reference">
                     View API Docs
                   </Link>
                 </Button>
-                <Button asChild className="bg-transparent border-2 border-[#2d5f3f] text-[#2d5f3f] hover:bg-[#2d5f3f] hover:text-white hover:border-[#2d5f3f]">
+                <Button asChild className="bg-transparent border-2 border-[#2d5f3f] text-[#2d5f3f] hover:bg-[#2d5f3f] hover:text-white hover:border-[#2d5f3f] text-sm md:text-base">
                   <Link href="/developers/get-started">
                     Get Started
                   </Link>
@@ -92,51 +92,52 @@ export default function Integration() {
 
             {/* Right: Code Example */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="hidden md:block"
             >
               <div className="h-[400px]">
-                <Terminal className="max-w-full h-full bg-white border-gray-200">
-                  <TypingAnimation className="text-gray-800" duration={30}>
+                <Terminal className="max-w-full h-full bg-white border-gray-200 overflow-hidden">
+                  <TypingAnimation className="text-gray-800 text-xs md:text-sm" duration={30}>
                     {"const payment = await usiMoney.payments.create({"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-4" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-4 text-xs md:text-sm" duration={30}>
                     {"  amount: 10000,"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-4" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-4 text-xs md:text-sm" duration={30}>
                     {"  currency: 'USD',"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-4" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-4 text-xs md:text-sm" duration={30}>
                     {"  recipient: {"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-8" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-8 text-xs md:text-sm" duration={30}>
                     {"    name: 'Acme Corp',"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-8" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-8 text-xs md:text-sm" duration={30}>
                     {"    account: '1234567890',"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-8" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-8 text-xs md:text-sm" duration={30}>
                     {"    country: 'GB'"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-4" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-4 text-xs md:text-sm" duration={30}>
                     {"  },"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800 pl-4" duration={30}>
+                  <TypingAnimation className="text-gray-800 pl-4 text-xs md:text-sm" duration={30}>
                     {"  purpose: 'Invoice #12345'"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800" duration={30}>
+                  <TypingAnimation className="text-gray-800 text-xs md:text-sm" duration={30}>
                     {"});"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800" duration={30}>
+                  <TypingAnimation className="text-gray-800 text-xs md:text-sm" duration={30}>
                     {""}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800" duration={30}>
-                    {"console.log(payment.status); // 'processing'"}
+                  <TypingAnimation className="text-gray-800 text-xs md:text-sm" duration={30}>
+                    {"console.log(payment.status);"}
                   </TypingAnimation>
-                  <TypingAnimation className="text-gray-800" duration={30}>
-                    {"console.log(payment.id);     // 'pay_abc123'"}
+                  <TypingAnimation className="text-gray-800 text-xs md:text-sm" duration={30}>
+                    {"console.log(payment.id);"}
                   </TypingAnimation>
                 </Terminal>
               </div>

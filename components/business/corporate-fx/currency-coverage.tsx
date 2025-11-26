@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import * as FlagIcons from "country-flag-icons/react/3x2";
+import { containerVariants, cardVariants } from "@/lib/animations";
 
 const majorCurrencies = [
   { code: "USD", name: "US Dollar", country: "US" },
@@ -48,25 +49,25 @@ export default function CurrencyCoverage() {
     : allCurrencies;
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             120+ Currency Pairs Available
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-xl text-gray-600 leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 leading-relaxed"
           >
             Trade any major, minor, or exotic currency pair. We support comprehensive
             global coverage for your business needs.
@@ -75,11 +76,11 @@ export default function CurrencyCoverage() {
 
         {/* Search bar */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="max-w-xl mx-auto mb-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4 }}
+          className="max-w-xl mx-auto mb-8 md:mb-12"
         >
           <div className="relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -88,24 +89,30 @@ export default function CurrencyCoverage() {
               placeholder="Search currencies (e.g., USD, Euro, Yen...)"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-[#2d5f3f] focus:outline-none transition-colors text-gray-900 placeholder-gray-400"
+              className="w-full pl-12 pr-4 py-3 md:py-4 border-2 border-gray-200 rounded-xl focus:border-[#2d5f3f] focus:outline-none transition-colors text-gray-900 placeholder-gray-400 bg-white"
             />
           </div>
         </motion.div>
 
         {/* Major currencies section */}
-        <div className="mb-16">
+        <div className="mb-10 md:mb-16">
           <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-2xl font-bold text-gray-900 mb-6"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4 }}
+            className="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             Major Currencies
           </motion.h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <motion.div
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+          >
             {majorCurrencies
               .filter(
                 (currency) =>
@@ -113,43 +120,46 @@ export default function CurrencyCoverage() {
                   currency.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
                   currency.name.toLowerCase().includes(searchTerm.toLowerCase())
               )
-              .map((currency, index) => {
+              .map((currency) => {
                 const FlagComponent = FlagIcons[currency.country as keyof typeof FlagIcons];
                 return (
                   <motion.div
                     key={currency.code}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
-                    className="bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 rounded-xl p-6 hover:border-[#2d5f3f] hover:shadow-lg transition-all duration-300 cursor-pointer group"
+                    variants={cardVariants}
+                    className="bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 rounded-xl p-4 md:p-6 hover:border-[#2d5f3f] hover:shadow-lg transition-all duration-300 cursor-pointer group will-change-transform"
                   >
-                    <div className="w-12 h-8 mb-3 rounded overflow-hidden shadow-sm">
+                    <div className="w-10 h-7 md:w-12 md:h-8 mb-2 md:mb-3 rounded overflow-hidden shadow-sm">
                       {FlagComponent && <FlagComponent />}
                     </div>
-                    <div className="font-bold text-gray-900 text-lg mb-1 group-hover:text-[#2d5f3f] transition-colors">
+                    <div className="font-bold text-gray-900 text-base md:text-lg mb-1 group-hover:text-[#2d5f3f] transition-colors">
                       {currency.code}
                     </div>
-                    <div className="text-sm text-gray-600">{currency.name}</div>
+                    <div className="text-xs md:text-sm text-gray-600">{currency.name}</div>
                   </motion.div>
                 );
               })}
-          </div>
+          </motion.div>
         </div>
 
         {/* Popular currencies section */}
         <div>
           <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-2xl font-bold text-gray-900 mb-6"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4 }}
+            className="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             Popular Currencies
           </motion.h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <motion.div
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+          >
             {popularCurrencies
               .filter(
                 (currency) =>
@@ -157,39 +167,36 @@ export default function CurrencyCoverage() {
                   currency.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
                   currency.name.toLowerCase().includes(searchTerm.toLowerCase())
               )
-              .map((currency, index) => {
+              .map((currency) => {
                 const FlagComponent = FlagIcons[currency.country as keyof typeof FlagIcons];
                 return (
                   <motion.div
                     key={currency.code}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
-                    className="bg-white border border-gray-200 rounded-xl p-6 hover:border-[#2d5f3f] hover:shadow-md transition-all duration-300 cursor-pointer group"
+                    variants={cardVariants}
+                    className="bg-white border border-gray-200 rounded-xl p-4 md:p-6 hover:border-[#2d5f3f] hover:shadow-md transition-all duration-300 cursor-pointer group will-change-transform"
                   >
-                    <div className="w-12 h-8 mb-3 rounded overflow-hidden shadow-sm">
+                    <div className="w-10 h-7 md:w-12 md:h-8 mb-2 md:mb-3 rounded overflow-hidden shadow-sm">
                       {FlagComponent && <FlagComponent />}
                     </div>
-                    <div className="font-bold text-gray-900 mb-1 group-hover:text-[#2d5f3f] transition-colors">
+                    <div className="font-bold text-gray-900 text-sm md:text-base mb-1 group-hover:text-[#2d5f3f] transition-colors">
                       {currency.code}
                     </div>
-                    <div className="text-sm text-gray-600">{currency.name}</div>
+                    <div className="text-xs md:text-sm text-gray-600">{currency.name}</div>
                   </motion.div>
                 );
               })}
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom note */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center mt-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4 }}
+          className="text-center mt-8 md:mt-12"
         >
-          <p className="text-gray-600">
+          <p className="text-sm md:text-base text-gray-600">
             Don't see your currency?{" "}
             <a
               href="/business/contact-sales"

@@ -42,20 +42,18 @@ export default function AsiaPacificPage() {
               Send money to Asia Pacific with competitive rates for INR, CNY, JPY, and all major Asian currencies.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-8">
-              <div>
-                <div className="text-3xl font-bold mb-1">40+</div>
-                <div className="text-sm text-white/60">Countries</div>
+            <div className="grid grid-cols-3 gap-3 md:gap-6 max-w-xl mx-auto">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 md:p-5 border border-white/20 text-center">
+                <div className="text-xl md:text-3xl font-bold mb-1">40+</div>
+                <div className="text-xs md:text-sm text-white/70">Countries</div>
               </div>
-              <div className="w-px h-12 bg-white/20" />
-              <div>
-                <div className="text-3xl font-bold mb-1">25+</div>
-                <div className="text-sm text-white/60">Currencies</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 md:p-5 border border-white/20 text-center">
+                <div className="text-xl md:text-3xl font-bold mb-1">25+</div>
+                <div className="text-xs md:text-sm text-white/70">Currencies</div>
               </div>
-              <div className="w-px h-12 bg-white/20" />
-              <div>
-                <div className="text-3xl font-bold mb-1">Minutes</div>
-                <div className="text-sm text-white/60">Fast Delivery</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 md:p-5 border border-white/20 text-center">
+                <div className="text-xl md:text-3xl font-bold mb-1">Fast</div>
+                <div className="text-xs md:text-sm text-white/70">Delivery</div>
               </div>
             </div>
           </div>

@@ -221,7 +221,7 @@ export const HeroHeader = () => {
                                     asChild
                                     variant="outline"
                                     size="sm">
-                                    <Link href="#">
+                                    <Link href="/coming-soon">
                                         <span>Login</span>
                                     </Link>
                                 </Button>
@@ -229,7 +229,7 @@ export const HeroHeader = () => {
                                     asChild
                                     size="sm"
                                     style={{ backgroundColor: '#FB3A7C' }}>
-                                    <Link href="#">
+                                    <Link href="/coming-soon">
                                         <span>Register</span>
                                     </Link>
                                 </Button>

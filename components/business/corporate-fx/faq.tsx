@@ -74,25 +74,25 @@ export default function FAQ() {
   const activeFAQ = faqs.find((faq) => faq.category === activeCategory);
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             Frequently Asked Questions
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-xl text-gray-600 leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 leading-relaxed"
           >
             Got questions about corporate FX? We've got answers.
           </motion.p>
@@ -100,11 +100,11 @@ export default function FAQ() {
 
         {/* Category filters */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 md:mb-12"
         >
           {faqs.map((faq) => (
             <button
@@ -113,7 +113,7 @@ export default function FAQ() {
                 setActiveCategory(faq.category);
                 setOpenQuestion(null);
               }}
-              className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+              className={`px-4 md:px-6 py-2 md:py-3 rounded-xl font-semibold text-sm md:text-base transition-all duration-300 ${
                 activeCategory === faq.category
                   ? "bg-gradient-to-r from-[#2d5f3f] to-[#1a4d2e] text-white shadow-lg"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -129,32 +129,29 @@ export default function FAQ() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-3 md:space-y-4"
             >
               {activeFAQ?.questions.map((item, index) => {
                 const isOpen = openQuestion === index;
 
                 return (
-                  <motion.div
+                  <div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
                     className="bg-gray-50 rounded-xl overflow-hidden border border-gray-200 hover:border-[#2d5f3f] transition-colors duration-300"
                   >
                     <button
                       onClick={() => setOpenQuestion(isOpen ? null : index)}
-                      className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-100 transition-colors duration-200"
+                      className="w-full px-4 md:px-6 py-4 md:py-5 flex items-center justify-between text-left hover:bg-gray-100 transition-colors duration-200"
                     >
-                      <span className="font-semibold text-gray-900 text-lg pr-8">
+                      <span className="font-semibold text-gray-900 text-base md:text-lg pr-4 md:pr-8">
                         {item.q}
                       </span>
                       <ChevronDown
-                        className={`w-6 h-6 text-gray-500 flex-shrink-0 transition-transform duration-300 ${
+                        className={`w-5 h-5 md:w-6 md:h-6 text-gray-500 flex-shrink-0 transition-transform duration-300 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -166,16 +163,16 @@ export default function FAQ() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <div className="px-6 pb-5 text-gray-600 leading-relaxed">
+                          <div className="px-4 md:px-6 pb-4 md:pb-5 text-sm md:text-base text-gray-600 leading-relaxed">
                             {item.a}
                           </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </motion.div>
+                  </div>
                 );
               })}
             </motion.div>
@@ -184,18 +181,18 @@ export default function FAQ() {
 
         {/* Bottom CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-center mt-16"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4 }}
+          className="text-center mt-10 md:mt-16"
         >
-          <p className="text-lg text-gray-700 mb-4">
+          <p className="text-base md:text-lg text-gray-700 mb-3 md:mb-4">
             Still have questions?
           </p>
           <a
             href="/business/contact-sales"
-            className="inline-flex items-center text-[#2d5f3f] font-semibold hover:underline text-lg"
+            className="inline-flex items-center text-[#2d5f3f] font-semibold hover:underline text-base md:text-lg"
           >
             Contact our sales team
             <svg

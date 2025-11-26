@@ -59,13 +59,13 @@ export default function CorporateFXHero() {
         </div>
       </motion.div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Breadcrumb */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-0 relative z-10">
+        {/* Breadcrumb - hidden on mobile */}
         <motion.nav
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-8"
+          className="mb-6 md:mb-8 hidden md:block"
         >
           <ol className="flex items-center space-x-2 text-sm text-white/80">
             <li>
@@ -92,8 +92,9 @@ export default function CorporateFXHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-                Corporate Foreign Exchange Solutions
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight">
+                Corporate FX
+                <span className="block text-white/90">Solutions</span>
               </h1>
             </motion.div>
 
@@ -101,22 +102,27 @@ export default function CorporateFXHero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-xl text-white/90 mb-8 leading-relaxed"
+              className="text-base md:text-xl text-white/90 mb-6 md:mb-8 leading-relaxed"
             >
-              Maximize your international business potential with enterprise-grade foreign exchange solutions.
-              Access competitive rates across 120+ currency pairs, dedicated account management, and powerful
-              risk management tools designed for corporate treasurers.
+              <span className="hidden md:inline">
+                Maximize your international business potential with enterprise-grade foreign exchange solutions.
+                Access competitive rates across 120+ currency pairs, dedicated account management, and powerful
+                risk management tools designed for corporate treasurers.
+              </span>
+              <span className="md:hidden">
+                Enterprise-grade FX solutions with competitive rates across 120+ currency pairs and dedicated support.
+              </span>
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3 md:gap-4 px-2 sm:px-0"
             >
               <Link
                 href="/business/contact-sales"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white text-[#2d5f3f] font-semibold rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl group"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-white text-[#2d5f3f] font-semibold rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl group whitespace-nowrap"
               >
                 Contact Sales
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -124,7 +130,7 @@ export default function CorporateFXHero() {
 
               <Link
                 href="#calculator"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 backdrop-blur-sm border border-white/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 backdrop-blur-sm border border-white/20 whitespace-nowrap"
               >
                 <TrendingUp className="mr-2 w-5 h-5" />
                 Calculate Rates
@@ -136,19 +142,19 @@ export default function CorporateFXHero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="mt-12 grid grid-cols-3 gap-6"
+              className="mt-8 md:mt-12 flex flex-wrap justify-start gap-6 md:gap-8"
             >
-              <div className="text-center lg:text-left">
-                <div className="text-3xl font-bold text-white">120+</div>
-                <div className="text-sm text-white/70">Currency Pairs</div>
+              <div className="text-center sm:text-left">
+                <div className="text-2xl md:text-3xl font-bold text-white">120+</div>
+                <div className="text-xs md:text-sm text-white/70">Currency Pairs</div>
               </div>
-              <div className="text-center lg:text-left">
-                <div className="text-3xl font-bold text-white">200+</div>
-                <div className="text-sm text-white/70">Countries</div>
+              <div className="text-center sm:text-left">
+                <div className="text-2xl md:text-3xl font-bold text-white">200+</div>
+                <div className="text-xs md:text-sm text-white/70">Countries</div>
               </div>
-              <div className="text-center lg:text-left">
-                <div className="text-3xl font-bold text-white">24/7</div>
-                <div className="text-sm text-white/70">Support</div>
+              <div className="text-center sm:text-left">
+                <div className="text-2xl md:text-3xl font-bold text-white">24/7</div>
+                <div className="text-xs md:text-sm text-white/70">Support</div>
               </div>
             </motion.div>
           </div>

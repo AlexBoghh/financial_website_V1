@@ -30,7 +30,7 @@ const guides = [
     readTime: "5 min read",
     icon: Globe,
     difficulty: "Beginner",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 2,
@@ -40,7 +40,7 @@ const guides = [
     readTime: "7 min read",
     icon: TrendingUp,
     difficulty: "Beginner",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 3,
@@ -50,7 +50,7 @@ const guides = [
     readTime: "10 min read",
     icon: User,
     difficulty: "Intermediate",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 4,
@@ -60,7 +60,7 @@ const guides = [
     readTime: "8 min read",
     icon: CreditCard,
     difficulty: "Intermediate",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 5,
@@ -70,7 +70,7 @@ const guides = [
     readTime: "12 min read",
     icon: Users,
     difficulty: "Beginner",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 6,
@@ -80,7 +80,7 @@ const guides = [
     readTime: "15 min read",
     icon: BookOpen,
     difficulty: "Advanced",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 7,
@@ -90,7 +90,7 @@ const guides = [
     readTime: "6 min read",
     icon: Shield,
     difficulty: "Beginner",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 8,
@@ -100,7 +100,7 @@ const guides = [
     readTime: "9 min read",
     icon: Smartphone,
     difficulty: "Beginner",
-    link: "#"
+    link: "/coming-soon"
   },
   {
     id: 9,
@@ -110,7 +110,7 @@ const guides = [
     readTime: "11 min read",
     icon: Users,
     difficulty: "Intermediate",
-    link: "#"
+    link: "/coming-soon"
   }
 ];
 
@@ -289,19 +289,19 @@ export default function GuidesPage() {
                 <h3 className="font-bold text-gray-900 mb-3">Getting Started</h3>
                 <ul className="space-y-2">
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       How to verify your account
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       First transfer checklist
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       Understanding fees
                     </Link>
@@ -313,19 +313,19 @@ export default function GuidesPage() {
                 <h3 className="font-bold text-gray-900 mb-3">For Businesses</h3>
                 <ul className="space-y-2">
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       API integration guide
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       Batch payment setup
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       Team management
                     </Link>
@@ -337,19 +337,19 @@ export default function GuidesPage() {
                 <h3 className="font-bold text-gray-900 mb-3">Security</h3>
                 <ul className="space-y-2">
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       Enable 2FA authentication
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       Fraud prevention tips
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
+                    <Link href="/coming-soon" className="text-sm text-gray-600 hover:text-[#AE0059] transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" />
                       Account security checklist
                     </Link>

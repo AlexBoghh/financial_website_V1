@@ -98,20 +98,17 @@ const useCases = [
   {
     title: "International Remittance",
     description: "Enable your users to send money to family and friends abroad",
-    icon: Globe,
-    color: "from-blue-500 to-cyan-500"
+    icon: Globe
   },
   {
     title: "Payroll & Payments",
     description: "Pay global contractors and employees in their local currency",
-    icon: Users,
-    color: "from-purple-500 to-pink-500"
+    icon: Users
   },
   {
     title: "Multi-Currency Wallets",
     description: "Build digital wallets with multiple currency support",
-    icon: Package,
-    color: "from-orange-500 to-red-500"
+    icon: Package
   }
 ];
 
@@ -473,10 +470,10 @@ print(transfer)`}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-white rounded-xl p-8 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all"
+                    className="group bg-white rounded-xl p-8 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all"
                   >
-                    <div className={`w-14 h-14 bg-gradient-to-br ${useCase.color} rounded-xl flex items-center justify-center mb-4`}>
-                      <Icon className="w-7 h-7 text-white" />
+                    <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-2">{useCase.title}</h3>
                     <p className="text-gray-600">{useCase.description}</p>
@@ -503,32 +500,32 @@ print(transfer)`}
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Link href="/developers/guides" className="group bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Book className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Book className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">Integration Guides</h3>
                 <p className="text-sm text-gray-600">Step-by-step tutorials</p>
               </Link>
 
               <Link href="/developers/api-reference" className="group bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <FileCode className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <FileCode className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">API Reference</h3>
                 <p className="text-sm text-gray-600">Complete documentation</p>
               </Link>
 
               <Link href="/developers/resources" className="group bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Code className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Code className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">SDKs & Tools</h3>
                 <p className="text-sm text-gray-600">Libraries & utilities</p>
               </Link>
 
               <Link href="/developers/api-status" className="group bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Activity className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Activity className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">API Status</h3>
                 <p className="text-sm text-gray-600">System health</p>

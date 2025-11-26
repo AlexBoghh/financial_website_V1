@@ -189,7 +189,7 @@ export default function PressReleasePage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search press releases..."
-                className="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#AE0059] focus:border-transparent"
+                className="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#AE0059] focus:border-transparent text-gray-900 placeholder-gray-400 bg-white"
               />
             </div>
           </div>

@@ -6,6 +6,67 @@ import ForwardContractDemo from "./forward-contract-demo";
 import SpotFXDemo from "./spot-fx-demo";
 import MultiCurrencyDemo from "./multi-currency-demo";
 
+// Optimized animation variants for smoother performance
+const contentVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    },
+  },
+};
+
+const contentVariantsReverse = {
+  hidden: { opacity: 0, x: 20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    },
+  },
+};
+
+const demoVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      delay: 0.1,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    },
+  },
+};
+
+const listContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.06,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const listItemVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.3,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    },
+  },
+};
+
 const features = [
   {
     icon: CalendarClock,
@@ -50,22 +111,22 @@ export default function CorporateFXFeatures() {
     <section className="py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             Powerful FX Tools for Your Business
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-xl text-gray-600 leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 leading-relaxed"
           >
             Comprehensive foreign exchange solutions designed for corporate treasurers
             and finance teams managing international operations.
@@ -73,7 +134,7 @@ export default function CorporateFXFeatures() {
         </div>
 
         {/* Features alternating layout */}
-        <div className="space-y-32">
+        <div className="space-y-20 md:space-y-32">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const isEven = index % 2 === 0;
@@ -81,42 +142,45 @@ export default function CorporateFXFeatures() {
             return (
               <div
                 key={index}
-                className={`grid lg:grid-cols-2 gap-12 items-center ${
+                className={`grid lg:grid-cols-2 gap-8 md:gap-12 items-center ${
                   isEven ? "" : "lg:flex-row-reverse"
                 }`}
               >
                 {/* Content */}
                 <motion.div
-                  initial={{ opacity: 0, x: isEven ? -30 : 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className={isEven ? "lg:pr-8" : "lg:pl-8 lg:order-2"}
+                  variants={isEven ? contentVariants : contentVariantsReverse}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-100px" }}
+                  className={`${isEven ? "lg:pr-8" : "lg:pl-8 lg:order-2"} will-change-transform`}
                 >
-                  <div className="w-16 h-16 bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e] rounded-2xl flex items-center justify-center mb-6">
-                    <Icon className="w-8 h-8 text-white" />
+                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e] rounded-2xl flex items-center justify-center mb-4 md:mb-6">
+                    <Icon className="w-7 h-7 md:w-8 md:h-8 text-white" />
                   </div>
 
-                  <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 md:mb-4">
                     {feature.title}
                   </h3>
 
-                  <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                  <p className="text-base md:text-lg text-gray-600 leading-relaxed mb-6 md:mb-8">
                     {feature.description}
                   </p>
 
-                  <ul className="space-y-4">
+                  <motion.ul
+                    className="space-y-3 md:space-y-4"
+                    variants={listContainerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-50px" }}
+                  >
                     {feature.benefits.map((benefit, idx) => (
                       <motion.li
                         key={idx}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: idx * 0.1 }}
-                        className="flex items-start"
+                        variants={listItemVariants}
+                        className="flex items-start will-change-transform"
                       >
                         <svg
-                          className="w-6 h-6 text-green-600 mr-3 flex-shrink-0 mt-0.5"
+                          className="w-5 h-5 md:w-6 md:h-6 text-green-600 mr-2 md:mr-3 flex-shrink-0 mt-0.5"
                           fill="currentColor"
                           viewBox="0 0 20 20"
                         >
@@ -126,19 +190,19 @@ export default function CorporateFXFeatures() {
                             clipRule="evenodd"
                           />
                         </svg>
-                        <span className="text-gray-700 text-lg">{benefit}</span>
+                        <span className="text-gray-700 text-base md:text-lg">{benefit}</span>
                       </motion.li>
                     ))}
-                  </ul>
+                  </motion.ul>
                 </motion.div>
 
                 {/* Interactive Demo */}
                 <motion.div
-                  initial={{ opacity: 0, x: isEven ? 30 : -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className={isEven ? "" : "lg:order-1"}
+                  variants={demoVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-100px" }}
+                  className={`${isEven ? "" : "lg:order-1"} will-change-transform`}
                 >
                   {index === 0 && <ForwardContractDemo />}
                   {index === 1 && <SpotFXDemo />}

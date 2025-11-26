@@ -341,84 +341,150 @@ export default function IndividualsPricingPage() {
       </section>
 
       {/* Detailed Comparison Table */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-10 md:mb-16">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
                 Compare Plans in Detail
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-lg md:text-xl text-gray-600">
                 See exactly what's included in each plan
               </p>
             </div>
 
-            <div className="comparison-table overflow-x-auto opacity-0">
-              <div className="min-w-[800px]">
-                {comparisonFeatures.map((section, sectionIdx) => (
-                  <div key={sectionIdx} className="mb-8">
-                    <h3 className="text-xl font-bold text-gray-900 mb-4 px-6">
-                      {section.category}
-                    </h3>
-                    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-                      {/* Header Row */}
-                      {sectionIdx === 0 && (
-                        <div className="grid grid-cols-4 gap-4 p-6 bg-gray-50 border-b border-gray-200">
-                          <div className="font-semibold text-gray-900">Feature</div>
-                          <div className="text-center font-semibold text-gray-900">Standard</div>
-                          <div className="text-center font-semibold text-gray-900">Premium</div>
-                          <div className="text-center font-semibold text-gray-900">Business</div>
+            {/* Mobile Comparison - Card Layout */}
+            <div className="comparison-table md:hidden opacity-0">
+              {comparisonFeatures.map((section, sectionIdx) => (
+                <div key={sectionIdx} className="mb-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3 px-2">
+                    {section.category}
+                  </h3>
+                  <div className="flex flex-col gap-3">
+                    {section.features.map((feature, idx) => (
+                      <div
+                        key={idx}
+                        className="bg-white rounded-xl border border-gray-200 overflow-hidden"
+                      >
+                        {/* Feature Name Header */}
+                        <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
+                          <h4 className="font-semibold text-gray-900 text-sm">{feature.name}</h4>
                         </div>
-                      )}
 
-                      {/* Feature Rows */}
-                      {section.features.map((feature, idx) => (
-                        <div
-                          key={idx}
-                          className={`grid grid-cols-4 gap-4 p-6 ${
-                            idx !== section.features.length - 1 ? "border-b border-gray-200" : ""
-                          }`}
-                        >
-                          <div className="text-gray-700">{feature.name}</div>
-                          <div className="text-center">
+                        {/* Plan Values */}
+                        <div className="divide-y divide-gray-100">
+                          {/* Standard */}
+                          <div className="flex items-center justify-between px-4 py-3">
+                            <span className="text-gray-600 text-sm">Standard</span>
                             {typeof feature.standard === "boolean" ? (
                               feature.standard ? (
-                                <Check className="w-5 h-5 text-[#AE0059] mx-auto" />
+                                <Check className="w-5 h-5 text-[#AE0059]" />
                               ) : (
-                                <X className="w-5 h-5 text-gray-300 mx-auto" />
+                                <X className="w-5 h-5 text-gray-300" />
                               )
                             ) : (
-                              <span className="text-gray-700">{feature.standard}</span>
+                              <span className="text-gray-900 text-sm font-medium">{feature.standard}</span>
                             )}
                           </div>
-                          <div className="text-center">
+                          {/* Premium */}
+                          <div className="flex items-center justify-between px-4 py-3">
+                            <span className="text-gray-600 text-sm">Premium</span>
                             {typeof feature.premium === "boolean" ? (
                               feature.premium ? (
-                                <Check className="w-5 h-5 text-[#AE0059] mx-auto" />
+                                <Check className="w-5 h-5 text-[#AE0059]" />
                               ) : (
-                                <X className="w-5 h-5 text-gray-300 mx-auto" />
+                                <X className="w-5 h-5 text-gray-300" />
                               )
                             ) : (
-                              <span className="text-gray-700">{feature.premium}</span>
+                              <span className="text-gray-900 text-sm font-medium">{feature.premium}</span>
                             )}
                           </div>
-                          <div className="text-center">
+                          {/* Business */}
+                          <div className="flex items-center justify-between px-4 py-3">
+                            <span className="text-gray-600 text-sm">Business</span>
                             {typeof feature.business === "boolean" ? (
                               feature.business ? (
-                                <Check className="w-5 h-5 text-[#AE0059] mx-auto" />
+                                <Check className="w-5 h-5 text-[#AE0059]" />
                               ) : (
-                                <X className="w-5 h-5 text-gray-300 mx-auto" />
+                                <X className="w-5 h-5 text-gray-300" />
                               )
                             ) : (
-                              <span className="text-gray-700">{feature.business}</span>
+                              <span className="text-gray-900 text-sm font-medium">{feature.business}</span>
                             )}
                           </div>
                         </div>
-                      ))}
-                    </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Comparison - Table Layout */}
+            <div className="comparison-table hidden md:block opacity-0">
+              {comparisonFeatures.map((section, sectionIdx) => (
+                <div key={sectionIdx} className="mb-8">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4 px-6">
+                    {section.category}
+                  </h3>
+                  <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    {/* Header Row */}
+                    {sectionIdx === 0 && (
+                      <div className="grid grid-cols-4 gap-4 p-6 bg-gray-50 border-b border-gray-200">
+                        <div className="font-semibold text-gray-900">Feature</div>
+                        <div className="text-center font-semibold text-gray-900">Standard</div>
+                        <div className="text-center font-semibold text-gray-900">Premium</div>
+                        <div className="text-center font-semibold text-gray-900">Business</div>
+                      </div>
+                    )}
+
+                    {/* Feature Rows */}
+                    {section.features.map((feature, idx) => (
+                      <div
+                        key={idx}
+                        className={`grid grid-cols-4 gap-4 p-6 ${
+                          idx !== section.features.length - 1 ? "border-b border-gray-200" : ""
+                        }`}
+                      >
+                        <div className="text-gray-700">{feature.name}</div>
+                        <div className="text-center">
+                          {typeof feature.standard === "boolean" ? (
+                            feature.standard ? (
+                              <Check className="w-5 h-5 text-[#AE0059] mx-auto" />
+                            ) : (
+                              <X className="w-5 h-5 text-gray-300 mx-auto" />
+                            )
+                          ) : (
+                            <span className="text-gray-700">{feature.standard}</span>
+                          )}
+                        </div>
+                        <div className="text-center">
+                          {typeof feature.premium === "boolean" ? (
+                            feature.premium ? (
+                              <Check className="w-5 h-5 text-[#AE0059] mx-auto" />
+                            ) : (
+                              <X className="w-5 h-5 text-gray-300 mx-auto" />
+                            )
+                          ) : (
+                            <span className="text-gray-700">{feature.premium}</span>
+                          )}
+                        </div>
+                        <div className="text-center">
+                          {typeof feature.business === "boolean" ? (
+                            feature.business ? (
+                              <Check className="w-5 h-5 text-[#AE0059] mx-auto" />
+                            ) : (
+                              <X className="w-5 h-5 text-gray-300 mx-auto" />
+                            )
+                          ) : (
+                            <span className="text-gray-700">{feature.business}</span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

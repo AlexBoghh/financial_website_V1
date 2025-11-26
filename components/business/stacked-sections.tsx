@@ -10,10 +10,15 @@ export default function BusinessStackedSections() {
       {/* Section 1 - Global Payments */}
       <section className='text-white h-screen w-full flex items-center sticky top-0 relative overflow-hidden will-change-transform'
         style={{ contain: 'layout style paint' }}>
-          {/* Background Image */}
+          {/* Background Image - Desktop */}
           <div
-            className='absolute inset-0 bg-cover bg-center bg-no-repeat'
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block'
             style={{ backgroundImage: "url('/Business/slide 1.png')" }}
+          />
+          {/* Background Image - Mobile */}
+          <div
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden'
+            style={{ backgroundImage: "url('/slides business/mobile/slide_1_mobile_business.png')" }}
           />
           {/* Gradient Overlay */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/30 via-transparent to-black/30' />
@@ -31,10 +36,15 @@ export default function BusinessStackedSections() {
         {/* Section 2 - Save on FX */}
         <section className='text-white h-screen w-full flex items-center sticky top-0 rounded-tr-3xl rounded-tl-3xl overflow-hidden relative will-change-transform'
           style={{ contain: 'layout style paint' }}>
-          {/* Background Image */}
+          {/* Background Image - Desktop */}
           <div
-            className='absolute inset-0 bg-cover bg-center bg-no-repeat'
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block'
             style={{ backgroundImage: "url('/Business/slide 2.png')" }}
+          />
+          {/* Background Image - Mobile */}
+          <div
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden'
+            style={{ backgroundImage: "url('/slides business/mobile/slide_2_mobile_business.png')" }}
           />
           {/* Gradient Overlay - Light for vibrant images */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20' />
@@ -54,10 +64,15 @@ export default function BusinessStackedSections() {
         {/* Section 3 - Multi-Currency Accounts */}
         <section className='text-white h-screen w-full flex items-center sticky top-0 rounded-tr-3xl rounded-tl-3xl overflow-hidden relative will-change-transform'
           style={{ contain: 'layout style paint' }}>
-          {/* Background Image */}
+          {/* Background Image - Desktop */}
           <div
-            className='absolute inset-0 bg-cover bg-center bg-no-repeat'
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block'
             style={{ backgroundImage: "url('/Business/slide 3.png')" }}
+          />
+          {/* Background Image - Mobile */}
+          <div
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden'
+            style={{ backgroundImage: "url('/slides business/mobile/slide_3_mobile_business.png')" }}
           />
           {/* Gradient Overlay - Light for vibrant images */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20' />
@@ -75,10 +90,15 @@ export default function BusinessStackedSections() {
         {/* Section 4 - Enterprise Security */}
         <section className='text-white h-screen w-full flex items-center sticky top-0 rounded-tr-3xl rounded-tl-3xl overflow-hidden relative will-change-transform'
           style={{ contain: 'layout style paint' }}>
-          {/* Background Image */}
+          {/* Background Image - Desktop */}
           <div
-            className='absolute inset-0 bg-cover bg-center bg-no-repeat'
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block'
             style={{ backgroundImage: "url('/Business/slide 4.png')" }}
+          />
+          {/* Background Image - Mobile */}
+          <div
+            className='absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden'
+            style={{ backgroundImage: "url('/slides business/mobile/slide_4_mobile_business.png')" }}
           />
           {/* Gradient Overlay - Less dark, more vibrant */}
           <div className='absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20' />

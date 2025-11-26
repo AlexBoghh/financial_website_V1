@@ -256,9 +256,9 @@ export default function AboutUsPage() {
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white rounded-xl border border-gray-200 p-8">
-                <div className="w-12 h-12 bg-gradient-to-br from-[#AE0059] to-[#D84B7F] rounded-lg flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6 text-white" />
+              <div className="group bg-white rounded-xl border border-gray-200 p-8 hover:border-[#AE0059] hover:shadow-lg transition-all">
+                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Target className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">
                   Our Mission
@@ -268,9 +268,9 @@ export default function AboutUsPage() {
                 </p>
               </div>
 
-              <div className="bg-white rounded-xl border border-gray-200 p-8">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mb-4">
-                  <Globe className="w-6 h-6 text-white" />
+              <div className="group bg-white rounded-xl border border-gray-200 p-8 hover:border-[#AE0059] hover:shadow-lg transition-all">
+                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <Globe className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">
                   Our Vision
@@ -303,10 +303,10 @@ export default function AboutUsPage() {
                 return (
                   <div
                     key={index}
-                    className="value-card bg-white rounded-xl border border-gray-200 p-6 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300 opacity-0"
+                    className="value-card group bg-white rounded-xl border border-gray-200 p-6 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300 opacity-0"
                   >
-                    <div className="w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-[#AE0059]" />
+                    <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
                       {value.title}

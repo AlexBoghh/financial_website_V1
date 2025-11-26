@@ -20,6 +20,7 @@ const menuItems = [
                     { name: 'Remittance', href: '/individuals/remittance', description: 'Send money globally', icon: Send },
                     { name: 'Rate Calculator', href: '/individuals/rate-calculator', description: 'Calculate transfer costs', icon: Calculator },
                     { name: 'Delivery Methods', href: '/individuals/delivery-methods', description: 'Multiple payout options', icon: Truck },
+                    { name: 'How It Works', href: '/individuals/how-it-works', description: 'Simple process', icon: Code },
                     { name: 'Network Coverage', href: '/individuals/network-coverage', description: '200+ countries', icon: Globe },
                 ]
             },
@@ -55,6 +56,7 @@ const menuItems = [
                     { name: 'Remittance', href: '/business/remittance', description: 'Business money transfers', icon: Send },
                     { name: 'Rate Calculator', href: '/business/rate-calculator', description: 'Calculate FX rates', icon: Calculator },
                     { name: 'Process Flow', href: '/business/process-flow', description: 'Payment workflows', icon: Code },
+                    { name: 'How It Works', href: '/business/how-it-works', description: 'Simple process', icon: BookOpen },
                     { name: 'Network Coverage', href: '/business/network-coverage', description: 'Global business network', icon: Globe },
                 ]
             },
@@ -605,7 +607,7 @@ style={{
                         </div>
 
                         <div className="bg-white in-data-[state=active]:block lg:in-data-[state=active]:flex mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border border-gray-200 p-6 shadow-2xl md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-4 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none">
-                            <div className="lg:hidden max-h-[60vh] overflow-y-auto scrollbar-hide">
+                            <div className="lg:hidden max-h-[70vh] overflow-y-auto scrollbar-hide">
                                 <ul className="space-y-2 text-base">
                                     {menuItems.map((item, index) => {
                                         const hasSubmenu = item.submenu && item.submenu.length > 0
@@ -643,6 +645,17 @@ style={{
                                                                             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                                                                                 {section.category}
                                                                             </p>
+                                                                        )}
+                                                                        {/* Handle landing page sections */}
+                                                                        {section.isLandingPage && section.categoryHref && (
+                                                                            <Link
+                                                                                href={section.categoryHref}
+                                                                                onClick={() => setMenuState(false)}
+                                                                                className="flex items-center gap-2 py-1.5 text-sm text-gray-600 hover:text-[#AE0059]"
+                                                                            >
+                                                                                <ArrowRight className="size-4" />
+                                                                                <span>View {section.category}</span>
+                                                                            </Link>
                                                                         )}
                                                                         <ul className="space-y-2">
                                                                             {section.items?.map((subitem: any, subIdx: number) => (
@@ -688,7 +701,7 @@ style={{
                                     variant="outline"
                                     size="sm"
                                     className="border-gray-300 text-gray-700 hover:bg-gray-100">
-                                    <Link href="#">
+                                    <Link href="/coming-soon">
                                         <span>Login</span>
                                     </Link>
                                 </Button>
@@ -696,7 +709,7 @@ style={{
                                     asChild
                                     size="sm"
                                     className="bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] hover:from-[#9A004D] hover:to-[#E58D00] text-white">
-                                    <Link href="#">
+                                    <Link href="/coming-soon">
                                         <span>Register</span>
                                     </Link>
                                 </Button>

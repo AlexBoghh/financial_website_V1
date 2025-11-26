@@ -139,7 +139,6 @@ const accountFeatures = [
   {
     category: "Account Management",
     icon: Settings,
-    color: "from-blue-500 to-blue-600",
     items: [
       "Multi-currency wallets",
       "Real-time exchange rates",
@@ -152,7 +151,6 @@ const accountFeatures = [
   {
     category: "Cards & Payments",
     icon: CreditCard,
-    color: "from-purple-500 to-purple-600",
     items: [
       "Virtual debit cards",
       "Physical cards (Premium+)",
@@ -165,7 +163,6 @@ const accountFeatures = [
   {
     category: "Money Transfer",
     icon: Send,
-    color: "from-green-500 to-green-600",
     items: [
       "Send to bank accounts",
       "Receive from anyone",
@@ -178,7 +175,6 @@ const accountFeatures = [
   {
     category: "Security & Compliance",
     icon: Shield,
-    color: "from-red-500 to-red-600",
     items: [
       "2FA authentication",
       "Biometric login",
@@ -260,99 +256,87 @@ export default function PaymentAccountsPricingPage() {
   const container = useRef(null);
 
   useGSAP(() => {
-    // Plan cards - subtle fade up
-    const planCards = gsap.utils.toArray(".plan-card");
-    planCards.forEach((card: any) => {
-      gsap.fromTo(card,
-        { opacity: 0, y: 20 },
-        {
+    // Set initial states
+    gsap.set(".plan-card", { opacity: 0, y: 15 });
+    gsap.set(".currency-card", { opacity: 0 });
+    gsap.set(".feature-card", { opacity: 0, y: 10 });
+    gsap.set(".fees-table", { opacity: 0 });
+    gsap.set(".faq-item", { opacity: 0 });
+
+    // Plan cards - batch animation
+    ScrollTrigger.batch(".plan-card", {
+      onEnter: (elements) => {
+        gsap.to(elements, {
           opacity: 1,
           y: 0,
-          duration: 0.8,
+          duration: 0.5,
+          stagger: 0.1,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            toggleActions: "play none none none"
-          }
-        }
-      );
+          overwrite: true
+        });
+      },
+      start: "top 88%",
+      once: true
     });
 
-    // Currency cards - batch animation for better visibility
-    const currencyGrid = document.querySelector(".currency-grid");
-    if (currencyGrid) {
-      const currencyCards = gsap.utils.toArray(".currency-card");
-      gsap.fromTo(currencyCards,
-        { opacity: 0, scale: 0.95 },
-        {
+    // Currency cards - fast batch animation
+    ScrollTrigger.batch(".currency-card", {
+      onEnter: (elements) => {
+        gsap.to(elements, {
           opacity: 1,
-          scale: 1,
+          duration: 0.3,
+          stagger: 0.02,
+          ease: "power1.out",
+          overwrite: true
+        });
+      },
+      start: "top 90%",
+      once: true
+    });
+
+    // Feature cards - batch animation
+    ScrollTrigger.batch(".feature-card", {
+      onEnter: (elements) => {
+        gsap.to(elements, {
+          opacity: 1,
+          y: 0,
           duration: 0.4,
-          stagger: 0.03,
+          stagger: 0.08,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: currencyGrid,
-            start: "top 85%",
-            toggleActions: "play none none none"
-          }
-        }
-      );
-    }
-
-    // Feature cards - simple fade
-    const featureCards = gsap.utils.toArray(".feature-card");
-    featureCards.forEach((card: any) => {
-      gsap.fromTo(card,
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 0.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            toggleActions: "play none none none"
-          }
-        }
-      );
+          overwrite: true
+        });
+      },
+      start: "top 88%",
+      once: true
     });
 
-    // Fees table - fade in
-    const feesTable = document.querySelector(".fees-table");
-    if (feesTable) {
-      gsap.fromTo(feesTable,
-        { opacity: 0 },
-        {
+    // Fees table - simple fade
+    ScrollTrigger.batch(".fees-table", {
+      onEnter: (elements) => {
+        gsap.to(elements, {
           opacity: 1,
-          duration: 0.8,
+          duration: 0.4,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: feesTable,
-            start: "top 90%",
-            toggleActions: "play none none none"
-          }
-        }
-      );
-    }
+          overwrite: true
+        });
+      },
+      start: "top 88%",
+      once: true
+    });
 
-    // FAQ items - simple fade
-    const faqItems = gsap.utils.toArray(".faq-item");
-    faqItems.forEach((item: any, index: number) => {
-      gsap.fromTo(item,
-        { opacity: 0 },
-        {
+    // FAQ items - batch animation
+    ScrollTrigger.batch(".faq-item", {
+      onEnter: (elements) => {
+        gsap.to(elements, {
           opacity: 1,
-          duration: 0.6,
-          delay: index * 0.05,
+          duration: 0.4,
+          stagger: 0.06,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: item,
-            start: "top 92%",
-            toggleActions: "play none none none"
-          }
-        }
-      );
+          overwrite: true
+        });
+      },
+      start: "top 90%",
+      once: true
     });
   }, { scope: container });
 
@@ -542,7 +526,7 @@ export default function PaymentAccountsPricingPage() {
               <p className="text-sm text-gray-600 mb-3">
                 + 96 more currencies available worldwide
               </p>
-              <Button asChild size="sm" variant="outline" className="border-gray-200 hover:border-[#AE0059]">
+              <Button asChild size="sm" variant="outline" className="border-2 border-gray-300 text-gray-900 hover:border-[#AE0059] hover:text-[#AE0059]">
                 <Link href="/coverage/currencies">
                   View All Currencies
                   <ArrowRight className="ml-2 w-4 h-4" />
@@ -574,8 +558,8 @@ export default function PaymentAccountsPricingPage() {
                     key={index}
                     className="feature-card group bg-white rounded-xl border border-gray-200 p-6 opacity-0 hover:border-[#AE0059] hover:shadow-xl transition-all duration-300"
                   >
-                    <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${section.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="w-6 h-6 text-white" />
+                    <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center mb-4 group-hover:bg-[#AE0059]/10 transition-colors">
+                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                     </div>
                     <h3 className="text-lg font-bold text-gray-900 mb-4">
                       {section.category}
@@ -611,7 +595,36 @@ export default function PaymentAccountsPricingPage() {
               </p>
             </div>
 
-            <div className="fees-table bg-white border border-gray-200 rounded-xl overflow-hidden opacity-0">
+            {/* Mobile Layout - Stacked Cards */}
+            <div className="fees-table md:hidden space-y-4 opacity-0">
+              {fees.map((fee, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white border border-gray-200 rounded-xl p-4"
+                >
+                  <h4 className="font-semibold text-gray-900 mb-3 pb-3 border-b border-gray-100">
+                    {fee.service}
+                  </h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-500">Personal</span>
+                      <span className="text-sm font-medium text-gray-900">{fee.personal}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-500">Premium</span>
+                      <span className="text-sm font-medium text-gray-900">{fee.premium}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-500">Business</span>
+                      <span className="text-sm font-medium text-gray-900">{fee.business}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Layout - Table */}
+            <div className="fees-table hidden md:block bg-white border border-gray-200 rounded-xl overflow-hidden opacity-0">
               {/* Header */}
               <div className="grid grid-cols-4 gap-4 p-6 bg-gray-50 border-b border-gray-200">
                 <div className="font-semibold text-gray-900">Service</div>

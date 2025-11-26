@@ -144,7 +144,7 @@ export default function GlobalCoverageSection() {
                     <div className="mt-8 text-center">
                         <p className="text-muted-foreground mb-4">
                             Can't find your country?{' '}
-                            <a href="#" className="text-primary hover:underline font-medium">
+                            <a href="/coming-soon" className="text-primary hover:underline font-medium">
                                 View full list of supported countries
                             </a>
                         </p>

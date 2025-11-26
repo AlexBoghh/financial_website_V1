@@ -73,7 +73,7 @@ export default function HowItWorks() {
         <div className="text-center mt-12">
           <p className="text-gray-600">
             Ready to start earning?{" "}
-            <a href="#" className="text-[#AE0059] hover:underline font-semibold">
+            <a href="/coming-soon" className="text-[#AE0059] hover:underline font-semibold">
               Create your free account
             </a>
           </p>

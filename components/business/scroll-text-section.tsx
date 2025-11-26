@@ -121,11 +121,13 @@ export default function BusinessScrollTextSection() {
       {/* Main Scroll Section */}
       <main className="relative w-full pb-20">
         <div className="container mx-auto max-w-7xl px-6">
-          <div className="flex flex-col md:flex-row">
-            {/* Left Side - Sticky Text */}
-            <div className="w-full md:w-2/5 flex items-start py-12 md:py-0">
+
+          {/* ===== UNIFIED LAYOUT (Mobile & Desktop) ===== */}
+          <div className="flex flex-row">
+            {/* Left Side - Sticky "you can" */}
+            <div className="w-1/3 md:w-2/5 flex items-start">
               <h2
-                className="sticky top-[50vh] -translate-y-1/2 text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] m-0 inline-block h-fit"
+                className="sticky top-[50vh] -translate-y-1/2 text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-black leading-[1.1] m-0 inline-block h-fit"
                 style={{
                   background: 'linear-gradient(to bottom, white 50%, rgba(255, 255, 255, 0.25))',
                   WebkitBackgroundClip: 'text',
@@ -134,13 +136,13 @@ export default function BusinessScrollTextSection() {
                   fontWeight: 900
                 }}
               >
-                you can{" "}
+                you can
               </h2>
             </div>
 
             {/* Right Side - Scrolling List */}
-            <div className="w-full md:w-3/5">
-              <ul ref={listRef} className="list-none m-0 p-0 pt-[50vh] space-y-6 pb-8">
+            <div className="w-2/3 md:w-3/5">
+              <ul ref={listRef} className="list-none m-0 p-0 pt-[45vh] md:pt-[50vh] space-y-4 md:space-y-6 pb-8">
                 {scrollItems.map((item, index) => {
                   // Business-themed vibrant colors - greens, teals, and complementary accents
                   const colorOptions = [
@@ -157,7 +159,7 @@ export default function BusinessScrollTextSection() {
                   return (
                     <li
                       key={index}
-                      className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.25] m-0"
+                      className="text-2xl sm:text-3xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.25] m-0"
                       style={{
                         color: colorOptions[index % colorOptions.length],
                         opacity: 0.2,
@@ -173,7 +175,7 @@ export default function BusinessScrollTextSection() {
               <div className="h-[50vh] flex items-start pt-8">
                 <div
                   ref={doItRef}
-                  className="sticky top-[50vh] -translate-y-1/2 text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.25] m-0 font-semibold"
+                  className="sticky top-[50vh] -translate-y-1/2 text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-black leading-[1.1] m-0"
                   style={{
                     background: 'linear-gradient(to bottom, white 50%, rgba(255, 255, 255, 0.25))',
                     WebkitBackgroundClip: 'text',
@@ -187,6 +189,7 @@ export default function BusinessScrollTextSection() {
               </div>
             </div>
           </div>
+
         </div>
       </main>
 

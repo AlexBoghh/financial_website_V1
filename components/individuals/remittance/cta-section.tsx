@@ -25,7 +25,7 @@ export default function RemittanceCTA() {
               className="bg-white text-[#AE0059] hover:bg-gray-50 px-8 py-6 text-lg font-semibold group"
               asChild
             >
-              <Link href="#">
+              <Link href="/coming-soon">
                 Create Free Account
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -37,7 +37,7 @@ export default function RemittanceCTA() {
               className="border-2 border-white text-white hover:bg-white/10 px-8 py-6 text-lg font-semibold"
               asChild
             >
-              <Link href="#">
+              <Link href="/coming-soon">
                 <Smartphone className="mr-2 h-5 w-5" />
                 Download App
               </Link>

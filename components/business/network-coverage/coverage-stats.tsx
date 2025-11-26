@@ -2,59 +2,56 @@
 
 import { motion } from "framer-motion";
 import { Users, Building2, Globe, TrendingUp } from "lucide-react";
+import { containerVariants, cardVariants } from "@/lib/animations";
 
 const stats = [
   {
     icon: Globe,
     number: "120+",
     label: "Countries",
-    description: "Send and receive funds across a vast global network",
-    color: "from-blue-500 to-blue-600",
+    description: "Global network coverage",
   },
   {
     icon: TrendingUp,
     number: "120+",
     label: "Currencies",
-    description: "Trade in all major and exotic currency pairs",
-    color: "from-[#2d5f3f] to-[#1a4d2e]",
+    description: "Major and exotic pairs",
   },
   {
     icon: Users,
     number: "65+",
     label: "Personal Transfers",
-    description: "Countries available for individual money transfers",
-    color: "from-purple-500 to-purple-600",
+    description: "Individual money transfers",
   },
   {
     icon: Building2,
     number: "120+",
     label: "Business Payouts",
-    description: "Send international payments to your partners",
-    color: "from-orange-500 to-orange-600",
+    description: "International payments",
   },
 ];
 
 export default function CoverageStats() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             Coverage That Spans the Globe
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-xl text-gray-600 leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 leading-relaxed"
           >
             Our extensive network empowers you to connect and transact globally with ease.
             From personal transfers to business operations, we've got you covered.
@@ -62,54 +59,54 @@ export default function CoverageStats() {
         </div>
 
         {/* Stats grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <motion.div
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 border border-gray-200 hover:border-[#2d5f3f]/30 hover:shadow-xl transition-all duration-300"
+                variants={cardVariants}
+                className="group relative bg-white rounded-2xl p-3 md:p-6 border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 will-change-transform overflow-hidden"
               >
                 {/* Icon */}
-                <div className={`w-14 h-14 bg-gradient-to-br ${stat.color} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <Icon className="w-7 h-7 text-white" />
+                <div className="w-8 h-8 md:w-12 md:h-12 bg-gray-100 rounded-lg md:rounded-xl flex items-center justify-center mb-2 md:mb-4 group-hover:bg-gray-200 transition-colors duration-300">
+                  <Icon className="w-4 h-4 md:w-6 md:h-6 text-gray-700" />
                 </div>
 
                 {/* Number */}
-                <div className="text-4xl font-bold text-gray-900 mb-2">
+                <div className="text-xl md:text-3xl font-bold text-gray-900 mb-0.5 md:mb-1">
                   {stat.number}
                 </div>
 
                 {/* Label */}
-                <div className="text-lg font-semibold text-gray-700 mb-3">
+                <div className="text-xs md:text-sm font-medium text-gray-700 mb-1 md:mb-2">
                   {stat.label}
                 </div>
 
-                {/* Description */}
-                <p className="text-sm text-gray-600 leading-relaxed">
+                {/* Description - hidden on mobile */}
+                <p className="hidden md:block text-sm text-gray-500 leading-relaxed">
                   {stat.description}
                 </p>
-
-                {/* Decorative element */}
-                <div className="absolute -top-2 -right-2 w-20 h-20 bg-gradient-to-br from-[#2d5f3f]/5 to-[#1a4d2e]/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Bottom note */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-center mt-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4 }}
+          className="text-center mt-8 md:mt-12"
         >
-          <p className="text-gray-600">
+          <p className="text-sm md:text-base text-gray-600">
             Coverage availability may vary by region and service type.{" "}
             <a href="#explorer" className="text-[#2d5f3f] font-semibold hover:underline">
               Explore full details

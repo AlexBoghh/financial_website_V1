@@ -101,7 +101,7 @@ export default function HowItWorksSection() {
                             variant="default"
                             size="sm"
                             className="gap-1 pr-1.5 bg-primary hover:bg-primary/90">
-                            <Link href="#">
+                            <Link href="/coming-soon">
                                 <span>Get Started</span>
                                 <ChevronRight className="size-4" />
                             </Link>

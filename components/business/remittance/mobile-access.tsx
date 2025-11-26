@@ -34,7 +34,7 @@ export default function MobileAccess() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="order-2 lg:order-1"
+            className="order-1 lg:order-1"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Manage Payments Anywhere
@@ -65,7 +65,7 @@ export default function MobileAccess() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="order-1 lg:order-2 flex justify-center [&_.dark\:fill-\[\#404040\]]:!fill-[#E5E5E5] [&_.dark\:fill-\[\#262626\]]:!fill-white"
+            className="order-2 lg:order-2 flex justify-center [&_.dark\:fill-\[\#404040\]]:!fill-[#E5E5E5] [&_.dark\:fill-\[\#262626\]]:!fill-white"
           >
             <div className="w-[300px]">
               <Iphone>

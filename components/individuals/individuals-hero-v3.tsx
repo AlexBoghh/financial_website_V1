@@ -120,12 +120,12 @@ export default function IndividualsHeroV3() {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 pointer-events-auto">
-                <button className="group px-10 py-4 bg-white text-[#AE0059] font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-3 shadow-xl">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 pointer-events-auto px-4 md:px-0">
+                <button className="group w-full md:w-auto px-8 md:px-10 py-4 bg-white text-[#AE0059] font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center justify-center gap-3 shadow-xl whitespace-nowrap">
                   Get Started Now
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" strokeWidth={3} />
                 </button>
-                <button className="px-10 py-4 border border-white/20 bg-white/5 backdrop-blur-2xl text-white font-semibold text-lg rounded-xl hover:bg-white/10 hover:border-white/30 transition-all">
+                <button className="w-full md:w-auto px-8 md:px-10 py-4 border border-white/20 bg-white/5 backdrop-blur-2xl text-white font-semibold text-lg rounded-xl hover:bg-white/10 hover:border-white/30 transition-all whitespace-nowrap text-center">
                   Learn More
                 </button>
               </div>

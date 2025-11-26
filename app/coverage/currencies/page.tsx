@@ -97,18 +97,18 @@ export default function CurrenciesPage() {
             </p>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                <div className="text-4xl font-black mb-2">120+</div>
-                <div className="text-sm text-white/80">Currencies Supported</div>
+            <div className="grid grid-cols-3 gap-3 md:gap-8 max-w-3xl mx-auto">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20">
+                <div className="text-xl md:text-4xl font-black mb-1 md:mb-2">120+</div>
+                <div className="text-xs md:text-sm text-white/80">Currencies</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                <div className="text-4xl font-black mb-2">Live</div>
-                <div className="text-sm text-white/80">Exchange Rates</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20">
+                <div className="text-xl md:text-4xl font-black mb-1 md:mb-2">Live</div>
+                <div className="text-xs md:text-sm text-white/80">Rates</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                <div className="text-4xl font-black mb-2">0%</div>
-                <div className="text-sm text-white/80">Hidden Fees</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20">
+                <div className="text-xl md:text-4xl font-black mb-1 md:mb-2">0%</div>
+                <div className="text-xs md:text-sm text-white/80">Hidden Fees</div>
               </div>
             </div>
           </div>

@@ -32,29 +32,25 @@ const useCases = [
     icon: TrendingUp,
     title: "Fintech Startups",
     badge: "50+ Fintechs",
-    description: "Launch your fintech product without banking license complexity",
-    color: "from-blue-500 to-cyan-500"
+    description: "Launch your fintech product without banking license complexity"
   },
   {
     icon: Building2,
     title: "Corporate Platforms",
     badge: "Enterprise Ready",
-    description: "Embed banking into your B2B or B2C platform seamlessly",
-    color: "from-purple-500 to-pink-500"
+    description: "Embed banking into your B2B or B2C platform seamlessly"
   },
   {
     icon: Smartphone,
     title: "Digital Wallets",
     badge: "1M+ Users",
-    description: "Power mobile wallets with full banking capabilities",
-    color: "from-orange-500 to-red-500"
+    description: "Power mobile wallets with full banking capabilities"
   },
   {
     icon: Globe,
     title: "Marketplaces",
     badge: "Global Scale",
-    description: "Manage payouts and settlements within your marketplace",
-    color: "from-green-500 to-emerald-500"
+    description: "Manage payouts and settlements within your marketplace"
   }
 ];
 
@@ -199,6 +195,52 @@ function Clock(props: any) {
       <circle cx="12" cy="12" r="10"/>
       <polyline points="12 6 12 12 16 14"/>
     </svg>
+  );
+}
+
+// Mobile Gallery - Vertical cards layout for mobile
+function MobileGallery() {
+  return (
+    <div className="flex flex-col gap-6 px-4">
+      {howItWorks.filter(s => !s.isCTA).map((item) => (
+        <div
+          key={item.id}
+          className="rounded-2xl h-[280px] relative overflow-hidden bg-gray-100 shadow-lg"
+        >
+          <Image
+            src={item.url}
+            alt={item.title}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#AE0059]/20 to-[#FB9D0C]/20 z-[1]" />
+
+          {/* Step Number Badge */}
+          <div className="absolute top-4 left-4 w-12 h-12 rounded-full backdrop-blur-xl bg-white/20 border-2 border-white/40 flex items-center justify-center shadow-2xl z-10">
+            <span className="font-bold text-white text-lg">{item.number}</span>
+          </div>
+
+          {/* Content */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/85 to-transparent z-[2]">
+            <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+            <p className="text-sm text-white/90 leading-relaxed">{item.description}</p>
+          </div>
+        </div>
+      ))}
+
+      {/* CTA Card */}
+      <div className="rounded-2xl h-[200px] relative overflow-hidden bg-gradient-to-br from-[#AE0059] to-[#D84B7F] shadow-lg flex flex-col items-center justify-center p-6 text-center">
+        <h3 className="text-2xl font-bold text-white mb-3">Ready to Launch Your Banking Product?</h3>
+        <p className="text-base text-white/90 mb-4">Get started with our BaaS platform</p>
+        <Link href="/business/contact-sales">
+          <button className="px-6 py-3 bg-white text-[#AE0059] rounded-xl font-bold text-base hover:shadow-2xl transition-all">
+            Contact Sales
+          </button>
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -374,7 +416,7 @@ export default function BaaSPage() {
                       <ArrowRight className="ml-2 w-5 h-5" />
                     </Link>
                   </Button>
-                  <Button asChild size="lg" variant="outline" className="border-2 border-gray-300 hover:border-[#AE0059] hover:text-[#AE0059] font-bold">
+                  <Button asChild size="lg" variant="outline" className="border-2 border-gray-300 text-gray-900 hover:border-[#AE0059] hover:text-[#AE0059] font-bold">
                     <Link href="/developers/api-reference">
                       View API Docs
                     </Link>
@@ -422,8 +464,8 @@ export default function BaaSPage() {
                     className="bg-white rounded-xl p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300 group"
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`w-14 h-14 bg-gradient-to-br ${useCase.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                        <Icon className="w-7 h-7 text-white" />
+                      <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center group-hover:bg-[#AE0059]/10 transition-colors">
+                        <Icon className="w-6 h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                       </div>
                       <span className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded-full">
                         {useCase.badge}
@@ -440,20 +482,27 @@ export default function BaaSPage() {
       </section>
 
       {/* How It Works */}
-      <section className="py-32 bg-white">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-32 bg-white">
+        <div className="container mx-auto px-2 md:px-6">
           {/* Section Header */}
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+          <div className="text-center max-w-4xl mx-auto mb-8 md:mb-16 px-4">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 md:mb-6">
               How It Works
             </h2>
-            <p className="text-xl md:text-2xl text-gray-600">
+            <p className="text-lg md:text-xl lg:text-2xl text-gray-600">
               Launch your banking product in four simple steps
             </p>
           </div>
 
-          {/* Interactive Gallery */}
-          <Gallery items={howItWorks} index={activeStep} setIndex={setActiveStep} />
+          {/* Mobile Gallery - Vertical layout */}
+          <div className="md:hidden">
+            <MobileGallery />
+          </div>
+
+          {/* Desktop Interactive Gallery */}
+          <div className="hidden md:block">
+            <Gallery items={howItWorks} index={activeStep} setIndex={setActiveStep} />
+          </div>
         </div>
       </section>
 

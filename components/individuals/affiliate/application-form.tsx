@@ -194,8 +194,8 @@ export default function ApplicationForm() {
                   className="mt-1 w-4 h-4 text-[#AE0059] border-gray-300 rounded focus:ring-[#AE0059]"
                 />
                 <label htmlFor="terms" className="text-sm text-gray-600">
-                  I agree to the <a href="#" className="text-[#AE0059] hover:underline">Terms and Conditions</a> and{" "}
-                  <a href="#" className="text-[#AE0059] hover:underline">Privacy Policy</a>
+                  I agree to the <a href="/legal/terms" className="text-[#AE0059] hover:underline">Terms and Conditions</a> and{" "}
+                  <a href="/legal/privacy" className="text-[#AE0059] hover:underline">Privacy Policy</a>
                 </label>
               </div>
 

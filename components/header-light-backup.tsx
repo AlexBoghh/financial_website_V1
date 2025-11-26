@@ -220,7 +220,7 @@ export const HeaderLight = () => {
                                     variant="outline"
                                     size="sm"
                                     className="border-gray-300 text-gray-700 hover:bg-gray-100">
-                                    <Link href="#">
+                                    <Link href="/coming-soon">
                                         <span>Login</span>
                                     </Link>
                                 </Button>
@@ -228,7 +228,7 @@ export const HeaderLight = () => {
                                     asChild
                                     size="sm"
                                     className="bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] hover:from-[#9A004D] hover:to-[#E58D00] text-white">
-                                    <Link href="#">
+                                    <Link href="/coming-soon">
                                         <span>Register</span>
                                     </Link>
                                 </Button>

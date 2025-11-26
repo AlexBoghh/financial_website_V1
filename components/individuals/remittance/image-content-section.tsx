@@ -13,20 +13,20 @@ export default function ImageContentSection() {
   ];
 
   return (
-    <section className="py-24 bg-slate-50">
+    <section className="py-16 md:py-24 bg-slate-50">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
-          {/* Left - iPhone Mockup with Animated Content */}
-          <div className="relative flex justify-center lg:justify-start">
-            <div className="w-[434px]">
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center max-w-6xl mx-auto">
+          {/* Left - iPhone Mockup with Animated Content (order-2 on mobile) */}
+          <div className="relative flex justify-center lg:justify-start order-2 lg:order-1">
+            <div className="w-[280px] md:w-[434px]">
               <Iphone>
                 <AnimatedTransactions />
               </Iphone>
             </div>
           </div>
 
-          {/* Right - Content */}
-          <div>
+          {/* Right - Content (order-1 on mobile = appears first) */}
+          <div className="order-1 lg:order-2">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
               Complete Control of Your Transfers
             </h2>

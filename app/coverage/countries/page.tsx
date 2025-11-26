@@ -159,18 +159,18 @@ export default function CountriesPage() {
             </p>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                <div className="text-4xl font-black mb-2">200+</div>
-                <div className="text-sm text-white/80">Countries</div>
+            <div className="grid grid-cols-3 gap-3 md:gap-8 max-w-3xl mx-auto">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20">
+                <div className="text-xl md:text-4xl font-black mb-1 md:mb-2">200+</div>
+                <div className="text-xs md:text-sm text-white/80">Countries</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                <div className="text-4xl font-black mb-2">120+</div>
-                <div className="text-sm text-white/80">Currencies</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20">
+                <div className="text-xl md:text-4xl font-black mb-1 md:mb-2">120+</div>
+                <div className="text-xs md:text-sm text-white/80">Currencies</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                <div className="text-4xl font-black mb-2">24/7</div>
-                <div className="text-sm text-white/80">Support</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20">
+                <div className="text-xl md:text-4xl font-black mb-1 md:mb-2">24/7</div>
+                <div className="text-xs md:text-sm text-white/80">Support</div>
               </div>
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function CountriesPage() {
                   placeholder="Search for a country..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#AE0059] focus:border-transparent text-lg"
+                  className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#AE0059] focus:border-transparent text-lg text-gray-900 placeholder-gray-400 bg-white"
                 />
               </div>
 

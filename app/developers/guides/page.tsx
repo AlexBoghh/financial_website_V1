@@ -15,8 +15,7 @@ const guides = [
     description: "Learn how to send money across borders",
     icon: Send,
     difficulty: "Beginner",
-    time: "10 min",
-    color: "from-blue-500 to-cyan-500"
+    time: "10 min"
   },
   {
     id: "multi-currency",
@@ -24,8 +23,7 @@ const guides = [
     description: "Manage multiple currencies in one account",
     icon: Globe,
     difficulty: "Intermediate",
-    time: "15 min",
-    color: "from-purple-500 to-pink-500"
+    time: "15 min"
   },
   {
     id: "kyc",
@@ -33,8 +31,7 @@ const guides = [
     description: "Implement know-your-customer workflows",
     icon: Shield,
     difficulty: "Intermediate",
-    time: "20 min",
-    color: "from-green-500 to-emerald-500"
+    time: "20 min"
   },
   {
     id: "webhooks",
@@ -42,8 +39,7 @@ const guides = [
     description: "Handle real-time transaction events",
     icon: BarChart3,
     difficulty: "Advanced",
-    time: "25 min",
-    color: "from-orange-500 to-red-500"
+    time: "25 min"
   },
   {
     id: "batch-payments",
@@ -51,8 +47,7 @@ const guides = [
     description: "Process multiple payments efficiently",
     icon: CreditCard,
     difficulty: "Advanced",
-    time: "30 min",
-    color: "from-indigo-500 to-blue-500"
+    time: "30 min"
   },
   {
     id: "user-management",
@@ -60,8 +55,7 @@ const guides = [
     description: "Create and manage end-user accounts",
     icon: Users,
     difficulty: "Beginner",
-    time: "12 min",
-    color: "from-pink-500 to-rose-500"
+    time: "12 min"
   }
 ];
 
@@ -195,16 +189,16 @@ export default function GuidesPage() {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {features.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <div key={index} className="text-center">
-                    <div className="w-12 h-12 bg-gradient-to-br from-[#AE0059] to-[#D84B7F] rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-6 h-6 text-white" />
+                  <div key={index} className="text-center p-4 md:p-0">
+                    <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-[#AE0059] to-[#D84B7F] rounded-xl flex items-center justify-center mx-auto mb-3 md:mb-4">
+                      <Icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-2">{feature.title}</h3>
-                    <p className="text-sm text-gray-600">{feature.description}</p>
+                    <h3 className="font-bold text-gray-900 mb-1 md:mb-2 text-sm md:text-base">{feature.title}</h3>
+                    <p className="text-xs md:text-sm text-gray-600 leading-relaxed">{feature.description}</p>
                   </div>
                 );
               })}
@@ -234,38 +228,74 @@ export default function GuidesPage() {
                   <div
                     key={guide.id}
                     onClick={() => setSelectedGuide(guide.id)}
-                    className={`group cursor-pointer flex items-center gap-4 p-5 rounded-lg border transition-all ${
+                    className={`group cursor-pointer p-4 md:p-5 rounded-lg border transition-all ${
                       isSelected
                         ? "border-[#AE0059] bg-gray-50"
                         : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                     }`}
                   >
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      isSelected ? "bg-[#AE0059]" : "bg-gray-100 group-hover:bg-gray-200"
-                    }`}>
-                      <Icon className={`w-5 h-5 ${isSelected ? "text-white" : "text-gray-600"}`} />
+                    {/* Mobile Layout */}
+                    <div className="flex flex-col gap-3 md:hidden">
+                      <div className="flex items-start gap-3">
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                          isSelected ? "bg-[#AE0059]" : "bg-gray-100 group-hover:bg-gray-200"
+                        }`}>
+                          <Icon className={`w-5 h-5 ${isSelected ? "text-white" : "text-gray-600"}`} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-base font-semibold text-gray-900 mb-1">
+                            {guide.title}
+                          </h3>
+                          <p className="text-sm text-gray-600 leading-relaxed">
+                            {guide.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between pl-13">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
+                            {guide.difficulty}
+                          </span>
+                          <span className="text-xs text-gray-500 flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {guide.time}
+                          </span>
+                        </div>
+                        <ArrowRight className={`w-4 h-4 transition-transform ${
+                          isSelected ? "text-[#AE0059] translate-x-1" : "text-gray-400"
+                        }`} />
+                      </div>
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                        {guide.title}
-                      </h3>
-                      <p className="text-sm text-gray-600">
-                        {guide.description}
-                      </p>
-                    </div>
+                    {/* Desktop Layout */}
+                    <div className="hidden md:flex items-center gap-4">
+                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                        isSelected ? "bg-[#AE0059]" : "bg-gray-100 group-hover:bg-gray-200"
+                      }`}>
+                        <Icon className={`w-5 h-5 ${isSelected ? "text-white" : "text-gray-600"}`} />
+                      </div>
 
-                    <div className="flex items-center gap-3 flex-shrink-0">
-                      <span className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
-                        {guide.difficulty}
-                      </span>
-                      <span className="text-sm text-gray-500 flex items-center gap-1">
-                        <Clock className="w-4 h-4" />
-                        {guide.time}
-                      </span>
-                      <ArrowRight className={`w-5 h-5 transition-transform ${
-                        isSelected ? "text-[#AE0059] translate-x-1" : "text-gray-400 group-hover:translate-x-1"
-                      }`} />
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                          {guide.title}
+                        </h3>
+                        <p className="text-sm text-gray-600">
+                          {guide.description}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-3 flex-shrink-0">
+                        <span className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
+                          {guide.difficulty}
+                        </span>
+                        <span className="text-sm text-gray-500 flex items-center gap-1">
+                          <Clock className="w-4 h-4" />
+                          {guide.time}
+                        </span>
+                        <ArrowRight className={`w-5 h-5 transition-transform ${
+                          isSelected ? "text-[#AE0059] translate-x-1" : "text-gray-400 group-hover:translate-x-1"
+                        }`} />
+                      </div>
                     </div>
                   </div>
                 );
@@ -396,31 +426,27 @@ export default function GuidesPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {[
                 {
                   title: "Use Environment Variables",
                   description: "Never hardcode API keys in your source code. Use environment variables or secret management systems.",
-                  icon: Shield,
-                  color: "from-green-500 to-emerald-500"
+                  icon: Shield
                 },
                 {
                   title: "Implement Idempotency",
                   description: "Use idempotency keys to safely retry failed requests without creating duplicate transfers.",
-                  icon: CheckCircle,
-                  color: "from-blue-500 to-cyan-500"
+                  icon: CheckCircle
                 },
                 {
                   title: "Handle Webhooks",
                   description: "Set up webhook endpoints to receive real-time updates about transfer status changes.",
-                  icon: BarChart3,
-                  color: "from-purple-500 to-pink-500"
+                  icon: BarChart3
                 },
                 {
                   title: "Test Thoroughly",
                   description: "Use our sandbox environment to test all scenarios including edge cases and failures.",
-                  icon: Send,
-                  color: "from-orange-500 to-red-500"
+                  icon: Send
                 }
               ].map((practice, index) => {
                 const Icon = practice.icon;
@@ -428,15 +454,15 @@ export default function GuidesPage() {
                   <motion.div
                     key={index}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-white rounded-xl p-8 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all"
+                    className="group bg-white rounded-xl p-5 md:p-8 border-2 border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className={`w-14 h-14 bg-gradient-to-br ${practice.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                        <Icon className="w-7 h-7 text-white" />
+                    <div className="flex items-start gap-3 md:gap-4">
+                      <div className="w-11 h-11 md:w-12 md:h-12 bg-gray-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#AE0059]/10 transition-colors">
+                        <Icon className="w-5 h-5 md:w-6 md:h-6 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
                       </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-gray-900 mb-2">{practice.title}</h3>
-                        <p className="text-sm text-gray-600">{practice.description}</p>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-base md:text-lg font-bold text-gray-900 mb-1 md:mb-2">{practice.title}</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">{practice.description}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -460,37 +486,49 @@ export default function GuidesPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              <Link href="/developers/api-reference" className="group bg-white rounded-xl p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300">
-                <div className="w-14 h-14 bg-gradient-to-br from-[#AE0059] to-[#D84B7F] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <BarChart3 className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">API Reference</h3>
-                <p className="text-gray-600 mb-4">Explore the complete API documentation</p>
-                <div className="flex items-center text-[#AE0059] font-semibold">
-                  Browse Docs <ArrowRight className="ml-2 w-4 h-4" />
-                </div>
-              </Link>
-
-              <Link href="/developers/resources" className="group bg-white rounded-xl p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300">
-                <div className="w-14 h-14 bg-gradient-to-br from-[#AE0059] to-[#D84B7F] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <CreditCard className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">SDKs & Libraries</h3>
-                <p className="text-gray-600 mb-4">Download client libraries for your stack</p>
-                <div className="flex items-center text-[#AE0059] font-semibold">
-                  Get SDKs <ArrowRight className="ml-2 w-4 h-4" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              <Link href="/developers/api-reference" className="group bg-white rounded-xl p-5 md:p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300">
+                <div className="flex md:block items-center gap-4">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-100 rounded-xl flex items-center justify-center md:mb-4 flex-shrink-0 group-hover:bg-[#AE0059]/10 transition-colors">
+                    <BarChart3 className="w-6 h-6 md:w-7 md:h-7 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
+                  </div>
+                  <div className="flex-1 md:flex-none">
+                    <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-2">API Reference</h3>
+                    <p className="text-sm md:text-base text-gray-600 mb-2 md:mb-4">Explore the complete API documentation</p>
+                    <div className="flex items-center text-[#AE0059] font-semibold text-sm md:text-base">
+                      Browse Docs <ArrowRight className="ml-2 w-4 h-4" />
+                    </div>
+                  </div>
                 </div>
               </Link>
 
-              <Link href="/business/contact-sales" className="group bg-white rounded-xl p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300">
-                <div className="w-14 h-14 bg-gradient-to-br from-[#AE0059] to-[#D84B7F] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Users className="w-7 h-7 text-white" />
+              <Link href="/developers/resources" className="group bg-white rounded-xl p-5 md:p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300">
+                <div className="flex md:block items-center gap-4">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-100 rounded-xl flex items-center justify-center md:mb-4 flex-shrink-0 group-hover:bg-[#AE0059]/10 transition-colors">
+                    <CreditCard className="w-6 h-6 md:w-7 md:h-7 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
+                  </div>
+                  <div className="flex-1 md:flex-none">
+                    <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-2">SDKs & Libraries</h3>
+                    <p className="text-sm md:text-base text-gray-600 mb-2 md:mb-4">Download client libraries for your stack</p>
+                    <div className="flex items-center text-[#AE0059] font-semibold text-sm md:text-base">
+                      Get SDKs <ArrowRight className="ml-2 w-4 h-4" />
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Get Support</h3>
-                <p className="text-gray-600 mb-4">Talk to our developer success team</p>
-                <div className="flex items-center text-[#AE0059] font-semibold">
-                  Contact Us <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
+
+              <Link href="/business/contact-sales" className="group bg-white rounded-xl p-5 md:p-8 border border-gray-200 hover:border-[#AE0059] hover:shadow-lg transition-all duration-300">
+                <div className="flex md:block items-center gap-4">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-100 rounded-xl flex items-center justify-center md:mb-4 flex-shrink-0 group-hover:bg-[#AE0059]/10 transition-colors">
+                    <Users className="w-6 h-6 md:w-7 md:h-7 text-gray-700 group-hover:text-[#AE0059] transition-colors" />
+                  </div>
+                  <div className="flex-1 md:flex-none">
+                    <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-2">Get Support</h3>
+                    <p className="text-sm md:text-base text-gray-600 mb-2 md:mb-4">Talk to our developer success team</p>
+                    <div className="flex items-center text-[#AE0059] font-semibold text-sm md:text-base">
+                      Contact Us <ArrowRight className="ml-2 w-4 h-4" />
+                    </div>
+                  </div>
                 </div>
               </Link>
             </div>

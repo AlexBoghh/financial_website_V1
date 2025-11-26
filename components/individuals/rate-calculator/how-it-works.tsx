@@ -35,6 +35,41 @@ const steps = [
   }
 ];
 
+// Mobile Gallery - Vertical cards layout
+function MobileGallery() {
+  return (
+    <div className="flex flex-col gap-6 px-4">
+      {steps.map((item) => (
+        <div
+          key={item.id}
+          className="rounded-2xl h-[280px] relative overflow-hidden bg-gray-100 shadow-lg"
+        >
+          <Image
+            src={item.url}
+            alt={item.title}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#AE0059]/20 to-[#FB9D0C]/20 z-[1]" />
+
+          {/* Step Number Badge */}
+          <div className="absolute top-4 left-4 w-12 h-12 rounded-full backdrop-blur-xl bg-white/20 border-2 border-white/40 flex items-center justify-center shadow-2xl z-10">
+            <span className="font-bold text-white text-lg">{item.number}</span>
+          </div>
+
+          {/* Content */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/85 to-transparent z-[2]">
+            <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+            <p className="text-sm text-white/90 leading-relaxed">{item.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Gallery({ items, index, setIndex }: {
   items: typeof steps;
   index: number;
@@ -99,20 +134,27 @@ export default function HowItWorks() {
   const [index, setIndex] = useState(0);
 
   return (
-    <section className="py-32 bg-white">
-      <div className="container mx-auto px-6">
+    <section className="py-16 md:py-32 bg-white">
+      <div className="container mx-auto px-2 md:px-6">
         {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+        <div className="text-center max-w-4xl mx-auto mb-8 md:mb-16 px-4">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 md:mb-6">
             How It Works
           </h2>
-          <p className="text-xl md:text-2xl text-gray-600">
+          <p className="text-lg md:text-xl lg:text-2xl text-gray-600">
             Calculate and send money in just 4 simple steps with complete transparency.
           </p>
         </div>
 
-        {/* Interactive Gallery */}
-        <Gallery items={steps} index={index} setIndex={setIndex} />
+        {/* Mobile Gallery - Vertical layout */}
+        <div className="md:hidden">
+          <MobileGallery />
+        </div>
+
+        {/* Desktop Interactive Gallery */}
+        <div className="hidden md:block">
+          <Gallery items={steps} index={index} setIndex={setIndex} />
+        </div>
       </div>
     </section>
   );

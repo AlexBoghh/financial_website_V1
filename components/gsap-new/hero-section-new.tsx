@@ -5,14 +5,9 @@ import { Button } from '@/components/ui/button'
 import gsap from 'gsap'
 import { ArrowRight, ArrowDownUp } from 'lucide-react'
 import { prefersReducedMotion } from '@/lib/gsap-utils'
-import { Globe } from '@/components/ui/globe'
 import { AvatarCircles } from '@/components/ui/avatar-circles'
 import { US, GB } from 'country-flag-icons/react/3x2'
-import dynamic from 'next/dynamic'
-
-const BlobBackground = dynamic(() => import('@/components/blob-background'), {
-  ssr: false,
-})
+import { BackgroundGradientAnimation } from '@/components/ui/background-gradient-animation'
 
 const avatarUrls = [
     {
@@ -151,17 +146,28 @@ export default function HeroSectionNew() {
             ref={containerRef}
             className="relative min-h-screen flex items-center overflow-hidden bg-white">
 
-            {/* Diagonal Shape Container with Blob Background */}
+            {/* Diagonal Shape Container with Background Gradient Animation */}
             <div className="absolute inset-0 w-full h-full overflow-hidden">
-                {/* Blob Background - Masked */}
+                {/* Background Gradient Animation - Masked to diagonal shape */}
                 <div
                     className="absolute inset-0 w-full h-full"
                     style={{
                         clipPath: 'polygon(0 0, 100% 0, 100% 46.67%, 0 100%)',
                     }}>
-                    <BlobBackground
-                        color="#AE0059"
-                        backgroundColor="#FB9D0C"
+                    <BackgroundGradientAnimation
+                        gradientBackgroundStart="rgb(174, 0, 89)"
+                        gradientBackgroundEnd="rgb(251, 157, 12)"
+                        firstColor="174, 0, 89"
+                        secondColor="251, 157, 12"
+                        thirdColor="200, 50, 100"
+                        fourthColor="255, 180, 50"
+                        fifthColor="220, 80, 120"
+                        pointerColor="251, 157, 12"
+                        size="80%"
+                        blendingValue="hard-light"
+                        interactive={true}
+                        containerClassName="!absolute !inset-0 !h-full !w-full"
+                        className=""
                     />
                 </div>
             </div>
@@ -193,17 +199,17 @@ export default function HeroSectionNew() {
                         </p>
 
                         {/* CTA Buttons with better spacing */}
-                        <div className="hero-cta flex flex-col sm:flex-row gap-4 pt-4">
+                        <div className="hero-cta flex flex-col sm:flex-row gap-4 pt-4 px-4 md:px-0">
                             <Button
                                 size="lg"
-                                className="bg-white hover:bg-gray-100 text-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base shadow-xl hover:shadow-2xl transition-all">
+                                className="w-full md:w-auto bg-white hover:bg-gray-100 text-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base shadow-xl hover:shadow-2xl transition-all whitespace-nowrap justify-center">
                                 Get Started Now
                                 <ArrowRight className="ml-2 size-5" />
                             </Button>
                             <Button
                                 size="lg"
                                 variant="outline"
-                                className="border-2 border-white bg-white sm:bg-[#1A1A1A]/80 text-[#1A1A1A] sm:text-white hover:bg-gray-100 sm:hover:bg-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base sm:backdrop-blur-md transition-all shadow-lg">
+                                className="w-full md:w-auto border-2 border-white bg-white sm:bg-[#1A1A1A]/80 text-[#1A1A1A] sm:text-white hover:bg-gray-100 sm:hover:bg-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base sm:backdrop-blur-md transition-all shadow-lg whitespace-nowrap justify-center">
                                 See How It Works
                             </Button>
                         </div>

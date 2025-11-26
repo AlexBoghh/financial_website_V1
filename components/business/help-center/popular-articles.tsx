@@ -73,7 +73,7 @@ export default function PopularArticles() {
           {articles.map((article, index) => (
             <motion.a
               key={index}
-              href="#"
+              href="/coming-soon"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -114,7 +114,7 @@ export default function PopularArticles() {
           className="text-center mt-12"
         >
           <a
-            href="#"
+            href="/coming-soon"
             className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e] text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300 group"
           >
             View All Articles

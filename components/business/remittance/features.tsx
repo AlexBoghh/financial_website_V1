@@ -9,6 +9,7 @@ import {
   Users,
   Workflow
 } from "lucide-react";
+import { containerVariants, cardVariants } from "@/lib/animations";
 
 const features = [
   {
@@ -45,43 +46,52 @@ const features = [
 
 export default function BusinessRemittanceFeatures() {
   return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-6">
+    <section className="py-16 md:py-24 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        <div className="text-center mb-10 md:mb-16">
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
+          >
             Built for Enterprise Scale
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto"
+          >
             Everything your business needs to manage international payments efficiently and securely.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {features.map((feature, index) => (
+        <motion.div
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-7xl mx-auto"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {features.map((feature) => (
             <motion.div
               key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-50 border border-gray-200 p-8 rounded-2xl hover:border-gray-300 transition-colors"
+              variants={cardVariants}
+              className="bg-gray-50 border border-gray-200 p-5 md:p-8 rounded-2xl hover:border-gray-300 transition-colors will-change-transform"
             >
-              <div className="w-14 h-14 bg-[#2d5f3f] rounded-xl flex items-center justify-center mb-6">
-                <feature.icon className="w-7 h-7 text-white" />
+              <div className="w-12 h-12 md:w-14 md:h-14 bg-[#2d5f3f] rounded-xl flex items-center justify-center mb-4 md:mb-6">
+                <feature.icon className="w-6 h-6 md:w-7 md:h-7 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-              <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 md:mb-3">{feature.title}</h3>
+              <p className="text-sm md:text-base text-gray-600 leading-relaxed">{feature.description}</p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

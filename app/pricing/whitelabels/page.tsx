@@ -448,7 +448,36 @@ export default function WhitelabelsPricingPage() {
               </p>
             </div>
 
-            <div className="comparison-table bg-white border border-gray-200 rounded-xl overflow-hidden opacity-0">
+            {/* Mobile Layout - Stacked Cards */}
+            <div className="comparison-table md:hidden space-y-4 opacity-0">
+              {additionalCosts.map((cost, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white border border-gray-200 rounded-xl p-4"
+                >
+                  <h4 className="font-semibold text-gray-900 mb-3 pb-3 border-b border-gray-100">
+                    {cost.service}
+                  </h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-500">Launch</span>
+                      <span className="text-sm font-medium text-gray-900">{cost.launch}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-500">Scale</span>
+                      <span className="text-sm font-medium text-gray-900">{cost.scale}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-500">Enterprise</span>
+                      <span className="text-sm font-medium text-gray-900">{cost.enterprise}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Layout - Table */}
+            <div className="comparison-table hidden md:block bg-white border border-gray-200 rounded-xl overflow-hidden opacity-0">
               {/* Header */}
               <div className="grid grid-cols-4 gap-4 p-6 bg-gray-50 border-b border-gray-200">
                 <div className="font-semibold text-gray-900">Service</div>
@@ -485,26 +514,102 @@ export default function WhitelabelsPricingPage() {
                 Your Branded Platform
               </h2>
               <p className="text-xl text-gray-600">
-                See what you'll get with our whitelabel solution
+                Everything you need to launch your money transfer business
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="relative aspect-video bg-gray-100 rounded-xl overflow-hidden border border-gray-200">
-                <Image
-                  src="/blog/Card 1.png"
-                  alt="Whitelabel web platform"
-                  fill
-                  className="object-cover"
-                />
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Web Platform */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:border-[#AE0059] hover:shadow-lg transition-all group">
+                <div className="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <svg className="w-7 h-7 text-gray-700 group-hover:text-[#AE0059] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Web Platform</h3>
+                <p className="text-gray-600 mb-6">Fully responsive website with your branding, ready to accept customers from day one.</p>
+                <div className="pt-5 border-t border-gray-100">
+                  <ul className="space-y-3">
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Custom domain & SSL</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Your logo, colors & branding</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Mobile-optimized design</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Multi-language support</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
-              <div className="relative aspect-video bg-gray-100 rounded-xl overflow-hidden border border-gray-200">
-                <Image
-                  src="/blog/slide 1.png"
-                  alt="Whitelabel mobile apps"
-                  fill
-                  className="object-cover"
-                />
+
+              {/* Mobile Apps */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:border-[#AE0059] hover:shadow-lg transition-all group">
+                <div className="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <svg className="w-7 h-7 text-gray-700 group-hover:text-[#AE0059] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Mobile Apps</h3>
+                <p className="text-gray-600 mb-6">Native iOS & Android apps published under your brand in both app stores.</p>
+                <div className="pt-5 border-t border-gray-100">
+                  <ul className="space-y-3">
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>App Store & Play Store ready</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Push notifications</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Biometric authentication</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Offline functionality</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Admin Dashboard */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:border-[#AE0059] hover:shadow-lg transition-all group">
+                <div className="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#AE0059]/10 transition-colors">
+                  <svg className="w-7 h-7 text-gray-700 group-hover:text-[#AE0059] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Admin Dashboard</h3>
+                <p className="text-gray-600 mb-6">Complete management interface to run your business operations efficiently.</p>
+                <div className="pt-5 border-t border-gray-100">
+                  <ul className="space-y-3">
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>User & KYC management</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Transaction monitoring</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Real-time analytics</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-sm text-gray-700">
+                      <Check className="w-4 h-4 text-[#AE0059] flex-shrink-0" />
+                      <span>Custom reporting tools</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

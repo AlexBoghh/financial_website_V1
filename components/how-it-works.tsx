@@ -74,7 +74,7 @@ export default function HowItWorksSection() {
                 <div className="mt-12 text-center">
                     <p className="text-muted-foreground">
                         Ready to get started?{' '}
-                        <a href="#" className="text-primary hover:underline font-medium">
+                        <a href="/coming-soon" className="text-primary hover:underline font-medium">
                             Create your free account
                         </a>
                     </p>

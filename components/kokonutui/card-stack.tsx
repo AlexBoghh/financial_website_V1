@@ -97,8 +97,8 @@ const Card = ({ product, index, totalCards, isExpanded, isMobile }: CardProps & 
     const defaultScale = 1;
 
     // Calculate the total width of expanded cards and center offset
-    const cardWidth = isMobile ? 240 : 320; // Smaller cards on mobile
-    const cardOverlap = isMobile ? 180 : 240; // More overlap on mobile
+    const cardWidth = isMobile ? 260 : 320; // Slightly larger cards on mobile for better content fit
+    const cardOverlap = isMobile ? 200 : 240; // More overlap on mobile
     const totalExpandedWidth =
         cardWidth + (totalCards - 1) * (cardWidth - cardOverlap); // Total width including overlap
     const expandedCenterOffset = totalExpandedWidth / 2;
@@ -160,11 +160,11 @@ const Card = ({ product, index, totalCards, isExpanded, isMobile }: CardProps & 
                 "transform-gpu overflow-hidden will-change-transform"
             )}
             style={{
-                maxWidth: isMobile ? "240px" : "320px",
+                maxWidth: isMobile ? "260px" : "320px",
                 transformStyle: "preserve-3d",
                 perspective: "2000px",
                 left: "50%",
-                marginLeft: isMobile ? "-120px" : "-160px",
+                marginLeft: isMobile ? "-130px" : "-160px",
                 transform: isExpanded
                     ? ""
                     : `
@@ -202,7 +202,7 @@ const Card = ({ product, index, totalCards, isExpanded, isMobile }: CardProps & 
 
                 <div
                     className={cn(
-                        "aspect-[16/11] w-full overflow-hidden rounded-lg",
+                        "aspect-[16/10] md:aspect-[16/11] w-full overflow-hidden rounded-lg",
                         "bg-neutral-100",
                         "transition-transform duration-300 ease-out",
                         "group-hover:scale-[1.02]",
@@ -227,7 +227,7 @@ const Card = ({ product, index, totalCards, isExpanded, isMobile }: CardProps & 
                             {product.subtitle}
                         </span>
                     </div>
-                    <p className="mt-1 md:mt-2 text-xs md:text-sm text-gray-500 text-left">
+                    <p className="hidden md:block mt-1 md:mt-2 text-xs md:text-sm text-gray-500 text-left">
                         Experience the iconic design that revolutionized
                         technology
                     </p>
@@ -258,7 +258,7 @@ export default function CardStackExample({ className }: CardStackProps) {
         <button
             className={cn(
                 "relative mx-auto cursor-pointer",
-                "min-h-[340px] md:min-h-[440px] w-full max-w-[90vw]",
+                "min-h-[400px] md:min-h-[440px] w-full max-w-[90vw]",
                 "md:max-w-[1200px]",
                 "appearance-none bg-transparent border-0 p-0",
                 "flex items-center justify-center mb-8",

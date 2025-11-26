@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { containerVariants, cardVariants } from "@/lib/animations";
 
 const screenshots = [
   {
@@ -38,25 +39,25 @@ const screenshots = [
 
 export default function AppPreview() {
   return (
-    <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
+    <section className="py-16 md:py-24 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6"
           >
             Designed for Simplicity
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-xl text-gray-600 leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 leading-relaxed"
           >
             A beautiful, intuitive interface that makes managing international
             payments effortless. Every feature is designed with you in mind.
@@ -64,15 +65,18 @@ export default function AppPreview() {
         </div>
 
         {/* Screenshots grid */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <motion.div
+          className="grid md:grid-cols-3 gap-4 md:gap-8 max-w-7xl mx-auto"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
           {screenshots.map((screen, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#2d5f3f]/30 hover:shadow-xl transition-all duration-300"
+              variants={cardVariants}
+              className="bg-white rounded-2xl p-5 md:p-8 border border-gray-200 hover:border-[#2d5f3f]/30 hover:shadow-xl transition-all duration-300 will-change-transform"
             >
               {/* Mock phone screen */}
               <div className="relative mx-auto w-full max-w-[200px] h-[350px] bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e] rounded-2xl border-4 border-gray-800 shadow-lg mb-6 overflow-hidden">
@@ -108,10 +112,10 @@ export default function AppPreview() {
               </div>
 
               {/* Description */}
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
+              <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-2">
                 {screen.title}
               </h3>
-              <p className="text-gray-600 mb-4 text-sm">
+              <p className="text-gray-600 mb-3 md:mb-4 text-xs md:text-sm">
                 {screen.description}
               </p>
 
@@ -119,37 +123,37 @@ export default function AppPreview() {
               <ul className="space-y-2">
                 {screen.features.map((feature, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-gray-700">{feature}</span>
+                    <Check className="w-3 h-3 md:w-4 md:h-4 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-xs md:text-sm text-gray-700">{feature}</span>
                   </li>
                 ))}
               </ul>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Additional info */}
+        {/* Additional info - Fixed for mobile */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-center mt-16"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4 }}
+          className="mt-10 md:mt-16"
         >
-          <div className="inline-flex items-center gap-8 bg-white rounded-2xl px-8 py-6 border border-gray-200 shadow-sm">
-            <div>
-              <div className="text-3xl font-bold text-[#2d5f3f]">4.8/5</div>
-              <div className="text-sm text-gray-600">App Store Rating</div>
+          <div className="grid grid-cols-3 gap-2 md:gap-0 md:inline-flex md:items-center md:mx-auto md:gap-8 bg-white rounded-2xl p-4 md:px-8 md:py-6 border border-gray-200 shadow-sm max-w-md md:max-w-none mx-auto">
+            <div className="text-center">
+              <div className="text-xl md:text-3xl font-bold text-[#2d5f3f]">4.8/5</div>
+              <div className="text-xs md:text-sm text-gray-600">App Store Rating</div>
             </div>
-            <div className="w-px h-12 bg-gray-200" />
-            <div>
-              <div className="text-3xl font-bold text-[#2d5f3f]">500K+</div>
-              <div className="text-sm text-gray-600">Downloads</div>
+            <div className="hidden md:block w-px h-12 bg-gray-200" />
+            <div className="text-center">
+              <div className="text-xl md:text-3xl font-bold text-[#2d5f3f]">500K+</div>
+              <div className="text-xs md:text-sm text-gray-600">Downloads</div>
             </div>
-            <div className="w-px h-12 bg-gray-200" />
-            <div>
-              <div className="text-3xl font-bold text-[#2d5f3f]">50+</div>
-              <div className="text-sm text-gray-600">Countries</div>
+            <div className="hidden md:block w-px h-12 bg-gray-200" />
+            <div className="text-center">
+              <div className="text-xl md:text-3xl font-bold text-[#2d5f3f]">50+</div>
+              <div className="text-xs md:text-sm text-gray-600">Countries</div>
             </div>
           </div>
         </motion.div>

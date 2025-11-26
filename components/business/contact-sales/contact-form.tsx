@@ -229,7 +229,7 @@ export default function ContactForm() {
             {/* Privacy notice */}
             <p className="mt-6 text-sm text-gray-600">
               By submitting this form, you agree to our{" "}
-              <a href="#" className="text-[#2d5f3f] hover:underline">
+              <a href="/legal/privacy" className="text-[#2d5f3f] hover:underline">
                 Privacy Policy
               </a>{" "}
               and consent to being contacted by our sales team.

@@ -6,6 +6,7 @@ import { TextEffect } from '@/components/ui/text-effect'
 import { AnimatedGroup } from '@/components/ui/animated-group'
 import { HeroHeader } from './header'
 import LogoCloud from '@/components/logo-cloud'
+import { BackgroundGradientAnimation } from '@/components/ui/background-gradient-animation'
 
 const transitionVariants = {
     item: {
@@ -32,73 +33,77 @@ export default function HeroSection() {
         <>
             <HeroHeader />
             <main className="overflow-hidden">
-                <div
-                    aria-hidden
-                    className="absolute inset-0 isolate hidden contain-strict lg:block">
-                    <div className="w-140 h-320 -translate-y-87.5 absolute left-0 top-0 -rotate-45 rounded-full bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,hsla(0,0%,85%,.08)_0,hsla(0,0%,55%,.02)_50%,hsla(0,0%,45%,0)_80%)]" />
-                    <div className="h-320 absolute left-0 top-0 w-60 -rotate-45 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.06)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)] [translate:5%_-50%]" />
-                    <div className="h-320 -translate-y-87.5 absolute left-0 top-0 w-60 -rotate-45 bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.04)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)]" />
-                </div>
-                <section>
-                    <div className="relative pt-24">
-                        <div className="absolute inset-0 -z-10 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--color-background)_75%)]"></div>
-                        <div className="mx-auto max-w-5xl px-6">
-                            <div className="sm:mx-auto lg:mr-auto lg:mt-0">
-                                <TextEffect
-                                    preset="fade-in-blur"
-                                    speedSegment={0.3}
-                                    as="h1"
-                                    className="mt-8 max-w-2xl text-balance text-5xl font-bold md:text-6xl lg:mt-16">
-                                    Pay Anyone, Anywhere.
-                                </TextEffect>
-                                <TextEffect
-                                    per="line"
-                                    preset="fade-in-blur"
-                                    speedSegment={0.3}
-                                    delay={0.5}
-                                    as="p"
-                                    className="mt-8 max-w-2xl text-pretty text-xl text-muted-foreground">
-                                    Global payouts platform for modern businesses. 200+ countries. 120+ currencies. 0 transaction fees.
-                                </TextEffect>
+                <BackgroundGradientAnimation
+                    gradientBackgroundStart="rgb(26, 77, 46)"
+                    gradientBackgroundEnd="rgb(45, 95, 63)"
+                    firstColor="45, 95, 63"
+                    secondColor="26, 77, 46"
+                    thirdColor="60, 120, 80"
+                    fourthColor="20, 60, 35"
+                    fifthColor="80, 140, 100"
+                    pointerColor="100, 160, 120"
+                    size="80%"
+                    blendingValue="hard-light"
+                    interactive={true}
+                    containerClassName="!h-auto min-h-screen !w-full !relative"
+                >
+                    <div className="absolute z-50 inset-0 flex flex-col items-center justify-center pointer-events-none px-4">
+                        <div className="max-w-5xl mx-auto text-center pointer-events-auto">
+                            <TextEffect
+                                preset="fade-in-blur"
+                                speedSegment={0.3}
+                                as="h1"
+                                className="mt-8 max-w-4xl mx-auto text-balance text-5xl font-bold md:text-6xl lg:text-7xl text-white drop-shadow-lg lg:mt-16">
+                                Pay Anyone, Anywhere.
+                            </TextEffect>
+                            <TextEffect
+                                per="line"
+                                preset="fade-in-blur"
+                                speedSegment={0.3}
+                                delay={0.5}
+                                as="p"
+                                className="mt-8 max-w-2xl mx-auto text-pretty text-xl text-white/90">
+                                Global payouts platform for modern businesses. 200+ countries. 120+ currencies. 0 transaction fees.
+                            </TextEffect>
 
-                                <AnimatedGroup
-                                    variants={{
-                                        container: {
-                                            visible: {
-                                                transition: {
-                                                    staggerChildren: 0.05,
-                                                    delayChildren: 0.75,
-                                                },
+                            <AnimatedGroup
+                                variants={{
+                                    container: {
+                                        visible: {
+                                            transition: {
+                                                staggerChildren: 0.05,
+                                                delayChildren: 0.75,
                                             },
                                         },
-                                        ...transitionVariants,
-                                    }}
-                                    className="mt-12 flex items-center gap-2">
-                                    <div
-                                        key={1}
-                                        className="bg-foreground/10 rounded-[calc(var(--radius-xl)+0.125rem)] border p-0.5">
-                                        <Button
-                                            asChild
-                                            size="lg"
-                                            className="rounded-xl px-5 text-base">
-                                            <Link href="#link">
-                                                <span className="text-nowrap">Contact Sales</span>
-                                            </Link>
-                                        </Button>
-                                    </div>
+                                    },
+                                    ...transitionVariants,
+                                }}
+                                className="mt-12 flex items-center justify-center gap-4">
+                                <div
+                                    key={1}
+                                    className="bg-white/10 rounded-[calc(var(--radius-xl)+0.125rem)] border border-white/20 p-0.5">
                                     <Button
-                                        key={2}
                                         asChild
                                         size="lg"
-                                        variant="ghost"
-                                        className="h-10.5 rounded-xl px-5 text-base">
-                                        <Link href="#link">
-                                            <span className="text-nowrap">View API Docs</span>
+                                        className="rounded-xl px-6 text-base bg-white text-[#2d5f3f] hover:bg-white/90">
+                                        <Link href="/business/contact-sales">
+                                            <span className="text-nowrap">Contact Sales</span>
                                         </Link>
                                     </Button>
-                                </AnimatedGroup>
-                            </div>
+                                </div>
+                                <Button
+                                    key={2}
+                                    asChild
+                                    size="lg"
+                                    variant="ghost"
+                                    className="h-10.5 rounded-xl px-6 text-base text-white hover:bg-white/10 border border-white/20">
+                                    <Link href="/developers/api-reference">
+                                        <span className="text-nowrap">View API Docs</span>
+                                    </Link>
+                                </Button>
+                            </AnimatedGroup>
                         </div>
+
                         <AnimatedGroup
                             variants={{
                                 container: {
@@ -110,9 +115,10 @@ export default function HeroSection() {
                                     },
                                 },
                                 ...transitionVariants,
-                            }}>
+                            }}
+                            className="pointer-events-auto w-full">
                             <div className="mask-b-from-55% relative -mr-56 mt-8 overflow-hidden px-2 sm:mr-0 sm:mt-12 md:mt-20">
-                                <div className="inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background relative mx-auto max-w-5xl overflow-hidden rounded-2xl border p-4 shadow-lg shadow-zinc-950/15 ring-1">
+                                <div className="inset-shadow-2xs ring-white/20 bg-white/10 backdrop-blur-sm relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/20 p-4 shadow-lg shadow-black/15 ring-1">
                                     <Image
                                         className="bg-background aspect-15/8 relative hidden rounded-2xl dark:block"
                                         src="/dashboard-dark.png"
@@ -131,7 +137,7 @@ export default function HeroSection() {
                             </div>
                         </AnimatedGroup>
                     </div>
-                </section>
+                </BackgroundGradientAnimation>
                 <LogoCloud />
             </main>
         </>

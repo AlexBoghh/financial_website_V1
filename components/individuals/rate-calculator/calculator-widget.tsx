@@ -99,11 +99,11 @@ export default function CalculatorWidget() {
   const popularCurrencies = currencies.filter(c => c.popular);
 
   return (
-    <div className="w-full max-w-md ml-auto">
+    <div className="w-full max-w-full sm:max-w-md mx-auto lg:ml-auto lg:mr-0">
       <div className="bg-white border border-gray-900/10 shadow-xl">
 
         {/* Main Calculator */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
 
           {/* Quick Amount Buttons */}
           <div className="flex gap-2 mb-4">
@@ -160,7 +160,7 @@ export default function CalculatorWidget() {
               type="text"
               value={formatNumber(sendAmount)}
               onChange={(e) => handleSendAmountChange(e.target.value)}
-              className="w-full text-4xl font-bold tracking-tight text-gray-900 bg-transparent border-0 border-b-2 border-gray-200 pb-2 focus:outline-none focus:border-[#AE0059] transition-colors"
+              className="w-full text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 bg-transparent border-0 border-b-2 border-gray-200 pb-2 focus:outline-none focus:border-[#AE0059] transition-colors"
               placeholder="1,000"
               style={{ fontVariantNumeric: 'tabular-nums' }}
             />
@@ -199,7 +199,7 @@ export default function CalculatorWidget() {
                 )}
               </div>
             </div>
-            <div className="text-4xl font-bold tracking-tight text-[#AE0059] pb-2 border-b-2 border-gray-200" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            <div className="text-2xl sm:text-4xl font-bold tracking-tight text-[#AE0059] pb-2 border-b-2 border-gray-200" style={{ fontVariantNumeric: 'tabular-nums' }}>
               {formatNumber(receiveAmount)}
             </div>
           </div>

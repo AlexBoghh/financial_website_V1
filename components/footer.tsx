@@ -8,31 +8,31 @@ export default function Footer() {
         { label: 'For Businesses', href: '/business' },
         { label: 'Payment Accounts', href: '/pricing/payment-accounts' },
         { label: 'Whitelabel Solutions', href: '/pricing/whitelabels' },
-        { label: 'API Integration', href: '#' },
+        { label: 'API Integration', href: '/developers/api-reference' },
     ]
 
     const companyLinks = [
         { label: 'About Us', href: '/contact/about-us' },
         { label: 'Contact Us', href: '/contact/contact-us' },
-        { label: 'Careers', href: '#' },
-        { label: 'Press & Media', href: '#' },
-        { label: 'Partnerships', href: '#' },
+        { label: 'Careers', href: '/contact/contact-us' },
+        { label: 'Press & Media', href: '/resources/press-release' },
+        { label: 'Partnerships', href: '/resources/become-partner' },
     ]
 
     const resourcesLinks = [
-        { label: 'Help Center', href: '#' },
-        { label: 'Blog & Insights', href: '#' },
-        { label: 'API Documentation', href: '#' },
-        { label: 'Exchange Rates', href: '#' },
-        { label: 'Fee Calculator', href: '#' },
+        { label: 'Help Center', href: '/resources/faqs' },
+        { label: 'Blog & Insights', href: '/resources/blog' },
+        { label: 'API Documentation', href: '/developers/api-reference' },
+        { label: 'Exchange Rates', href: '/coverage/currencies' },
+        { label: 'Fee Calculator', href: '/pricing/individuals' },
     ]
 
     const legalLinks = [
-        { label: 'Terms of Service', href: '#' },
-        { label: 'Privacy Policy', href: '#' },
-        { label: 'Cookie Policy', href: '#' },
-        { label: 'Security & Compliance', href: '#' },
-        { label: 'Regulatory Licenses', href: '#' },
+        { label: 'Terms of Service', href: '/legal/terms' },
+        { label: 'Privacy Policy', href: '/legal/privacy' },
+        { label: 'Cookie Policy', href: '/legal/cookies' },
+        { label: 'Security & Compliance', href: '/resources/faqs' },
+        { label: 'Regulatory Licenses', href: '/contact/about-us' },
     ]
 
     const socialLinks = [
@@ -218,13 +218,13 @@ export default function Footer() {
                             <p className="text-xs text-gray-500">Company No. 12345678 • Registered in England and Wales</p>
                         </div>
                         <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-gray-500">
-                            <Link href="#" className="hover:text-white transition-colors">Terms</Link>
+                            <Link href="/legal/terms" className="hover:text-white transition-colors">Terms</Link>
                             <span className="text-gray-700">•</span>
-                            <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
+                            <Link href="/legal/privacy" className="hover:text-white transition-colors">Privacy</Link>
                             <span className="text-gray-700">•</span>
-                            <Link href="#" className="hover:text-white transition-colors">Cookies</Link>
+                            <Link href="/legal/cookies" className="hover:text-white transition-colors">Cookies</Link>
                             <span className="text-gray-700">•</span>
-                            <Link href="#" className="hover:text-white transition-colors">Sitemap</Link>
+                            <Link href="/coverage/countries" className="hover:text-white transition-colors">Sitemap</Link>
                         </div>
                     </div>
                 </div>

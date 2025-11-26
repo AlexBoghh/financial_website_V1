@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransform, motion, useScroll, MotionValue } from 'motion/react';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 
 const cards = [
@@ -9,24 +9,28 @@ const cards = [
     title: 'Send Money Worldwide',
     description: 'Transfer funds to over 150 countries with real-time exchange rates and transparent fees',
     bgImage: '/Card 1.png',
+    bgImageMobile: '/slides individual/mobile/card_1_mobile.png',
     contentPosition: 'right',
   },
   {
     title: 'Fast & Secure Transfers',
     description: 'Bank-level security with lightning-fast processing. Your money arrives in minutes, not days',
     bgImage: '/Card 2.png',
+    bgImageMobile: '/slides individual/mobile/card_2_mobile.png',
     contentPosition: 'center',
   },
   {
     title: 'Track Every Transaction',
     description: 'Real-time tracking and instant notifications. Always know where your money is',
     bgImage: '/Card 3.png',
+    bgImageMobile: '/slides individual/mobile/card_3_mobile.png',
     contentPosition: 'left',
   },
   {
     title: 'Start Sending Today',
     description: 'Join thousands who trust USI Money for fast, secure, and transparent international transfers',
     bgImage: '/Card 4.png',
+    bgImageMobile: '/slides individual/mobile/card_4_mobile.png',
     contentPosition: 'center',
     isCTA: true,
   },
@@ -34,10 +38,18 @@ const cards = [
 
 export default function CTAStackSection() {
   const container = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
   const { scrollYProgress } = useScroll({
     target: container,
     offset: ['start start', 'end end'],
   });
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
     <section className="bg-white" ref={container}>
@@ -49,7 +61,7 @@ export default function CTAStackSection() {
             i={i}
             title={card.title}
             description={card.description}
-            bgImage={card.bgImage}
+            bgImage={isMobile ? card.bgImageMobile : card.bgImage}
             contentPosition={card.contentPosition}
             isCTA={card.isCTA}
             progress={scrollYProgress}
@@ -140,15 +152,12 @@ const Card: React.FC<CardProps> = ({
             </p>
 
             {isCTA && (
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
-                <button className="group px-10 py-4 bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] text-white font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-3">
+              <div className="flex justify-center items-center pt-6">
+                <button className="group px-6 md:px-10 py-3 md:py-4 bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] text-white font-bold text-base md:text-lg rounded-xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-2 md:gap-3 whitespace-nowrap">
                   Open Your Account
-                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                  <svg className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
-                </button>
-                <button className="px-10 py-4 bg-white/20 backdrop-blur-sm border-2 border-white/40 text-white font-bold text-lg rounded-xl hover:bg-white/30 hover:border-white/60 transition-all">
-                  Learn More
                 </button>
               </div>
             )}

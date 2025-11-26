@@ -14,6 +14,93 @@ type Step = {
   isCTA: boolean;
 };
 
+const steps: Step[] = [
+  {
+    id: 1,
+    url: "/remittance_page/step-1.png",
+    title: "Create Business Account",
+    description: "Sign up in minutes with your company details. Quick verification process gets you started instantly with enterprise-grade security.",
+    number: "01",
+    isCTA: false
+  },
+  {
+    id: 2,
+    url: "/remittance_page/step-2.png",
+    title: "Set Up Payment Details",
+    description: "Configure your payment preferences, add recipients, and set up approval workflows tailored to your business needs.",
+    number: "02",
+    isCTA: false
+  },
+  {
+    id: 3,
+    url: "/remittance_page/step-3.png",
+    title: "Fund Your Account",
+    description: "Add funds securely via bank transfer or card. Your money is protected with bank-level encryption and compliance.",
+    number: "03",
+    isCTA: false
+  },
+  {
+    id: 4,
+    url: "/remittance_page/step-4.png",
+    title: "Send Payments Globally",
+    description: "Execute payments to 200+ countries instantly. Track every transfer in real-time with complete transparency.",
+    number: "04",
+    isCTA: false
+  },
+  {
+    id: 5,
+    url: "",
+    title: "Start Saving on Business Transfers",
+    description: "Join thousands of businesses who trust us with their international payments",
+    number: "→",
+    isCTA: true
+  }
+];
+
+// Mobile Gallery - Vertical cards layout
+function MobileGallery() {
+  return (
+    <div className="flex flex-col gap-6 px-4">
+      {steps.filter(s => !s.isCTA).map((item) => (
+        <div
+          key={item.id}
+          className="rounded-2xl h-[280px] relative overflow-hidden bg-gray-100 shadow-lg"
+        >
+          <Image
+            src={item.url}
+            alt={item.title}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2d5f3f]/20 to-[#1a4d2e]/20 z-[1]" />
+
+          {/* Step Number Badge */}
+          <div className="absolute top-4 left-4 w-12 h-12 rounded-full backdrop-blur-xl bg-white/20 border-2 border-white/40 flex items-center justify-center shadow-2xl z-10">
+            <span className="font-bold text-white text-lg">{item.number}</span>
+          </div>
+
+          {/* Content */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/85 to-transparent z-[2]">
+            <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+            <p className="text-sm text-white/90 leading-relaxed">{item.description}</p>
+          </div>
+        </div>
+      ))}
+
+      {/* CTA Card */}
+      <div className="rounded-2xl h-[200px] relative overflow-hidden bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e] shadow-lg flex flex-col items-center justify-center p-6 text-center">
+        <h3 className="text-2xl font-bold text-white mb-3">Start Saving on Business Transfers</h3>
+        <p className="text-base text-white/90 mb-4">Join thousands of businesses who trust us</p>
+        <button className="px-6 py-3 bg-white text-[#2d5f3f] rounded-xl font-bold text-base hover:shadow-2xl transition-all">
+          Get Started Now
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function ProcessFlow() {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -37,64 +124,28 @@ export default function ProcessFlow() {
     };
   }, [open]);
 
-  const steps: Step[] = [
-    {
-      id: 1,
-      url: "/remittance_page/step-1.png",
-      title: "Create Business Account",
-      description: "Sign up in minutes with your company details. Quick verification process gets you started instantly with enterprise-grade security.",
-      number: "01",
-      isCTA: false
-    },
-    {
-      id: 2,
-      url: "/remittance_page/step-2.png",
-      title: "Set Up Payment Details",
-      description: "Configure your payment preferences, add recipients, and set up approval workflows tailored to your business needs.",
-      number: "02",
-      isCTA: false
-    },
-    {
-      id: 3,
-      url: "/remittance_page/step-3.png",
-      title: "Fund Your Account",
-      description: "Add funds securely via bank transfer or card. Your money is protected with bank-level encryption and compliance.",
-      number: "03",
-      isCTA: false
-    },
-    {
-      id: 4,
-      url: "/remittance_page/step-4.png",
-      title: "Send Payments Globally",
-      description: "Execute payments to 200+ countries instantly. Track every transfer in real-time with complete transparency.",
-      number: "04",
-      isCTA: false
-    },
-    {
-      id: 5,
-      url: "",
-      title: "Start Saving on Business Transfers",
-      description: "Join thousands of businesses who trust us with their international payments",
-      number: "→",
-      isCTA: true
-    }
-  ];
-
   return (
-    <section className="py-32 bg-white">
-      <div className="container mx-auto px-6">
+    <section className="py-16 md:py-32 bg-white">
+      <div className="container mx-auto px-2 md:px-6">
         {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+        <div className="text-center max-w-4xl mx-auto mb-8 md:mb-16 px-4">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 md:mb-6">
             Send Payments in Just 4 Steps
           </h2>
-          <p className="text-xl md:text-2xl text-gray-600">
+          <p className="text-lg md:text-xl lg:text-2xl text-gray-600">
             Fast, secure, and transparent business transfers
           </p>
         </div>
 
-        {/* Interactive Gallery */}
-        <Gallery items={steps} index={index} setIndex={setIndex} setOpen={setOpen} />
+        {/* Mobile Gallery - Vertical layout */}
+        <div className="md:hidden">
+          <MobileGallery />
+        </div>
+
+        {/* Desktop Interactive Gallery */}
+        <div className="hidden md:block">
+          <Gallery items={steps} index={index} setIndex={setIndex} setOpen={setOpen} />
+        </div>
 
         {/* Modal */}
         <AnimatePresence>

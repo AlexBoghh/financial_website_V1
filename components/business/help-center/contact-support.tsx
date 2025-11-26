@@ -91,7 +91,7 @@ export default function ContactSupport() {
                   </p>
 
                   <a
-                    href="#"
+                    href="/coming-soon"
                     className="inline-flex items-center justify-center w-full px-6 py-3 bg-white text-[#2d5f3f] font-semibold rounded-xl hover:bg-gray-100 transition-all duration-300 group"
                   >
                     {method.action}

@@ -37,12 +37,12 @@ export default function CTA() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#AE0059] rounded-xl font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 sm:px-0">
+            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#AE0059] rounded-xl font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all whitespace-nowrap">
               Create Free Account
               <ArrowRight className="w-5 h-5" />
             </button>
-            <button className="inline-flex items-center gap-2 px-8 py-4 bg-white/20 backdrop-blur-xl border-2 border-white text-white rounded-xl font-semibold text-lg hover:bg-white/30 transition-all">
+            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/20 backdrop-blur-xl border-2 border-white text-white rounded-xl font-semibold text-lg hover:bg-white/30 transition-all whitespace-nowrap">
               <Smartphone className="w-5 h-5" />
               Download App
             </button>

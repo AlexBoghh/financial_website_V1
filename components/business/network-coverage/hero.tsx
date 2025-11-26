@@ -19,7 +19,7 @@ export default function NetworkCoverageHero() {
   ];
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e]">
+    <section className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e]">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 right-10 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
@@ -30,7 +30,7 @@ export default function NetworkCoverageHero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
+        transition={{ duration: 0.8 }}
         className="hidden lg:block absolute right-0 top-0 bottom-0 w-full pointer-events-none z-0"
       >
         <div className="relative w-full h-full flex items-center justify-end">
@@ -43,12 +43,12 @@ export default function NetworkCoverageHero() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Breadcrumb */}
         <motion.nav
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="mb-6 md:mb-8"
         >
-          <ol className="flex items-center space-x-2 text-sm text-white/80">
+          <ol className="flex items-center space-x-2 text-xs md:text-sm text-white/80">
             <li>
               <Link href="/" className="hover:text-white transition-colors">
                 Home
@@ -65,23 +65,22 @@ export default function NetworkCoverageHero() {
           </ol>
         </motion.nav>
 
-        <div className="grid lg:grid-cols-1 gap-12 items-center max-w-4xl">
+        <div className="max-w-4xl">
           <div className="relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+            <motion.h1
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight"
             >
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-                Global Network Coverage
-              </h1>
-            </motion.div>
+              Global Network Coverage
+            </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-xl text-white/90 mb-8 leading-relaxed"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
+              className="text-base md:text-xl text-white/90 mb-6 md:mb-8 leading-relaxed max-w-2xl"
             >
               Connect and transact globally with our extensive network spanning 120+ countries and 120+ currencies.
               Whether you're sending funds to loved ones or managing international business payments, our robust
@@ -89,24 +88,24 @@ export default function NetworkCoverageHero() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-col sm:flex-row gap-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="flex flex-col sm:flex-row gap-3 md:gap-4"
             >
               <Link
                 href="#explorer"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white text-[#2d5f3f] font-semibold rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl group"
+                className="inline-flex items-center justify-center px-5 md:px-8 py-3 md:py-4 bg-white text-[#2d5f3f] font-semibold rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl group text-sm md:text-base"
               >
                 Explore Coverage
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <Link
                 href="/business/contact-sales"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 backdrop-blur-sm border border-white/20"
+                className="inline-flex items-center justify-center px-5 md:px-8 py-3 md:py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 backdrop-blur-sm border border-white/20 text-sm md:text-base"
               >
-                <Globe className="mr-2 w-5 h-5" />
+                <Globe className="mr-2 w-4 h-4 md:w-5 md:h-5" />
                 Contact Sales
               </Link>
             </motion.div>
@@ -115,20 +114,20 @@ export default function NetworkCoverageHero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="mt-12 grid grid-cols-3 gap-6"
+              transition={{ duration: 0.4, delay: 0.25 }}
+              className="mt-8 md:mt-12 grid grid-cols-3 gap-4 md:gap-6"
             >
               <div className="text-center lg:text-left">
-                <div className="text-3xl font-bold text-white">120+</div>
-                <div className="text-sm text-white/70">Countries</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">120+</div>
+                <div className="text-xs md:text-sm text-white/70">Countries</div>
               </div>
               <div className="text-center lg:text-left">
-                <div className="text-3xl font-bold text-white">120+</div>
-                <div className="text-sm text-white/70">Currencies</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">120+</div>
+                <div className="text-xs md:text-sm text-white/70">Currencies</div>
               </div>
               <div className="text-center lg:text-left">
-                <div className="text-3xl font-bold text-white">24/7</div>
-                <div className="text-sm text-white/70">Support</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">24/7</div>
+                <div className="text-xs md:text-sm text-white/70">Support</div>
               </div>
             </motion.div>
           </div>

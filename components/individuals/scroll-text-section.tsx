@@ -15,10 +15,9 @@ export default function ScrollTextSection() {
     // Performance-optimized ScrollTrigger config
     ScrollTrigger.config({
       limitCallbacks: true,
-      syncInterval: 40, // Balance between smoothness and performance
+      syncInterval: 40,
     });
 
-    // Use scoped context for better cleanup
     const ctx = gsap.context(() => {
       const items = listRef.current?.querySelectorAll('li');
       if (!items || items.length === 0 || !doItRef.current) return;
@@ -50,11 +49,11 @@ export default function ScrollTextSection() {
         start: "center center",
         end: "center center",
         animation: dimmer,
-        scrub: 1, // Higher scrub = smoother but slightly delayed
-        fastScrollEnd: true, // Optimize for fast scrolling
+        scrub: 1,
+        fastScrollEnd: true,
       });
 
-      // Simpler "do it" animation using toggle instead of callbacks
+      // "do it" animation
       gsap.to(doItRef.current, {
         opacity: 1,
         scrollTrigger: {
@@ -68,7 +67,7 @@ export default function ScrollTextSection() {
     }, sectionRef);
 
     return () => {
-      ctx.revert(); // Clean up all GSAP animations in this context
+      ctx.revert();
     };
   }, []);
 
@@ -124,11 +123,13 @@ export default function ScrollTextSection() {
       {/* Main Scroll Section */}
       <main className="relative w-full pb-20">
         <div className="container mx-auto max-w-7xl px-6">
-          <div className="flex flex-col md:flex-row">
-            {/* Left Side - Sticky Text */}
-            <div className="w-full md:w-2/5 flex items-start py-12 md:py-0">
+
+          {/* ===== UNIFIED LAYOUT (Mobile & Desktop) ===== */}
+          <div className="flex flex-row">
+            {/* Left Side - Sticky "you can" */}
+            <div className="w-1/3 md:w-2/5 flex items-start">
               <h2
-                className="sticky top-[50vh] -translate-y-1/2 text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] m-0 inline-block h-fit"
+                className="sticky top-[50vh] -translate-y-1/2 text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-black leading-[1.1] m-0 inline-block h-fit"
                 style={{
                   background: 'linear-gradient(to bottom, white 50%, rgba(255, 255, 255, 0.25))',
                   WebkitBackgroundClip: 'text',
@@ -137,31 +138,29 @@ export default function ScrollTextSection() {
                   fontWeight: 900
                 }}
               >
-                you can{" "}
+                you can
               </h2>
             </div>
 
             {/* Right Side - Scrolling List */}
-            <div className="w-full md:w-3/5">
-              <ul ref={listRef} className="list-none m-0 p-0 pt-[50vh] space-y-6 pb-8">
+            <div className="w-2/3 md:w-3/5">
+              <ul ref={listRef} className="list-none m-0 p-0 pt-[45vh] md:pt-[50vh] space-y-4 md:space-y-6 pb-8">
                 {scrollItems.map((item, index) => {
-                  // Vibrant colors optimized for brand gradient background (pink to orange)
-                  // High chroma, high lightness for maximum visibility and vibrancy
                   const colorOptions = [
-                    'oklch(95% 0.30 180)',  // Electric cyan - maximum contrast
-                    'oklch(96% 0.28 140)',  // Vibrant lime green - fresh pop
-                    'oklch(94% 0.32 200)',  // Bright sky blue - cool vivid
-                    'oklch(95% 0.29 300)',  // Electric violet - bold complement
-                    'oklch(97% 0.25 100)',  // Sunny yellow - warm bright
-                    'oklch(93% 0.31 160)',  // Mint green - fresh contrast
-                    'oklch(95% 0.30 240)',  // Royal blue - deep vibrant
-                    'oklch(96% 0.27 80)',   // Golden yellow - warm accent
+                    'oklch(95% 0.30 180)',
+                    'oklch(96% 0.28 140)',
+                    'oklch(94% 0.32 200)',
+                    'oklch(95% 0.29 300)',
+                    'oklch(97% 0.25 100)',
+                    'oklch(93% 0.31 160)',
+                    'oklch(95% 0.30 240)',
+                    'oklch(96% 0.27 80)',
                   ];
 
                   return (
                     <li
                       key={index}
-                      className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.25] m-0"
+                      className="text-2xl sm:text-3xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.25] m-0"
                       style={{
                         color: colorOptions[index % colorOptions.length],
                         opacity: 0.2,
@@ -173,11 +172,11 @@ export default function ScrollTextSection() {
                   );
                 })}
               </ul>
-              {/* Sticky "do it" text - allows next section to overlay */}
+              {/* Sticky "do it" text */}
               <div className="h-[50vh] flex items-start pt-8">
                 <div
                   ref={doItRef}
-                  className="sticky top-[50vh] -translate-y-1/2 text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.25] m-0 font-semibold"
+                  className="sticky top-[50vh] -translate-y-1/2 text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-black leading-[1.1] m-0"
                   style={{
                     background: 'linear-gradient(to bottom, white 50%, rgba(255, 255, 255, 0.25))',
                     WebkitBackgroundClip: 'text',
@@ -186,11 +185,12 @@ export default function ScrollTextSection() {
                     opacity: 0.2
                   }}
                 >
-                  do it.
+                  do<br />it.
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </main>
 
