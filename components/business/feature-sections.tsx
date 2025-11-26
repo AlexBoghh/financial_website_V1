@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CheckCircle, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,9 +172,9 @@ export default function FeatureSections() {
               </div>
             </div>
 
-            <button className="w-full py-4 bg-[#FB3A7C] text-white font-semibold rounded-lg hover:bg-[#E5326B] transition-all">
+            <Link href="/business/contact-sales" className="w-full py-4 bg-[#FB3A7C] text-white font-semibold rounded-lg hover:bg-[#E5326B] transition-all block text-center">
               Continue
-            </button>
+            </Link>
           </div>
         </div>
       );
@@ -233,10 +234,10 @@ export default function FeatureSections() {
                   ))}
                 </ul>
 
-                <button className="group inline-flex items-center gap-2 px-6 py-3 bg-[#FB3A7C] text-white font-semibold rounded-lg hover:bg-[#E5326B] transition-all">
+                <Link href="/business/contact-sales" className="group inline-flex items-center gap-2 px-6 py-3 bg-[#FB3A7C] text-white font-semibold rounded-lg hover:bg-[#E5326B] transition-all">
                   {feature.cta}
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Link>
               </div>
 
               {/* Mockup */}

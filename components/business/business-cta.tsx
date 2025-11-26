@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building2, Globe, Shield, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,14 +82,14 @@ export default function BusinessCTA() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 md:px-0">
-            <button className="group w-full md:w-auto flex items-center justify-center gap-3 px-8 md:px-10 py-4 bg-white text-[#1a4d2e] font-bold text-lg rounded-xl hover:bg-white/90 hover:shadow-2xl transition-all whitespace-nowrap">
+            <Link href="/business/contact-sales" className="group w-full md:w-auto flex items-center justify-center gap-3 px-8 md:px-10 py-4 bg-white text-[#1a4d2e] font-bold text-lg rounded-xl hover:bg-white/90 hover:shadow-2xl transition-all whitespace-nowrap">
               Get Started Now
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
 
-            <button className="w-full md:w-auto flex items-center justify-center gap-3 px-8 md:px-10 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg rounded-xl hover:bg-white/20 hover:border-white/50 transition-all whitespace-nowrap">
+            <Link href="/business/contact-sales" className="w-full md:w-auto flex items-center justify-center gap-3 px-8 md:px-10 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg rounded-xl hover:bg-white/20 hover:border-white/50 transition-all whitespace-nowrap">
               Talk to Sales
-            </button>
+            </Link>
           </div>
 
           <p className="text-sm text-white/70">

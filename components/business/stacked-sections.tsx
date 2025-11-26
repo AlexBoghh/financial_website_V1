@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 // Performance optimized: Using native CSS sticky positioning
 // Works smoothly with GSAP ScrollTrigger
@@ -116,10 +117,10 @@ export default function BusinessStackedSections() {
 
             {/* CTA Button */}
             <div className='flex justify-start'>
-              <button className='group px-10 py-5 bg-gradient-to-r from-[#1a4d2e] to-[#2d6b45] text-white font-bold text-xl rounded-2xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-3 shadow-xl'>
+              <Link href='/business/contact-sales' className='group px-10 py-5 bg-gradient-to-r from-[#1a4d2e] to-[#2d6b45] text-white font-bold text-xl rounded-2xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-3 shadow-xl'>
                 Get Started Today
                 <ArrowRight className='w-6 h-6 group-hover:translate-x-1 transition-transform' strokeWidth={3} />
-              </button>
+              </Link>
             </div>
           </div>
         </section>

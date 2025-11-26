@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building, CheckCircle, ArrowRight, Copy, Lock } from "lucide-react";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -270,10 +271,10 @@ export default function PaymentAccounts() {
 
         {/* CTA */}
         <div className="text-center mt-16">
-          <button className="group inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#FB3A7C] to-rose-600 text-white font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-[#FB3A7C]/30 hover:scale-105 transition-all">
+          <Link href="/business/contact-sales" className="group inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#FB3A7C] to-rose-600 text-white font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-[#FB3A7C]/30 hover:scale-105 transition-all">
             Open Your Accounts Today
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </Link>
           <p className="text-sm text-slate-500 mt-4">
             Free to set up • No monthly fees • Instant activation
           </p>

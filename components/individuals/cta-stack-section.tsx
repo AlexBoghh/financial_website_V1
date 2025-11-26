@@ -3,6 +3,7 @@
 import { useTransform, motion, useScroll, MotionValue } from 'motion/react';
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const cards = [
   {
@@ -153,12 +154,12 @@ const Card: React.FC<CardProps> = ({
 
             {isCTA && (
               <div className="flex justify-center items-center pt-6">
-                <button className="group px-6 md:px-10 py-3 md:py-4 bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] text-white font-bold text-base md:text-lg rounded-xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-2 md:gap-3 whitespace-nowrap">
+                <Link href="/individuals/download-app" className="group px-6 md:px-10 py-3 md:py-4 bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] text-white font-bold text-base md:text-lg rounded-xl hover:shadow-2xl hover:shadow-black/20 hover:scale-105 transition-all flex items-center gap-2 md:gap-3 whitespace-nowrap">
                   Open Your Account
                   <svg className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
-                </button>
+                </Link>
               </div>
             )}
           </div>

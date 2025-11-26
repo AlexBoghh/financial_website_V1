@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function BusinessHeroV3() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -52,13 +53,13 @@ export default function BusinessHeroV3() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="group px-8 py-4 bg-white text-[#1a4d2e] font-semibold rounded-lg hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+              <Link href="/business/contact-sales" className="group px-8 py-4 bg-white text-[#1a4d2e] font-semibold rounded-lg hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
                 Open an account
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-white/50 hover:bg-white/10 transition-all backdrop-blur-sm">
+              </Link>
+              <Link href="/business/contact-sales" className="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-white/50 hover:bg-white/10 transition-all backdrop-blur-sm text-center">
                 Talk to sales
-              </button>
+              </Link>
             </div>
 
             <div className="pt-4 text-sm text-white/70">

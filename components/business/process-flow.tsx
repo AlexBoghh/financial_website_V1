@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 
 // Define the step type
 type Step = {
@@ -93,9 +94,9 @@ function MobileGallery() {
       <div className="rounded-2xl h-[200px] relative overflow-hidden bg-gradient-to-br from-[#2d5f3f] to-[#1a4d2e] shadow-lg flex flex-col items-center justify-center p-6 text-center">
         <h3 className="text-2xl font-bold text-white mb-3">Start Saving on Business Transfers</h3>
         <p className="text-base text-white/90 mb-4">Join thousands of businesses who trust us</p>
-        <button className="px-6 py-3 bg-white text-[#2d5f3f] rounded-xl font-bold text-base hover:shadow-2xl transition-all">
+        <Link href="/business/contact-sales" className="px-6 py-3 bg-white text-[#2d5f3f] rounded-xl font-bold text-base hover:shadow-2xl transition-all">
           Get Started Now
-        </button>
+        </Link>
       </div>
     </div>
   );
@@ -266,9 +267,9 @@ function Gallery({ items, setIndex, setOpen, index }: {
                 >
                   <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{item.title}</h3>
                   <p className="text-base md:text-lg text-white/95 mb-6 leading-relaxed">{item.description}</p>
-                  <button className="px-8 py-4 bg-white text-[#2d5f3f] rounded-xl font-bold text-lg hover:shadow-2xl hover:scale-105 transition-all">
+                  <Link href="/business/contact-sales" className="px-8 py-4 bg-white text-[#2d5f3f] rounded-xl font-bold text-lg hover:shadow-2xl hover:scale-105 transition-all">
                     Get Started Now
-                  </button>
+                  </Link>
                 </motion.div>
               ) : (
                 <div className="text-white text-4xl font-bold">→</div>

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpDown } from "lucide-react";
 import ReactCountryFlag from "react-country-flag";
 import { motion } from "motion/react";
 import CountUp from "@/components/CountUp";
+import Link from "next/link";
 
 export default function CurrencyConverterSection() {
   const [fromAmount, setFromAmount] = useState(100);
@@ -48,10 +49,10 @@ export default function CurrencyConverterSection() {
 
             {/* CTA Button */}
             <div className="pt-4">
-              <button className="group px-10 py-4 bg-gradient-to-r from-[#88B04B] to-[#6FA832] text-white font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-[#88B04B]/30 hover:scale-105 transition-all flex items-center gap-3">
+              <Link href="/individuals/rate-calculator" className="group px-10 py-4 bg-gradient-to-r from-[#88B04B] to-[#6FA832] text-white font-bold text-lg rounded-xl hover:shadow-2xl hover:shadow-[#88B04B]/30 hover:scale-105 transition-all flex items-center gap-3 inline-flex">
                 Check Live Rates
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" strokeWidth={3} />
-              </button>
+              </Link>
             </div>
           </div>
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ArrowRight, CheckCircle2, Building2, Globe2, TrendingUp } from "lucide-react";
+import Link from "next/link";
 
 export default function BusinessHero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -129,20 +130,20 @@ export default function BusinessHero() {
 
           {/* CTA buttons */}
           <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <button className="group relative px-8 py-4 bg-[#FB3A7C] text-white font-semibold rounded-xl overflow-hidden transition-all hover:shadow-2xl hover:shadow-[#FB3A7C]/30 hover:scale-105">
+            <Link href="/business/contact-sales" className="group relative px-8 py-4 bg-[#FB3A7C] text-white font-semibold rounded-xl overflow-hidden transition-all hover:shadow-2xl hover:shadow-[#FB3A7C]/30 hover:scale-105">
               <span className="relative z-10 flex items-center gap-2">
                 Contact Sales
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-[#FB3A7C] to-[#FF5A8C] opacity-0 group-hover:opacity-100 transition-opacity" />
-            </button>
+            </Link>
 
-            <button className="group px-8 py-4 bg-white text-slate-900 font-semibold rounded-xl border-2 border-slate-200 hover:border-[#FB3A7C] transition-all hover:shadow-lg">
+            <Link href="/business/contact-sales" className="group px-8 py-4 bg-white text-slate-900 font-semibold rounded-xl border-2 border-slate-200 hover:border-[#FB3A7C] transition-all hover:shadow-lg">
               <span className="flex items-center gap-2">
                 Request Demo
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </span>
-            </button>
+            </Link>
           </div>
 
           {/* Stats */}

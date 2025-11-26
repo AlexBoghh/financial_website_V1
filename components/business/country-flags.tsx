@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,9 +79,9 @@ export default function CountryFlags() {
         </div>
 
         <div className="text-center mt-12">
-          <button className="px-8 py-4 bg-white text-[#1a4d2e] font-bold rounded-lg hover:bg-slate-100 transition-all">
+          <Link href="/coverage/countries" className="px-8 py-4 bg-white text-[#1a4d2e] font-bold rounded-lg hover:bg-slate-100 transition-all inline-block">
             See all countries
-          </button>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Building2, Banknote, Smartphone, Check, Clock, Globe, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const methods = [
   {
@@ -127,10 +128,10 @@ export default function MethodsOverview() {
                     </ul>
 
                     {/* CTA - Outline with gradient on hover */}
-                    <button className="group w-full px-6 py-3 border-2 border-gray-900 text-gray-900 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 mt-auto hover:bg-gradient-to-r hover:from-[#AE0059] hover:to-[#FB9D0C] hover:text-white hover:border-transparent">
+                    <Link href="/individuals/download-app" className="group w-full px-6 py-3 border-2 border-gray-900 text-gray-900 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 mt-auto hover:bg-gradient-to-r hover:from-[#AE0059] hover:to-[#FB9D0C] hover:text-white hover:border-transparent">
                       Choose This Method
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               );
@@ -183,10 +184,10 @@ export default function MethodsOverview() {
                   </ul>
 
                   {/* CTA - Outline with gradient on hover */}
-                  <button className="group w-full px-6 py-3 border-2 border-gray-900 text-gray-900 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 mt-auto hover:bg-gradient-to-r hover:from-[#AE0059] hover:to-[#FB9D0C] hover:text-white hover:border-transparent">
+                  <Link href="/individuals/download-app" className="group w-full px-6 py-3 border-2 border-gray-900 text-gray-900 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 mt-auto hover:bg-gradient-to-r hover:from-[#AE0059] hover:to-[#FB9D0C] hover:text-white hover:border-transparent">
                     Choose This Method
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             );

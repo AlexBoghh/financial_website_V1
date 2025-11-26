@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import {
   CreditCard,
   CreditCardFlipper,
@@ -75,10 +76,10 @@ export default function CommissionStructure() {
                 </CreditCard>
               </div>
 
-              <button className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-semibold text-lg hover:bg-gray-800 transition-all">
+              <Link href="/individuals/affiliate" className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-semibold text-lg hover:bg-gray-800 transition-all">
                 Get Your Referral Code
                 <ArrowRight className="w-5 h-5" />
-              </button>
+              </Link>
 
               <p className="text-sm text-gray-500 mt-6">
                 * Credits are valid for 12 months from the date they are issued

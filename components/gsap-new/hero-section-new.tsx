@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import gsap from 'gsap'
 import { ArrowRight, ArrowDownUp } from 'lucide-react'
+import Link from 'next/link'
 import { prefersReducedMotion } from '@/lib/gsap-utils'
 import { AvatarCircles } from '@/components/ui/avatar-circles'
 import { US, GB } from 'country-flag-icons/react/3x2'
@@ -201,16 +202,22 @@ export default function HeroSectionNew() {
                         {/* CTA Buttons with better spacing */}
                         <div className="hero-cta flex flex-col sm:flex-row gap-4 pt-4 px-4 md:px-0">
                             <Button
+                                asChild
                                 size="lg"
                                 className="w-full md:w-auto bg-white hover:bg-gray-100 text-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base shadow-xl hover:shadow-2xl transition-all whitespace-nowrap justify-center">
-                                Get Started Now
-                                <ArrowRight className="ml-2 size-5" />
+                                <Link href="/individuals/download-app">
+                                    Get Started Now
+                                    <ArrowRight className="ml-2 size-5" />
+                                </Link>
                             </Button>
                             <Button
+                                asChild
                                 size="lg"
                                 variant="outline"
                                 className="w-full md:w-auto border-2 border-white bg-white sm:bg-[#1A1A1A]/80 text-[#1A1A1A] sm:text-white hover:bg-gray-100 sm:hover:bg-[#1A1A1A] px-8 py-7 rounded-xl font-semibold text-base sm:backdrop-blur-md transition-all shadow-lg whitespace-nowrap justify-center">
-                                See How It Works
+                                <Link href="/individuals/how-it-works">
+                                    See How It Works
+                                </Link>
                             </Button>
                         </div>
                     </div>
@@ -285,9 +292,11 @@ export default function HeroSectionNew() {
                             </div>
 
                             {/* CTA Button */}
-                            <Button className="w-full mt-6 bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] hover:from-[#9A004D] hover:to-[#E58D00] text-white py-6 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transition-all">
-                                Start Transfer
-                                <ArrowRight className="ml-2 size-5" />
+                            <Button asChild className="w-full mt-6 bg-gradient-to-r from-[#AE0059] to-[#FB9D0C] hover:from-[#9A004D] hover:to-[#E58D00] text-white py-6 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transition-all">
+                                <Link href="/individuals/download-app">
+                                    Start Transfer
+                                    <ArrowRight className="ml-2 size-5" />
+                                </Link>
                             </Button>
                         </div>
                     </div>
